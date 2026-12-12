@@ -1,0 +1,1 @@
+# Test package for Adapty v2 processing module

@@ -1,0 +1,38 @@
+{
+  "log": {
+    "loglevel": "debug",
+    "dnsLog": false
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 1080,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "tag": "socks-in"
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "override.example.com",
+            "port": 8443,
+            "users": [
+              {
+                "id": "new-user-id-here",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "proxy"
+    }
+  ]
+}

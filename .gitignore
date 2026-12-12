@@ -1,0 +1,49 @@
+/venv
+/env
+/keys
+.github/instructions
+.taskmaster
+.settings*
+.DS*
+.idea/
+__pycache__
+*.py[cod]
+*$py.class
+
+# Logs
+var/log/
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dev-debug.log
+# Dependency directories
+node_modules/
+# Environment variables
+.env
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# OS specific
+.DS_Store
+
+# Task files
+# tasks.json
+# tasks/
+CLAUDE.md
+
+settings.toml
+
+# Put in place by scripts/fetch.sh (downloads.lock)
+/geoip/
+/config/catalog/
+# The private payment providers the deploy puts in place (scripts/fetch.sh)
+/providers/package/
+# The clone of the private assets made in CI and on the deploy; its remote URL can hold a token
+/.assets-cache/

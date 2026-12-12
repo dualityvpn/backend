@@ -1,0 +1,6 @@
+# Not sent to the Docker daemon. The clone of the private assets can hold a token in its
+# remote URL (the payment providers' clone is left without its .git); .env holds the Vault token the deploy writes.
+.assets-cache
+.env
+.git
+.venv

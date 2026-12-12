@@ -1,0 +1,121 @@
+name: CI
+
+# Deploys by pushing to a deploy branch, or by running the workflow by hand on one (to deploy the
+# commit a branch already holds). Each job reads its secrets from its own environment (`staging`,
+# `production`), whose deployment-branch policy admits only that branch: a workflow file on any
+# other branch never gets the deploy secrets. Who may push to the branches is set by the
+# repository's branch rules; who may run a workflow, by write access.
+on:
+  push:
+    branches: [staging, production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-staging:
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Deploy API Staging
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          host: ${{ secrets.SERVER_IP_STAGING }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          command_timeout: 120m
+          script: |
+            set -e  # a failed fetch or build stops here; the gate below must not vouch for the old containers
+            # The checkout on the server and the networks of the proxies in front of it come from the environment's secrets.
+            test -n '${{ secrets.SERVER_DEPLOY_PATH }}' || { echo "The secret SERVER_DEPLOY_PATH is not set in the staging environment"; exit 1; }
+            test -n '${{ secrets.TRUSTED_PROXY_CIDRS }}' || { echo "The secret TRUSTED_PROXY_CIDRS is not set in the staging environment"; exit 1; }
+            # The product catalogue comes from the private assets repository; its clone URL (with a read token) is a secret.
+            test -n '${{ secrets.ASSETS_REPO_URL }}' || { echo "The secret ASSETS_REPO_URL is not set in the staging environment"; exit 1; }
+            cd '${{ secrets.SERVER_DEPLOY_PATH }}'
+            git fetch origin
+            git checkout staging
+            git reset --hard origin/staging
+            # The catalogue (config/catalog/*.json, downloads.lock) before the build, which copies config/ into the image.
+            # The clone holds the token in its remote URL: it is removed whether or not the fetch succeeds.
+            ASSETS_REPO_URL='${{ secrets.ASSETS_REPO_URL }}' FETCH_ONLY=assets sh scripts/fetch.sh --require-real || { rm -rf .assets-cache; exit 1; }
+            rm -rf .assets-cache
+            # The private payment providers (docs/PAYMENT_METHODS.md) when the secret PROVIDERS_REPO_URL (clone URL with a read
+            # token) is set; without it the image has none and every payment method is shown as unavailable.
+            PROVIDERS_REPO_URL='${{ secrets.PROVIDERS_REPO_URL }}' FETCH_ONLY=providers sh scripts/fetch.sh
+            # Vault's address and token reach the containers when they start (docker-compose.yml reads .env),
+            # not through build arguments, which stay readable in the image's layers; so does the catalogue's directory.
+            ( umask 077; printf 'VAULT_URL=%s\nVAULT_TOKEN=%s\nENVIRONMENT=%s\nDUALITY_CONFIG_CATALOG=%s\n' '${{secrets.VAULT_URL}}' '${{secrets.VAULT_TOKEN}}' 'staging' '/code/config/catalog' > .env )
+            docker compose build --build-arg ENVIRONMENT=staging --build-arg TRUSTED_PROXY_CIDRS='${{ secrets.TRUSTED_PROXY_CIDRS }}' --force-rm --no-cache --compress
+            docker compose up -d
+            # Health gate: the deploy is green only if the app answers.
+            app_up=0
+            for attempt in $(seq 1 40); do
+              if curl -sf -o /dev/null --max-time 3 http://127.0.0.1:15001/.well-known/apple-app-site-association; then
+                app_up=1
+                break
+              fi
+              sleep 3
+            done
+            # The state of each container, without image names or port bindings: the log of a run can be public.
+            docker compose ps --format '{{.Service}}\t{{.State}}\t{{.Status}}'
+            if [ "$app_up" != "1" ]; then
+              # No container logs here: they can hold secrets loaded from Vault, and this output is kept by GitHub.
+              echo "DEPLOY FAILED: web-app-1 did not answer on 127.0.0.1:15001. Read the log on the server: docker compose logs --tail 100 web-app-1"
+              exit 1
+            fi
+            echo "Health gate passed: web-app-1 answers on 127.0.0.1:15001"
+
+  deploy-production:
+    if: github.ref == 'refs/heads/production'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy API Production
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          username: ${{ secrets.SERVER_USERNAME }}
+          host: ${{ secrets.SERVER_IP_PROD }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          command_timeout: 120m
+          script: |
+            set -e  # a failed fetch or build stops here; the gate below must not vouch for the old containers
+            # The checkout on the server and the networks of the proxies in front of it come from the environment's secrets.
+            test -n '${{ secrets.SERVER_DEPLOY_PATH }}' || { echo "The secret SERVER_DEPLOY_PATH is not set in the production environment"; exit 1; }
+            test -n '${{ secrets.TRUSTED_PROXY_CIDRS }}' || { echo "The secret TRUSTED_PROXY_CIDRS is not set in the production environment"; exit 1; }
+            # The product catalogue comes from the private assets repository; its clone URL (with a read token) is a secret.
+            test -n '${{ secrets.ASSETS_REPO_URL }}' || { echo "The secret ASSETS_REPO_URL is not set in the production environment"; exit 1; }
+            cd '${{ secrets.SERVER_DEPLOY_PATH }}'
+            git fetch origin
+            git checkout production
+            git reset --hard origin/production
+            # The catalogue (config/catalog/*.json, downloads.lock) before the build, which copies config/ into the image.
+            # The clone holds the token in its remote URL: it is removed whether or not the fetch succeeds.
+            ASSETS_REPO_URL='${{ secrets.ASSETS_REPO_URL }}' FETCH_ONLY=assets sh scripts/fetch.sh --require-real || { rm -rf .assets-cache; exit 1; }
+            rm -rf .assets-cache
+            # The private payment providers (docs/PAYMENT_METHODS.md) when the secret PROVIDERS_REPO_URL (clone URL with a read
+            # token) is set; without it the image has none and every payment method is shown as unavailable.
+            PROVIDERS_REPO_URL='${{ secrets.PROVIDERS_REPO_URL }}' FETCH_ONLY=providers sh scripts/fetch.sh
+            # Vault's address and token reach the containers when they start (docker-compose.yml reads .env),
+            # not through build arguments, which stay readable in the image's layers; so does the catalogue's directory.
+            ( umask 077; printf 'VAULT_URL=%s\nVAULT_TOKEN=%s\nENVIRONMENT=%s\nDUALITY_CONFIG_CATALOG=%s\n' '${{secrets.VAULT_URL}}' '${{secrets.VAULT_TOKEN}}' 'production' '/code/config/catalog' > .env )
+            docker compose build --build-arg ENVIRONMENT=production --build-arg TRUSTED_PROXY_CIDRS='${{ secrets.TRUSTED_PROXY_CIDRS }}' --force-rm --no-cache --compress
+            docker compose up -d
+            # Health gate: the deploy is green only if the app answers.
+            app_up=0
+            for attempt in $(seq 1 40); do
+              if curl -sf -o /dev/null --max-time 3 http://127.0.0.1:15001/.well-known/apple-app-site-association; then
+                app_up=1
+                break
+              fi
+              sleep 3
+            done
+            # The state of each container, without image names or port bindings: the log of a run can be public.
+            docker compose ps --format '{{.Service}}\t{{.State}}\t{{.Status}}'
+            if [ "$app_up" != "1" ]; then
+              # No container logs here: they can hold secrets loaded from Vault, and this output is kept by GitHub.
+              echo "DEPLOY FAILED: web-app-1 did not answer on 127.0.0.1:15001. Read the log on the server: docker compose logs --tail 100 web-app-1"
+              exit 1
+            fi
+            echo "Health gate passed: web-app-1 answers on 127.0.0.1:15001"

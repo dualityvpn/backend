@@ -1,0 +1,6988 @@
+{
+ "consumable_active <- app_store_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "consumable_active <- billing_issue_detected": {
+  "result": {
+   "action_taken": "Billing issue detected - user notified, monitoring subscription status",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": [
+    "Billing issue detected - subscription may be at risk"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "consumable_active <- dashboard_basic_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- dashboard_basic_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "consumable_active <- dashboard_basic_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- dashboard_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "consumable_active <- dashboard_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- dashboard_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "consumable_active <- dashboard_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- data_pack_purchase": {
+  "result": {
+   "action_taken": "Data package purchased - <event package> extended, upgraded to CONSUMABLE_ACTIVE tier",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": false,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": "<start limit + event package size>",
+   "next_reset": null,
+   "package_id": "<event package>",
+   "used": 10,
+   "writes": [
+    "add_package:<event package>:extend"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- data_pack_refunded": {
+  "result": {
+   "action_taken": "Purchase refunded for <event product> - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- entered_grace_period": {
+  "result": {
+   "action_taken": "Entered grace period - subscription access maintained temporarily",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": [
+    "User in grace period - subscription access may end soon"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "consumable_active <- lifetime_purchase": {
+  "result": {
+   "action_taken": "Lifetime purchase - upgraded to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "LIFETIME",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- play_store_inactive_with_server_side_product": {
+  "result": {
+   "action_taken": "Access level updated to 'premium->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- play_store_lifetime_with_dashboard_basic_product": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- server_side_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "consumable_active <- server_side_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- server_side_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "consumable_active <- server_side_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- store_access_level_active_basic": {
+  "result": {
+   "action_taken": "Access level updated to 'premium->basic'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- store_access_level_active_premium": {
+  "result": {
+   "action_taken": "Access level updated to 'premium->premium'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "consumable_active <- store_access_level_inactive": {
+  "result": {
+   "action_taken": "Access level updated to 'premium->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- stripe_inactive_with_dashboard_base_plan": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "consumable_active <- stripe_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "consumable_active <- subscription_expired": {
+  "result": {
+   "action_taken": "Subscription expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- subscription_paused": {
+  "result": {
+   "action_taken": "Subscription paused - maintaining current access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": [
+    "Subscription is paused - monitoring for status changes"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "consumable_active <- subscription_refunded": {
+  "result": {
+   "action_taken": "Subscription refunded - downgraded to FREE tier (product: <event product>)",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- subscription_renewal_cancelled": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "consumable_active <- subscription_renewal_reactivated": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "consumable_active <- subscription_renewed": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- subscription_renewed_already_expired": {
+  "result": {
+   "action_taken": "Subscription already expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- subscription_renewed_premium_year": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- subscription_started": {
+  "result": {
+   "action_taken": "Subscription subscription started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- trial_converted": {
+  "result": {
+   "action_taken": "Trial converted to paid subscription - maintained SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- trial_expired": {
+  "result": {
+   "action_taken": "Trial expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- trial_renewal_cancelled": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "consumable_active <- trial_renewal_reactivated": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "consumable_active <- trial_started": {
+  "result": {
+   "action_taken": "Trial started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "consumable_active <- trial_started_already_expired": {
+  "result": {
+   "action_taken": "Trial already expired on start - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "CONSUMABLE_ACTIVE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- app_store_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- billing_issue_detected": {
+  "result": {
+   "action_taken": "Billing issue detected - user notified, monitoring subscription status",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": [
+    "Billing issue detected - subscription may be at risk"
+   ]
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- dashboard_basic_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- dashboard_basic_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- dashboard_basic_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- dashboard_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- dashboard_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- dashboard_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- dashboard_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- data_pack_purchase": {
+  "result": {
+   "action_taken": "Data package purchased - <event package> extended, upgraded to CONSUMABLE_ACTIVE tier",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": false,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": "<start limit + event package size>",
+   "next_reset": null,
+   "package_id": "<event package>",
+   "used": 10,
+   "writes": [
+    "add_package:<event package>:extend"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- data_pack_refunded": {
+  "result": {
+   "action_taken": "Purchase refunded for <event product> - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free <- entered_grace_period": {
+  "result": {
+   "action_taken": "Entered grace period - subscription access maintained temporarily",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": [
+    "User in grace period - subscription access may end soon"
+   ]
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- lifetime_purchase": {
+  "result": {
+   "action_taken": "Lifetime purchase - upgraded to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- play_store_inactive_with_server_side_product": {
+  "result": {
+   "action_taken": "Access level updated to 'None->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- play_store_lifetime_with_dashboard_basic_product": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- server_side_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- server_side_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- server_side_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- server_side_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- store_access_level_active_basic": {
+  "result": {
+   "action_taken": "Access level updated to 'None->basic'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "free <- store_access_level_active_premium": {
+  "result": {
+   "action_taken": "Access level updated to 'None->premium'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "free <- store_access_level_inactive": {
+  "result": {
+   "action_taken": "Access level updated to 'None->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- stripe_inactive_with_dashboard_base_plan": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- stripe_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- subscription_expired": {
+  "result": {
+   "action_taken": "Subscription expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free <- subscription_paused": {
+  "result": {
+   "action_taken": "Subscription paused - maintaining current access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": [
+    "Subscription is paused - monitoring for status changes"
+   ]
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- subscription_refunded": {
+  "result": {
+   "action_taken": "Subscription refunded - downgraded to FREE tier (product: <event product>)",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free <- subscription_renewal_cancelled": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- subscription_renewal_reactivated": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- subscription_renewed": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- subscription_renewed_already_expired": {
+  "result": {
+   "action_taken": "Subscription already expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free <- subscription_renewed_premium_year": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- subscription_started": {
+  "result": {
+   "action_taken": "Subscription subscription started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- trial_converted": {
+  "result": {
+   "action_taken": "Trial converted to paid subscription - maintained SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- trial_expired": {
+  "result": {
+   "action_taken": "Trial expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free <- trial_renewal_cancelled": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- trial_renewal_reactivated": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free <- trial_started": {
+  "result": {
+   "action_taken": "Trial started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free <- trial_started_already_expired": {
+  "result": {
+   "action_taken": "Trial already expired on start - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- app_store_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- billing_issue_detected": {
+  "result": {
+   "action_taken": "Billing issue detected - user notified, monitoring subscription status",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": [
+    "Billing issue detected - subscription may be at risk"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- dashboard_basic_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- dashboard_basic_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- dashboard_basic_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- dashboard_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- dashboard_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- dashboard_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- dashboard_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- data_pack_purchase": {
+  "result": {
+   "action_taken": "Data package purchased - <event package> extended, upgraded to CONSUMABLE_ACTIVE tier",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": false,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": "<start limit + event package size>",
+   "next_reset": null,
+   "package_id": "<event package>",
+   "used": 10,
+   "writes": [
+    "add_package:<event package>:extend"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- data_pack_refunded": {
+  "result": {
+   "action_taken": "Purchase refunded for <event product> - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- entered_grace_period": {
+  "result": {
+   "action_taken": "Entered grace period - subscription access maintained temporarily",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": [
+    "User in grace period - subscription access may end soon"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- lifetime_purchase": {
+  "result": {
+   "action_taken": "Lifetime purchase - upgraded to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- play_store_inactive_with_server_side_product": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- play_store_lifetime_with_dashboard_basic_product": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- server_side_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- server_side_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- server_side_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- server_side_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- store_access_level_active_basic": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->basic'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- store_access_level_active_premium": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->premium'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- store_access_level_inactive": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- stripe_inactive_with_dashboard_base_plan": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- stripe_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- subscription_expired": {
+  "result": {
+   "action_taken": "Subscription expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- subscription_paused": {
+  "result": {
+   "action_taken": "Subscription paused - maintaining current access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": [
+    "Subscription is paused - monitoring for status changes"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- subscription_refunded": {
+  "result": {
+   "action_taken": "Subscription refunded - downgraded to FREE tier (product: <event product>)",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- subscription_renewal_cancelled": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- subscription_renewal_reactivated": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- subscription_renewed": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- subscription_renewed_already_expired": {
+  "result": {
+   "action_taken": "Subscription already expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- subscription_renewed_premium_year": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- subscription_started": {
+  "result": {
+   "action_taken": "Subscription subscription started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- trial_converted": {
+  "result": {
+   "action_taken": "Trial converted to paid subscription - maintained SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- trial_expired": {
+  "result": {
+   "action_taken": "Trial expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- trial_renewal_cancelled": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- trial_renewal_reactivated": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "free_with_access_level <- trial_started": {
+  "result": {
+   "action_taken": "Trial started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "free_with_access_level <- trial_started_already_expired": {
+  "result": {
+   "action_taken": "Trial already expired on start - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "FREE",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- app_store_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_active <- billing_issue_detected": {
+  "result": {
+   "action_taken": "Billing issue detected - user notified, monitoring subscription status",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Billing issue detected - subscription may be at risk"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- dashboard_basic_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- dashboard_basic_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_active <- dashboard_basic_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- dashboard_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_active <- dashboard_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- dashboard_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_active <- dashboard_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- data_pack_purchase": {
+  "result": {
+   "action_taken": "Data package purchased - <event package> extended, upgraded to CONSUMABLE_ACTIVE tier",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": false,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": "<event package size>",
+   "next_reset": null,
+   "package_id": "<event package>",
+   "used": 0,
+   "writes": [
+    "add_package:<event package>:extend"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- data_pack_refunded": {
+  "result": {
+   "action_taken": "Purchase refunded for <event product> - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- entered_grace_period": {
+  "result": {
+   "action_taken": "Entered grace period - subscription access maintained temporarily",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "User in grace period - subscription access may end soon"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- lifetime_purchase": {
+  "result": {
+   "action_taken": "Lifetime purchase - upgraded to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- play_store_inactive_with_server_side_product": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- play_store_lifetime_with_dashboard_basic_product": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- server_side_event_without_is_active": {
+  "result": {
+   "action_taken": "Inactive server-side access level ignored: the user's subscription runs until FUTURE, past this access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Inactive server-side access level ignored: the user's subscription runs until FUTURE, past this access level"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- server_side_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- server_side_revoke": {
+  "result": {
+   "action_taken": "Inactive server-side access level ignored: the user's subscription runs until FUTURE, past this access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Inactive server-side access level ignored: the user's subscription runs until FUTURE, past this access level"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- server_side_timed_grant": {
+  "result": {
+   "action_taken": "Timed server-side grant ignored: the user's subscription already runs until FUTURE, not earlier than the grant",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Timed server-side grant ignored: the user's subscription already runs until FUTURE, not earlier than the grant"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- store_access_level_active_basic": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->basic'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- store_access_level_active_premium": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->premium'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- store_access_level_inactive": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- stripe_inactive_with_dashboard_base_plan": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_active <- stripe_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_active <- subscription_expired": {
+  "result": {
+   "action_taken": "Subscription expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- subscription_paused": {
+  "result": {
+   "action_taken": "Subscription paused - maintaining current access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Subscription is paused - monitoring for status changes"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- subscription_refunded": {
+  "result": {
+   "action_taken": "Subscription refunded - downgraded to FREE tier (product: <event product>)",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- subscription_renewal_cancelled": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- subscription_renewal_reactivated": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- subscription_renewed": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- subscription_renewed_already_expired": {
+  "result": {
+   "action_taken": "Subscription already expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- subscription_renewed_premium_year": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- subscription_started": {
+  "result": {
+   "action_taken": "Subscription subscription started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- trial_converted": {
+  "result": {
+   "action_taken": "Trial converted to paid subscription - maintained SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- trial_expired": {
+  "result": {
+   "action_taken": "Trial expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- trial_renewal_cancelled": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- trial_renewal_reactivated": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_active <- trial_started": {
+  "result": {
+   "action_taken": "Trial started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_active <- trial_started_already_expired": {
+  "result": {
+   "action_taken": "Trial already expired on start - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- app_store_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_far_future <- billing_issue_detected": {
+  "result": {
+   "action_taken": "Billing issue detected - user notified, monitoring subscription status",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Billing issue detected - subscription may be at risk"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- dashboard_basic_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- dashboard_basic_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_far_future <- dashboard_basic_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- dashboard_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_far_future <- dashboard_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- dashboard_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_far_future <- dashboard_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- data_pack_purchase": {
+  "result": {
+   "action_taken": "Data package purchased - <event package> extended, upgraded to CONSUMABLE_ACTIVE tier",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": false,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": "<event package size>",
+   "next_reset": null,
+   "package_id": "<event package>",
+   "used": 0,
+   "writes": [
+    "add_package:<event package>:extend"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- data_pack_refunded": {
+  "result": {
+   "action_taken": "Purchase refunded for <event product> - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- entered_grace_period": {
+  "result": {
+   "action_taken": "Entered grace period - subscription access maintained temporarily",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "User in grace period - subscription access may end soon"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- lifetime_purchase": {
+  "result": {
+   "action_taken": "Lifetime purchase - upgraded to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- play_store_inactive_with_server_side_product": {
+  "result": {
+   "action_taken": "Access level updated to 'premium->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- play_store_lifetime_with_dashboard_basic_product": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- server_side_event_without_is_active": {
+  "result": {
+   "action_taken": "Inactive server-side access level ignored: the user's subscription runs until FAR_FUTURE, past this access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Inactive server-side access level ignored: the user's subscription runs until FAR_FUTURE, past this access level"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- server_side_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- server_side_revoke": {
+  "result": {
+   "action_taken": "Inactive server-side access level ignored: the user's subscription runs until FAR_FUTURE, past this access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Inactive server-side access level ignored: the user's subscription runs until FAR_FUTURE, past this access level"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- server_side_timed_grant": {
+  "result": {
+   "action_taken": "Timed server-side grant ignored: the user's subscription already runs until FAR_FUTURE, not earlier than the grant",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Timed server-side grant ignored: the user's subscription already runs until FAR_FUTURE, not earlier than the grant"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- store_access_level_active_basic": {
+  "result": {
+   "action_taken": "Access level updated to 'premium->basic'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- store_access_level_active_premium": {
+  "result": {
+   "action_taken": "Access level updated to 'premium->premium'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- store_access_level_inactive": {
+  "result": {
+   "action_taken": "Access level updated to 'premium->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- stripe_inactive_with_dashboard_base_plan": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_far_future <- stripe_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_far_future <- subscription_expired": {
+  "result": {
+   "action_taken": "Subscription expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- subscription_paused": {
+  "result": {
+   "action_taken": "Subscription paused - maintaining current access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Subscription is paused - monitoring for status changes"
+   ]
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- subscription_refunded": {
+  "result": {
+   "action_taken": "Subscription refunded - downgraded to FREE tier (product: <event product>)",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- subscription_renewal_cancelled": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- subscription_renewal_reactivated": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- subscription_renewed": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- subscription_renewed_already_expired": {
+  "result": {
+   "action_taken": "Subscription already expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- subscription_renewed_premium_year": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- subscription_started": {
+  "result": {
+   "action_taken": "Subscription subscription started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- trial_converted": {
+  "result": {
+   "action_taken": "Trial converted to paid subscription - maintained SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- trial_expired": {
+  "result": {
+   "action_taken": "Trial expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- trial_renewal_cancelled": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- trial_renewal_reactivated": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_far_future <- trial_started": {
+  "result": {
+   "action_taken": "Trial started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_far_future <- trial_started_already_expired": {
+  "result": {
+   "action_taken": "Trial already expired on start - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- app_store_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_lapsed <- billing_issue_detected": {
+  "result": {
+   "action_taken": "Billing issue detected - user notified, monitoring subscription status",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Billing issue detected - subscription may be at risk"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_lapsed <- dashboard_basic_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- dashboard_basic_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_lapsed <- dashboard_basic_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- dashboard_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_lapsed <- dashboard_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- dashboard_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_lapsed <- dashboard_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- data_pack_purchase": {
+  "result": {
+   "action_taken": "Data package purchased - <event package> extended, upgraded to CONSUMABLE_ACTIVE tier",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": false,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": "<start limit + event package size>",
+   "next_reset": null,
+   "package_id": "<event package>",
+   "used": 10,
+   "writes": [
+    "add_package:<event package>:extend"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- data_pack_refunded": {
+  "result": {
+   "action_taken": "Purchase refunded for <event product> - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- entered_grace_period": {
+  "result": {
+   "action_taken": "Entered grace period - subscription access maintained temporarily",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "User in grace period - subscription access may end soon"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_lapsed <- lifetime_purchase": {
+  "result": {
+   "action_taken": "Lifetime purchase - upgraded to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- play_store_inactive_with_server_side_product": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- play_store_lifetime_with_dashboard_basic_product": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- server_side_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_lapsed <- server_side_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- server_side_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_lapsed <- server_side_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- store_access_level_active_basic": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->basic'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_lapsed <- store_access_level_active_premium": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->premium'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- store_access_level_inactive": {
+  "result": {
+   "action_taken": "Access level updated to 'basic->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- stripe_inactive_with_dashboard_base_plan": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_lapsed <- stripe_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "subscription_lapsed <- subscription_expired": {
+  "result": {
+   "action_taken": "Subscription expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- subscription_paused": {
+  "result": {
+   "action_taken": "Subscription paused - maintaining current access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": [
+    "Subscription is paused - monitoring for status changes"
+   ]
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_lapsed <- subscription_refunded": {
+  "result": {
+   "action_taken": "Subscription refunded - downgraded to FREE tier (product: <event product>)",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- subscription_renewal_cancelled": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_lapsed <- subscription_renewal_reactivated": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_lapsed <- subscription_renewed": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- subscription_renewed_already_expired": {
+  "result": {
+   "action_taken": "Subscription already expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- subscription_renewed_premium_year": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- subscription_started": {
+  "result": {
+   "action_taken": "Subscription subscription started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- trial_converted": {
+  "result": {
+   "action_taken": "Trial converted to paid subscription - maintained SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- trial_expired": {
+  "result": {
+   "action_taken": "Trial expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- trial_renewal_cancelled": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_lapsed <- trial_renewal_reactivated": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "PAST",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "subscription_lapsed <- trial_started": {
+  "result": {
+   "action_taken": "Trial started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "subscription_lapsed <- trial_started_already_expired": {
+  "result": {
+   "action_taken": "Trial already expired on start - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "SUBSCRIPTION",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- app_store_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "third <- billing_issue_detected": {
+  "result": {
+   "action_taken": "Billing issue detected - user notified, monitoring subscription status",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": [
+    "Billing issue detected - subscription may be at risk"
+   ]
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- dashboard_basic_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- dashboard_basic_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "third <- dashboard_basic_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- dashboard_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "third <- dashboard_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- dashboard_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "third <- dashboard_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- data_pack_purchase": {
+  "result": {
+   "action_taken": "Data package purchased - <event package> extended, upgraded to CONSUMABLE_ACTIVE tier",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": false,
+   "tier_after": "CONSUMABLE_ACTIVE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 2
+  },
+  "traffic": {
+   "limit": "<start limit + event package size>",
+   "next_reset": null,
+   "package_id": "<event package>",
+   "used": 10,
+   "writes": [
+    "add_package:<event package>:extend"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- data_pack_refunded": {
+  "result": {
+   "action_taken": "Purchase refunded for <event product> - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- entered_grace_period": {
+  "result": {
+   "action_taken": "Entered grace period - subscription access maintained temporarily",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": [
+    "User in grace period - subscription access may end soon"
+   ]
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- lifetime_purchase": {
+  "result": {
+   "action_taken": "Lifetime purchase - upgraded to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "LIFETIME",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- play_store_inactive_with_server_side_product": {
+  "result": {
+   "action_taken": "Access level updated to 'None->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- play_store_lifetime_with_dashboard_basic_product": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- server_side_event_without_is_active": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "third <- server_side_lifetime_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to LIFETIME tier with unlimited traffic",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "LIFETIME",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 4
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- server_side_revoke": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "third <- server_side_timed_grant": {
+  "result": {
+   "action_taken": "Access level activated - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- store_access_level_active_basic": {
+  "result": {
+   "action_taken": "Access level updated to 'None->basic'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "basic",
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "third <- store_access_level_active_premium": {
+  "result": {
+   "action_taken": "Access level updated to 'None->premium'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": "premium",
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 1
+ },
+ "third <- store_access_level_inactive": {
+  "result": {
+   "action_taken": "Access level updated to 'None->None'",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- stripe_inactive_with_dashboard_base_plan": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "third <- stripe_inactive_with_dashboard_product": {
+  "result": {
+   "action_taken": "Access level deactivated - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 2
+ },
+ "third <- subscription_expired": {
+  "result": {
+   "action_taken": "Subscription expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": true,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- subscription_paused": {
+  "result": {
+   "action_taken": "Subscription paused - maintaining current access level",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": [
+    "Subscription is paused - monitoring for status changes"
+   ]
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- subscription_refunded": {
+  "result": {
+   "action_taken": "Subscription refunded - downgraded to FREE tier (product: <event product>)",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- subscription_renewal_cancelled": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- subscription_renewal_reactivated": {
+  "result": {
+   "action_taken": "Subscription renewal subscription renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- subscription_renewed": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- subscription_renewed_already_expired": {
+  "result": {
+   "action_taken": "Subscription already expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- subscription_renewed_premium_year": {
+  "result": {
+   "action_taken": "Subscription subscription renewed - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FAR_FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- subscription_started": {
+  "result": {
+   "action_taken": "Subscription subscription started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- trial_converted": {
+  "result": {
+   "action_taken": "Trial converted to paid subscription - maintained SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- trial_expired": {
+  "result": {
+   "action_taken": "Trial expired - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- trial_renewal_cancelled": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal cancelled",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- trial_renewal_reactivated": {
+  "result": {
+   "action_taken": "Trial renewal trial renewal reactivated",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "THIRD",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 3
+  },
+  "traffic": {
+   "limit": 1000,
+   "next_reset": null,
+   "package_id": "bandwidth.default",
+   "used": 10,
+   "writes": []
+  },
+  "user_writes": 0
+ },
+ "third <- trial_started": {
+  "result": {
+   "action_taken": "Trial started - set to SUBSCRIPTION tier with unlimited traffic (product: <event package>)",
+   "errors": [],
+   "package_added": "<event package>",
+   "package_as_new": true,
+   "tier_after": "SUBSCRIPTION",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": "FUTURE",
+   "tier": 1
+  },
+  "traffic": {
+   "limit": null,
+   "next_reset": null,
+   "package_id": null,
+   "used": 0,
+   "writes": [
+    "set_unlimited"
+   ]
+  },
+  "user_writes": 1
+ },
+ "third <- trial_started_already_expired": {
+  "result": {
+   "action_taken": "Trial already expired on start - downgraded to FREE tier",
+   "errors": [],
+   "package_added": null,
+   "package_as_new": null,
+   "tier_after": "FREE",
+   "tier_before": "THIRD",
+   "warnings": []
+  },
+  "tier": {
+   "access_level_id": null,
+   "active_until": null,
+   "tier": 0
+  },
+  "traffic": {
+   "limit": "<default package size>",
+   "next_reset": "ttl",
+   "package_id": "bandwidth.default",
+   "used": 0,
+   "writes": [
+    "add_package:bandwidth.default:new"
+   ]
+  },
+  "user_writes": 1
+ }
+}

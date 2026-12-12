@@ -1,0 +1,315 @@
+version: "3.8"
+services:
+  # GeoIP database initialization service
+  geoip-init:
+    build:
+      context: .
+      dockerfile: docker/geoip.Dockerfile
+    volumes:
+      - geoip-data:/opt/geoip
+    networks:
+      - backend
+    restart: "no"
+
+  nginx:
+    container_name: nginx-proxy
+    build:
+      context: .
+      dockerfile: docker/proxy.Dockerfile
+      args:
+        # Networks of the reverse proxies in front (see docker/proxy.Dockerfile); from the shell or .env.
+        TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-}
+    ports:
+      # On every interface: the balancer on another machine reaches it over the private network.
+      - "15000:8080"
+    networks:
+      - backend
+    depends_on:
+      - geoip-init
+      - web-app-1
+      - web-app-2
+      - web-app-3
+      - web-app-4
+      - task-app-1
+      - task-app-2
+    restart: unless-stopped
+
+  web-app-1:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: web_app
+    environment:
+      # From the .env file next to this one (the deploy writes it) or the shell; empty = no Vault.
+      VAULT_URL: ${VAULT_URL:-}
+      VAULT_TOKEN: ${VAULT_TOKEN:-}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # The catalogue directory in the image (the deploy writes /code/config/catalog to .env); empty = the
+      # config package's example catalogue.
+      DUALITY_CONFIG_CATALOG: ${DUALITY_CONFIG_CATALOG:-}
+    ports:
+      # Loopback only: requests from outside come through nginx (port 15000), which reaches the apps on the
+      # backend network; the deploy's health gate calls 127.0.0.1:15001 on the server.
+      - "127.0.0.1:15001:5001"
+    dns:
+      - 1.1.1.1
+      - 8.8.4.4
+      - 8.8.8.8
+    expose:
+      - "5001"
+    volumes:
+      - geoip-data:/opt/geoip:ro
+    depends_on:
+      # Started once the databases are in the volume: the service opens them on the first request.
+      geoip-init:
+        condition: service_completed_successfully
+    networks:
+      backend:
+        aliases:
+          - web-app-1
+#    depends_on:
+#      - db-mongo
+#      - db-redis
+    restart: unless-stopped
+
+  web-app-2:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: web_app
+    environment:
+      # From the .env file next to this one (the deploy writes it) or the shell; empty = no Vault.
+      VAULT_URL: ${VAULT_URL:-}
+      VAULT_TOKEN: ${VAULT_TOKEN:-}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # The catalogue directory in the image (the deploy writes /code/config/catalog to .env); empty = the
+      # config package's example catalogue.
+      DUALITY_CONFIG_CATALOG: ${DUALITY_CONFIG_CATALOG:-}
+    ports:
+      - "127.0.0.1:15002:5001"
+    dns:
+      - 1.1.1.1
+      - 8.8.4.4
+      - 8.8.8.8
+    expose:
+      - "5001"
+    volumes:
+      - geoip-data:/opt/geoip:ro
+    depends_on:
+      # Started once the databases are in the volume: the service opens them on the first request.
+      geoip-init:
+        condition: service_completed_successfully
+    networks:
+      backend:
+        aliases:
+          - web-app-2
+#    depends_on:
+#      - db-mongo
+#      - db-redis
+    restart: unless-stopped
+
+  web-app-3:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: web_app
+    environment:
+      # From the .env file next to this one (the deploy writes it) or the shell; empty = no Vault.
+      VAULT_URL: ${VAULT_URL:-}
+      VAULT_TOKEN: ${VAULT_TOKEN:-}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # The catalogue directory in the image (the deploy writes /code/config/catalog to .env); empty = the
+      # config package's example catalogue.
+      DUALITY_CONFIG_CATALOG: ${DUALITY_CONFIG_CATALOG:-}
+    ports:
+      - "127.0.0.1:15003:5001"
+    dns:
+      - 1.1.1.1
+      - 8.8.4.4
+      - 8.8.8.8
+    expose:
+      - "5001"
+    volumes:
+      - geoip-data:/opt/geoip:ro
+    depends_on:
+      # Started once the databases are in the volume: the service opens them on the first request.
+      geoip-init:
+        condition: service_completed_successfully
+    networks:
+      backend:
+        aliases:
+          - web-app-3
+    #    depends_on:
+    #      - db-mongo
+    #      - db-redis
+    restart: unless-stopped
+
+  web-app-4:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: web_app
+    environment:
+      # From the .env file next to this one (the deploy writes it) or the shell; empty = no Vault.
+      VAULT_URL: ${VAULT_URL:-}
+      VAULT_TOKEN: ${VAULT_TOKEN:-}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # The catalogue directory in the image (the deploy writes /code/config/catalog to .env); empty = the
+      # config package's example catalogue.
+      DUALITY_CONFIG_CATALOG: ${DUALITY_CONFIG_CATALOG:-}
+    ports:
+      - "127.0.0.1:15004:5001"
+    expose:
+      - "5001"
+    dns:
+      - 1.1.1.1
+      - 8.8.4.4
+      - 8.8.8.8
+    volumes:
+      - geoip-data:/opt/geoip:ro
+    depends_on:
+      # Started once the databases are in the volume: the service opens them on the first request.
+      geoip-init:
+        condition: service_completed_successfully
+    networks:
+      backend:
+        aliases:
+          - web-app-4
+    #    depends_on:
+    #      - db-mongo
+    #      - db-redis
+    restart: unless-stopped
+
+  task-app-1:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: task_app
+    environment:
+      # From the .env file next to this one (the deploy writes it) or the shell; empty = no Vault.
+      VAULT_URL: ${VAULT_URL:-}
+      VAULT_TOKEN: ${VAULT_TOKEN:-}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # The catalogue directory in the image (the deploy writes /code/config/catalog to .env); empty = the
+      # config package's example catalogue.
+      DUALITY_CONFIG_CATALOG: ${DUALITY_CONFIG_CATALOG:-}
+    dns:
+      - 1.1.1.1
+      - 8.8.4.4
+      - 8.8.8.8
+    networks:
+      backend:
+        aliases:
+          - task-app-1
+    #    depends_on:
+    #      - db-mongo
+    #      - db-redis
+    restart: unless-stopped
+
+  task-app-2:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: task_app
+    environment:
+      # From the .env file next to this one (the deploy writes it) or the shell; empty = no Vault.
+      VAULT_URL: ${VAULT_URL:-}
+      VAULT_TOKEN: ${VAULT_TOKEN:-}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # The catalogue directory in the image (the deploy writes /code/config/catalog to .env); empty = the
+      # config package's example catalogue.
+      DUALITY_CONFIG_CATALOG: ${DUALITY_CONFIG_CATALOG:-}
+    dns:
+      - 1.1.1.1
+      - 8.8.4.4
+      - 8.8.8.8
+    networks:
+      backend:
+        aliases:
+          - task-app-2
+    #    depends_on:
+    #      - db-mongo
+    #      - db-redis
+    restart: unless-stopped
+
+  heartbeat-app-1:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: heartbeat
+    environment:
+      # From the .env file next to this one (the deploy writes it) or the shell; empty = no Vault.
+      VAULT_URL: ${VAULT_URL:-}
+      VAULT_TOKEN: ${VAULT_TOKEN:-}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # The catalogue directory in the image (the deploy writes /code/config/catalog to .env); empty = the
+      # config package's example catalogue.
+      DUALITY_CONFIG_CATALOG: ${DUALITY_CONFIG_CATALOG:-}
+    dns:
+      - 1.1.1.1
+      - 8.8.4.4
+      - 8.8.8.8
+    networks:
+      backend:
+        aliases:
+          - heartbeat-app-1
+    #    depends_on:
+    #      - db-mongo
+    #      - db-redis
+    restart: unless-stopped
+
+#  db-mongo:
+#    container_name: mongo
+#    image: "mongo:latest"
+#    ports:
+#      - "15011:27017"
+#    volumes:
+#      - ./db:/data/db
+#    networks:
+#      backend:
+#        aliases:
+#          - mongo
+#    restart: unless-stopped
+
+#  db-redis:
+#    container_name: redis
+#    image: "redis:alpine"
+#    ports:
+#      - "15012:6379"
+#    networks:
+#      backend:
+#        aliases:
+#          - redis
+#    restart: unless-stopped
+
+#  vault:
+#    container_name: vault
+#    build:
+#      context: .
+#      dockerfile: docker/vault.Dockerfile
+#    ports:
+#      - "15010:8200"
+#    environment:
+#      - VAULT_DEV_ROOT_TOKEN_ID=myroot
+#    command: server -dev -config=/vault/config/vault-config.json
+#    cap_add:
+#      - IPC_LOCK
+#    networks:
+#      backend:
+#        aliases:
+#          - vault
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  geoip-data:
+    driver: local

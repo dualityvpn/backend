@@ -1,0 +1,140 @@
+{
+  "log": {
+    "access": "access.log",
+    "error": "error.log",
+    "loglevel": "warning",
+    "dnsLog": false,
+    "dns_log": false
+  },
+  "routing": {
+    "rules": [
+      {
+        "type": "field",
+        "domain": [
+          "geosite:category-ads-all"
+        ],
+        "outbound_tag": "block"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "geosite:cn"
+        ],
+        "outbound_tag": "direct"
+      },
+      {
+        "type": "field",
+        "ip": [
+          "geoip:private"
+        ],
+        "outbound_tag": "direct"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "backup-required.com",
+          "alternative.net"
+        ],
+        "outbound_tag": "proxy-backup"
+      },
+      {
+        "type": "field",
+        "network": "tcp,udp",
+        "outbound_tag": "proxy-main"
+      }
+    ],
+    "domain_strategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 8080,
+      "protocol": "http",
+      "settings": {
+        "allowTransparent": false
+      },
+      "tag": "http-in"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 1080,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "tag": "socks-in"
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "main.example.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "12345678-1234-1234-1234-123456789012",
+                "flow": "xtls-rprx-vision",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "proxy-main",
+      "stream_settings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "main.example.com",
+          "allowInsecure": false
+        }
+      }
+    },
+    {
+      "protocol": "vmess",
+      "settings": {
+        "vnext": [
+          {
+            "address": "backup.example.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "87654321-4321-4321-4321-210987654321",
+                "security": "auto"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "proxy-backup",
+      "stream_settings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/ray"
+        },
+        "tlsSettings": {
+          "serverName": "backup.example.com"
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "settings": {},
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "settings": {
+        "response": {
+          "type": "http"
+        }
+      },
+      "tag": "block"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+# A whole backend on one machine: the API, the task worker, the server monitor, MongoDB and Redis.
+# No Vault, no payment provider, no bots. See docs/SELF_HOSTING.md.
+#
+#   cp settings.example.toml settings.toml   # then edit the four secrets in it
+#   docker compose -f docker-compose.selfhost.yml up --build
+#
+# The API listens on http://127.0.0.1:15001. Put a TLS reverse proxy in front before it is used
+# from outside the machine.
+
+x-app: &app
+  build:
+    context: .
+    args:
+      ENVIRONMENT: production
+  environment:
+    # Settings come from settings.toml below; an empty address switches Vault off.
+    VAULT_URL: ""
+    ENVIRONMENT: production
+  volumes:
+    - ./settings.toml:/code/src/.settings.toml:ro
+    - geoip-data:/opt/geoip:ro
+  depends_on:
+    mongo:
+      condition: service_started
+    redis:
+      condition: service_started
+    geoip-init:
+      condition: service_completed_successfully
+  networks:
+    - backend
+  restart: unless-stopped
+
+services:
+  geoip-init:
+    build:
+      context: .
+      dockerfile: docker/geoip.Dockerfile
+    volumes:
+      - geoip-data:/opt/geoip
+    networks:
+      - backend
+    restart: "no"
+
+  web:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: web_app
+        ENVIRONMENT: production
+    ports:
+      - "127.0.0.1:15001:5001"
+
+  tasks:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: task_app
+        ENVIRONMENT: production
+
+  heartbeat:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        APP_ROLE: heartbeat
+        ENVIRONMENT: production
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - backend
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    networks:
+      - backend
+    restart: unless-stopped
+
+networks:
+  backend:
+
+volumes:
+  geoip-data:
+  mongo-data:
+  redis-data:

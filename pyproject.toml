@@ -1,0 +1,111 @@
+[project]
+name = "duality-user-api"
+version = "0.1.0"
+description = "Duality VPN backend: accounts, plans, traffic limits and VPN access"
+authors = [{ name = "Duality VPN" }]
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+
+dependencies = [
+    "pyjwt>=2.8.0",
+    "fastapi>=0.101.1",
+    "ujson>=5.8.0",
+    "elastic-apm>=6.18.0",
+    "motor>=3.2.0",
+    "bcrypt>=4.0.1",
+    "uvicorn>=0.23.2",
+    "python-multipart>=0.0.6",
+    "httpx==0.28.1",
+    "email-validator>=2.1.0.post1",
+    "uvloop>=0.19.0",
+    "aiofile>=3.8.8",
+    "hiredis==2.2.2",
+    "redis==4.5.4",
+    "msgpack>=1.0.8",
+    "jinja2>=3.1.4",
+    "sentry-sdk[arq]>=2.13.0",
+    "pystmark>=0.5.3",
+    "aioapns>=3.3.1",
+    "arq>=0.26.1",
+    "pydantic-extra-types>=2.9.0",
+    "pycountry>=24.6.1",
+    "pytz>=2024.2",
+    "aiogram>=3.19.0",
+    "clickhouse-connect>=0.8.17",
+    "geoip2>=4.8.0",
+    "firebase-admin>=6.9.0",
+    "duality-config",
+]
+
+# duality-config is the canonical single source for products/plans/prices,
+# consumed live at runtime. Pinned to a release tag of its public repository.
+[tool.uv.sources]
+duality-config = { git = "https://github.com/dualityvpn/config.git", tag = "v9.0.0" }
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.11.0",
+]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = [
+    "-ra",
+    "-v"
+]
+# Collect the full suite: a bare `pytest` runs what CI runs (`pytest test`). Every
+# test under test/ runs headless (no live DB/network required).
+testpaths = ["test"]
+# The suite imports the application as it runs (`src` on the path) and its own helpers as
+# the `test` package, so no test edits sys.path.
+pythonpath = ["src", "."]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+    "basic: marks tests as basic functionality tests",
+    "advanced: marks tests as advanced feature tests",
+    "protocols: marks tests as protocol-specific tests",
+    "validation: marks tests as validation and error handling tests",
+    "file_ops: marks tests as file operation tests",
+    "stream_settings: marks tests as stream settings tests",
+    "transport_detailed: marks tests as detailed transport tests",
+    "real_world: marks tests as real-world configuration tests",
+    "real_world_transports: marks tests as real-world transport tests"
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/migrations/*",
+    "*/venv/*",
+    "*/.venv/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

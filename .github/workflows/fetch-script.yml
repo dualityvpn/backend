@@ -1,0 +1,33 @@
+name: fetch.sh
+
+# scripts/fetch.sh is a copy of fetch/fetch.sh in dualityvpn/config. It is edited there and copied
+# here; this check fails when the two differ.
+on:
+  push:
+    paths:
+      - scripts/fetch.sh
+      - .github/workflows/fetch-script.yml
+  pull_request:
+    paths:
+      - scripts/fetch.sh
+      - .github/workflows/fetch-script.yml
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  same-as-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: scripts/fetch.sh is fetch/fetch.sh of dualityvpn/config
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/dualityvpn/config/main/fetch/fetch.sh -o "$RUNNER_TEMP/fetch.sh"
+          if ! cmp -s scripts/fetch.sh "$RUNNER_TEMP/fetch.sh"; then
+            echo "::error file=scripts/fetch.sh::differs from fetch/fetch.sh in dualityvpn/config; edit it there and copy it here"
+            diff "$RUNNER_TEMP/fetch.sh" scripts/fetch.sh || true
+            exit 1
+          fi

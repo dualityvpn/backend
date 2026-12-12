@@ -1,0 +1,32 @@
+# Settings of a self-hosted backend. Copy to settings.toml and edit.
+# Every key here overrides the default of the same name in src/settings.py; keys that are left
+# out keep their defaults (payments, bots, Firebase, Sentry and e-mail are off by default).
+
+# --- Secrets: set all four, each to its own long random string -------------------------------
+# e.g.  python3 -c "import secrets; print(secrets.token_urlsafe(48))"
+JWT_SECRET = ""            # signs the users' access and refresh tokens
+MANAGEMENT_USER = ""       # user name of the admin API (/v1/admin/..., HTTP basic auth)
+MANAGEMENT_PASSWORD = ""   # its password
+DISCOVERY_KEY = ""         # a server presents it when it registers (/v1/system/discover/...)
+
+# --- Service ---------------------------------------------------------------------------------
+APP_DOMAIN = "vpn.example.org"   # the public host name of this API
+SIGNUP_ENABLED = true            # let people create accounts with e-mail and password
+
+# --- Storage (the services of docker-compose.selfhost.yml) -----------------------------------
+[MONGO_DATABASE]
+label = "default_mongo"
+dbms = "mongodb"
+host = "mongo"
+port = 27017
+db = "users"
+user = ""
+password = ""
+auth_source = "admin"
+
+[REDIS_DATABASE]
+label = "default_redis"
+dbms = "redis"
+host = "redis"
+port = 6379
+db = 0
