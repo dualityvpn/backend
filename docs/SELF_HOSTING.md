@@ -4,7 +4,7 @@ What this gives you: the API the apps talk to, with accounts, regions, servers a
 machine. Payments, the Telegram bots, Firebase sign-in, push notifications, e-mail and Sentry are
 separate integrations; all of them are off until you configure them.
 
-State of this guide (4 Dec 2026): the steps under "Without Docker" and "First setup" were run on
+State of this guide (4 Dec 2026): the steps under "From the checkout" and "First setup" were run on
 a clean checkout, up to a registered server and a user with a plan. The compose file was written
 from them and has not been run yet. Handing out a VPN config was not run either: it needs a real
 server (see `dualityvpn/node`).
@@ -30,7 +30,10 @@ listed in `downloads.lock` into the `geoip-data` volume: DB-IP Lite, CC BY 4.0,
 [IP Geolocation by DB-IP](https://db-ip.com). It downloads them from GitHub on the first start
 only; a later start finds them in the volume with the pinned checksums.
 
-### Without Docker
+### From the checkout
+
+The application runs from the checkout, without the compose file. MongoDB 7 and Redis 7 run in
+Docker here; a local install of each works the same.
 
 ```
 uv sync --frozen --no-dev --no-install-project
@@ -102,7 +105,7 @@ With Docker the directory has to be inside the containers. Mount it into the thr
     - ./my-catalog:/catalog:ro
 ```
 
-Without Docker, set the variable in the shell that starts the processes
+Running from the checkout, set the variable in the shell that starts the processes
 (`DUALITY_CONFIG_CATALOG=$PWD/my-catalog make web`). Unset or empty means the package's
 example catalogue.
 
