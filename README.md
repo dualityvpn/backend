@@ -134,7 +134,8 @@ The API answers on `http://127.0.0.1:15001`. The compose file starts the three p
 MongoDB 7 and Redis 7, and mounts `settings.toml` as `src/.settings.toml`. Put a TLS reverse proxy
 in front before anything outside the machine uses it.
 
-Without Docker, with Python 3.11 and [uv](https://docs.astral.sh/uv/):
+From the checkout, without the compose file, with Python 3.11 and [uv](https://docs.astral.sh/uv/). MongoDB 7 and Redis 7
+run in Docker here; a local install of each works the same:
 
 ```
 uv sync --frozen --no-dev --no-install-project
