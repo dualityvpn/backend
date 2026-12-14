@@ -17,16 +17,16 @@ server (see `dualityvpn/node`).
 ## Start
 
 ```
-cp settings.example.toml settings.toml
+cp selfhost/settings.example.toml selfhost/settings.toml
 # set JWT_SECRET, MANAGEMENT_USER, MANAGEMENT_PASSWORD and DISCOVERY_KEY in it
-docker compose -f docker-compose.selfhost.yml up --build
+docker compose -f selfhost/compose.yml up --build
 ```
 
 The API answers on `http://127.0.0.1:15001`; `/docs` lists every
 endpoint.
 
 Before the three processes start, the `geoip-init` container puts the country and ASN databases
-listed in `downloads.lock` into the `geoip-data` volume: DB-IP Lite, CC BY 4.0,
+listed in `deps/downloads.lock` into the `geoip-data` volume: DB-IP Lite, CC BY 4.0,
 [IP Geolocation by DB-IP](https://db-ip.com). It downloads them from GitHub on the first start
 only; a later start finds them in the volume with the pinned checksums.
 
@@ -39,7 +39,7 @@ Docker here; a local install of each works the same.
 uv sync --frozen --no-dev --no-install-project
 docker run -d -p 127.0.0.1:27017:27017 mongo:7
 docker run -d -p 127.0.0.1:6379:6379 redis:7-alpine
-cp settings.example.toml src/.settings.toml     # host = "127.0.0.1" for both databases
+cp selfhost/settings.example.toml src/.settings.toml     # host = "127.0.0.1" for both databases
 make fetch                                      # and GEOIP_DIR = "geoip" in src/.settings.toml
 PYTHONPATH=src uv run --no-sync uvicorn application.web.start:application --port 5001
 ```
@@ -96,7 +96,7 @@ not start when one is missing (`CatalogNotFound` names the directory and the fil
 catalogue lacks a free-plan number or a product for one of the packages (`CatalogueError`).
 
 With Docker the directory has to be inside the containers. Mount it into the three services of
-`docker-compose.selfhost.yml` (the `volumes` and `environment` of `x-app`):
+`selfhost/compose.yml` (the `volumes` and `environment` of `x-app`):
 
 ```
   environment:

@@ -40,10 +40,10 @@ CLAUDE.md
 
 settings.toml
 
-# Put in place by scripts/fetch.sh (downloads.lock)
+# Put in place by deps/fetch.sh (deps/downloads.lock)
 /geoip/
 /config/catalog/
-# The private payment providers the deploy puts in place (scripts/fetch.sh)
+# The private payment providers the deploy puts in place (deps/fetch.sh)
 /providers/package/
 # The clone of the private assets made in CI and on the deploy; its remote URL can hold a token
 /.assets-cache/

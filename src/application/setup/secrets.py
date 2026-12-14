@@ -25,5 +25,5 @@ def require_secrets() -> None:
     if problems:
         raise RuntimeError(
             "Refusing to start: " + "; ".join(problems)
-            + ". Set them in Vault or in src/.settings.toml (see settings.example.toml)."
+            + ". Set them in Vault or in src/.settings.toml (see selfhost/settings.example.toml)."
         )
