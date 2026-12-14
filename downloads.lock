@@ -21,7 +21,7 @@ to      = geoip/dbip-asn-lite.mmdb
 
 # The product catalogue (config/catalog/products.json, plans.json, paywalls.json). Without access to
 # the private assets nothing is copied and the service runs on the config package's example
-# catalogue (README, "What a build downloads").
+# catalogue (wiki, "Build and run", "What a build downloads").
 [private assets]
 platform = backend
 tag      = v31

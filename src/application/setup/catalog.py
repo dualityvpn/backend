@@ -1,7 +1,7 @@
 """The product catalogue a process runs with, checked once when it starts.
 
-Only the duality-config package reads the catalogue (README, "What a build downloads"): from the directory named
-by DUALITY_CONFIG_CATALOG, or its example catalogue when the variable is unset or empty.
+Only the duality-config package reads the catalogue (wiki, "Build and run", "What a build downloads"): from the
+directory named by DUALITY_CONFIG_CATALOG, or its example catalogue when the variable is unset or empty.
 ``require_catalog`` asks the package for every document of it once, so a deploy whose directory lacks one stops at
 start with the package's CatalogNotFound, not at the first purchase; then it builds the backend's
 data packages and their codes from it, so a catalogue that lacks a number or a product the backend

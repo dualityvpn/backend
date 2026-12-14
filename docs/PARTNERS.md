@@ -264,7 +264,7 @@ less what came through any of its links, archived ones included.
 ### Keys from the operator
 
 An operator can give a partner voucher keys to give away (a giveaway in a video, keys for a contest). Keys are made
-as for a reseller (`POST /v1/admin/voucher/batch` or `/voucher_batch`, docs/VOUCHERS.md), then the batch is given to
+as for a reseller (`POST /v1/admin/voucher/batch` or `/voucher_batch`, [Vouchers](https://github.com/dualityvpn/backend/wiki/Vouchers)), then the batch is given to
 the partner's campaign, an explicit act of its own (`src/usecases/api/admin/vouchers/partner.py`):
 
 | Route (basic auth, `admin_rate_limiter`) | Use case | What it does | Refusals |
