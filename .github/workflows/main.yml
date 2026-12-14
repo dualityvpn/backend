@@ -37,13 +37,13 @@ jobs:
             git fetch origin
             git checkout staging
             git reset --hard origin/staging
-            # The catalogue (config/catalog/*.json, downloads.lock) before the build, which copies config/ into the image.
+            # The catalogue (config/catalog/*.json, deps/downloads.lock) before the build, which copies config/ into the image.
             # The clone holds the token in its remote URL: it is removed whether or not the fetch succeeds.
-            ASSETS_REPO_URL='${{ secrets.ASSETS_REPO_URL }}' FETCH_ONLY=assets sh scripts/fetch.sh --require-real || { rm -rf .assets-cache; exit 1; }
+            ASSETS_REPO_URL='${{ secrets.ASSETS_REPO_URL }}' FETCH_ONLY=assets sh deps/fetch.sh --require-real || { rm -rf .assets-cache; exit 1; }
             rm -rf .assets-cache
             # The private payment providers (docs/PAYMENT_METHODS.md) when the secret PROVIDERS_REPO_URL (clone URL with a read
             # token) is set; without it the image has none and every payment method is shown as unavailable.
-            PROVIDERS_REPO_URL='${{ secrets.PROVIDERS_REPO_URL }}' FETCH_ONLY=providers sh scripts/fetch.sh
+            PROVIDERS_REPO_URL='${{ secrets.PROVIDERS_REPO_URL }}' FETCH_ONLY=providers sh deps/fetch.sh
             # Vault's address and token reach the containers when they start (docker-compose.yml reads .env),
             # not through build arguments, which stay readable in the image's layers; so does the catalogue's directory.
             ( umask 077; printf 'VAULT_URL=%s\nVAULT_TOKEN=%s\nENVIRONMENT=%s\nDUALITY_CONFIG_CATALOG=%s\n' '${{secrets.VAULT_URL}}' '${{secrets.VAULT_TOKEN}}' 'staging' '/code/config/catalog' > .env )
@@ -90,13 +90,13 @@ jobs:
             git fetch origin
             git checkout production
             git reset --hard origin/production
-            # The catalogue (config/catalog/*.json, downloads.lock) before the build, which copies config/ into the image.
+            # The catalogue (config/catalog/*.json, deps/downloads.lock) before the build, which copies config/ into the image.
             # The clone holds the token in its remote URL: it is removed whether or not the fetch succeeds.
-            ASSETS_REPO_URL='${{ secrets.ASSETS_REPO_URL }}' FETCH_ONLY=assets sh scripts/fetch.sh --require-real || { rm -rf .assets-cache; exit 1; }
+            ASSETS_REPO_URL='${{ secrets.ASSETS_REPO_URL }}' FETCH_ONLY=assets sh deps/fetch.sh --require-real || { rm -rf .assets-cache; exit 1; }
             rm -rf .assets-cache
             # The private payment providers (docs/PAYMENT_METHODS.md) when the secret PROVIDERS_REPO_URL (clone URL with a read
             # token) is set; without it the image has none and every payment method is shown as unavailable.
-            PROVIDERS_REPO_URL='${{ secrets.PROVIDERS_REPO_URL }}' FETCH_ONLY=providers sh scripts/fetch.sh
+            PROVIDERS_REPO_URL='${{ secrets.PROVIDERS_REPO_URL }}' FETCH_ONLY=providers sh deps/fetch.sh
             # Vault's address and token reach the containers when they start (docker-compose.yml reads .env),
             # not through build arguments, which stay readable in the image's layers; so does the catalogue's directory.
             ( umask 077; printf 'VAULT_URL=%s\nVAULT_TOKEN=%s\nENVIRONMENT=%s\nDUALITY_CONFIG_CATALOG=%s\n' '${{secrets.VAULT_URL}}' '${{secrets.VAULT_TOKEN}}' 'production' '/code/config/catalog' > .env )

@@ -3,7 +3,7 @@
 .DEFAULT_GOAL := help
 .PHONY: help install fetch test audit web worker heartbeat up down
 
-SELFHOST := docker compose -f docker-compose.selfhost.yml
+SELFHOST := docker compose -f selfhost/compose.yml
 
 help: ## List the targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -11,11 +11,11 @@ help: ## List the targets
 install: ## Install the locked dependencies into .venv (uv)
 	uv sync --frozen
 
-fetch: ## Put the country and ASN databases in ./geoip (GEOIP_DIR = "geoip") and, with the private assets, the catalogue in ./catalog (downloads.lock)
-	sh scripts/fetch.sh
+fetch: ## Put the country and ASN databases in ./geoip (GEOIP_DIR = "geoip") and, with the private assets, the catalogue in ./catalog (deps/downloads.lock)
+	sh deps/fetch.sh
 
 test: ## Run the test suite (no network needed)
-	uv run --no-sync pytest test
+	uv run --no-sync pytest tests
 
 audit: ## Check the locked dependencies for known vulnerabilities, as CI does
 	uv export --frozen --no-dev --no-emit-project --no-hashes | grep -v "git+" > /tmp/requirements.audit.txt

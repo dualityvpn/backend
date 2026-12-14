@@ -13,7 +13,7 @@ from usecases.api.vpn.base import BaseVPNUseCase
 from model.vpn.server import VPNServer
 from model.vpn.region import VPNRegion
 
-# Countries the geosite file (downloads.lock) has a `category-<cc>` of: a rule for one of them also
+# Countries the geosite file (deps/downloads.lock) has a `category-<cc>` of: a rule for one of them also
 # matches its sites by domain, so they are offered as a source to every caller.
 GEOSITE_COUNTRIES: frozenset[str] = frozenset({"RU", "CN", "IR"})
 
