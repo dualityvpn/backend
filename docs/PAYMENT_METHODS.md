@@ -81,9 +81,9 @@ one they open `payment_url`.
 
 ## Build
 
-`downloads.lock` pins the private payment providers by tag (`[private payment providers]`). The
+`deps/downloads.lock` pins the private payment providers by tag (`[private payment providers]`). The
 deploy clones them with `PROVIDERS_REPO_URL` (repository secret: a clone URL with a read token) into
-`providers/package` (`FETCH_ONLY=providers sh scripts/fetch.sh`; the clone keeps no `.git`), and
+`providers/package` (`FETCH_ONLY=providers sh deps/fetch.sh`; the clone keeps no `.git`), and
 `docker/app.Dockerfile` installs that package into the service's environment without dependencies.
 Without the secret, or in a clone of this repository, nothing is installed and the service runs with
 no providers.

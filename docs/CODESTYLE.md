@@ -41,7 +41,7 @@ class AdaptyClient:
   password, token, signature, code or link, a request body or a validation input. An account is
   named by its internal UUID only, and a line about a connection (config served, touch) does not
   name the account at all. Of an exception that can carry such data, log `type(e).__name__`.
-  `test/sdk/test_log_privacy.py` enforces the list.
+  `tests/sdk/test_log_privacy.py` enforces the list.
 
 ## Use cases — `usecases/api/**` (the core business unit)
 
@@ -86,9 +86,9 @@ class GetUserStatsUseCase(BaseUseCase):
 
 - `pytest`; files `test_*.py`, classes `Test*`, functions `test_*`; slow ones `@pytest.mark.slow`.
 - No test edits `sys.path`: the application is imported as it runs (`from usecases…`) and
-  test helpers as the `test` package (`from test.telegram.telegram_fakes import …`).
+  test helpers as the `tests` package (`from tests.telegram.telegram_fakes import …`).
 - No catalogue value is a literal in a test: a test picks a product by what it is
-  (`test/fakes/catalog.py`: `Catalogue.subscription("basic", 1)`, `STARS_PRODUCT`, ...) and reads
+  (`tests/fakes/catalog.py`: `Catalogue.subscription("basic", 1)`, `STARS_PRODUCT`, ...) and reads
   its store ids, prices and Stars price from it, so the suite passes on any catalogue.
 - Mock external I/O (`unittest.mock` AsyncMock/patch). Every bug fix ships a regression test
-  (e.g. `test/referral/test_unlimited_traffic_guard.py`).
+  (e.g. `tests/referral/test_unlimited_traffic_guard.py`).

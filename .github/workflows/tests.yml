@@ -37,7 +37,7 @@ jobs:
 
       - name: Run unit tests
         run: |
-          uv run pytest test
+          uv run pytest tests
 
       # Known vulnerabilities of the pinned packages (the private config package is not on PyPI).
       - name: Known vulnerabilities in the dependencies

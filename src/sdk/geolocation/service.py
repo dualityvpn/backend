@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 class GeolocationService:
     """Country and network of an IP address, read from the country and ASN databases"""
 
-    # File names in db_path, as downloads.lock puts them there.
+    # File names in db_path, as deps/downloads.lock puts them there.
     COUNTRY_DATABASE = "dbip-country-lite.mmdb"
     ASN_DATABASE = "dbip-asn-lite.mmdb"
 

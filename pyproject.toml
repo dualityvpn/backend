@@ -56,11 +56,11 @@ addopts = [
     "-ra",
     "-v"
 ]
-# Collect the full suite: a bare `pytest` runs what CI runs (`pytest test`). Every
-# test under test/ runs headless (no live DB/network required).
-testpaths = ["test"]
+# Collect the full suite: a bare `pytest` runs what CI runs (`pytest tests`). Every
+# test under tests/ runs headless (no live DB/network required).
+testpaths = ["tests"]
 # The suite imports the application as it runs (`src` on the path) and its own helpers as
-# the `test` package, so no test edits sys.path.
+# the `tests` package, so no test edits sys.path.
 pythonpath = ["src", "."]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
