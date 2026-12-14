@@ -4,7 +4,7 @@ How the backend decides which VPN servers a client gets, how a connection can en
 server and leave through another, and how connections are spread over the servers of a country.
 Everything here is read from the code of this repository; file names are given so that each
 statement can be checked. The server status, the operator bot and the reports are in
-[`OPERATOR_TOOLS.md`](OPERATOR_TOOLS.md).
+[Operator tools](https://github.com/dualityvpn/backend/wiki/Operator-Tools).
 
 In short:
 
@@ -233,7 +233,7 @@ each available exit server's pool size and whether it is at least the minimum.
 
 The admin API uses HTTP basic auth with `MANAGEMENT_USER` and `MANAGEMENT_PASSWORD`
 (`src/application/web/endpoints/admin.py`). The operator Telegram bot offers the same server and
-region actions ([`OPERATOR_TOOLS.md`](OPERATOR_TOOLS.md)).
+region actions ([Operator tools](https://github.com/dualityvpn/backend/wiki/Operator-Tools)).
 
 ### Add a region
 
