@@ -50,9 +50,9 @@ lists every endpoint.
 ## Quickstart
 
 ```
-cp settings.example.toml settings.toml
+cp selfhost/settings.example.toml selfhost/settings.toml
 # set JWT_SECRET, MANAGEMENT_USER, MANAGEMENT_PASSWORD and DISCOVERY_KEY in it
-docker compose -f docker-compose.selfhost.yml up --build
+docker compose -f selfhost/compose.yml up --build
 ```
 
 The API answers on `http://127.0.0.1:15001`. Put a TLS reverse proxy in front before anything

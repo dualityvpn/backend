@@ -106,13 +106,13 @@ with a region id returns a complete Xray configuration (`VPNGetVPNConfigV3UseCas
    Every configuration also has a `direct_out` (freedom) and a `blackhole` outbound, and an
    observatory that probes the balanced outbounds every 2 minutes (`probeURL`
    `https://www.google.com/generate_204`). A balancer with no working outbound sends traffic to
-   `blackhole`, never outside the tunnel (`test/vpn/test_get_config_fallback.py`).
+   `blackhole`, never outside the tunnel (`tests/vpn/test_get_config_fallback.py`).
 
 6. Every outbound the client dials itself carries the server's IPv4 address next to its host
    name, as `ip_address` in its server entry: the exit server's in a `straight_<cc>_` outbound,
    the bridge's in a `bridge_<cc>_` outbound. A `proxied_<cc>_` outbound has none: the bridge
    reaches the exit server, the client never dials it. `address`, the TLS `serverName` and the
-   WebSocket host stay the host name (`test/vpn/test_get_config_server_ip.py`):
+   WebSocket host stay the host name (`tests/vpn/test_get_config_server_ip.py`):
 
    ```json
    {"address": "de-01.example.com", "port": 443, "password": "<password>",
@@ -184,7 +184,7 @@ Which requests are bridged:
 | `/v1/sub/{token}`, Xray JSON format | `?bridge=1` or `?bridge=0` decides; otherwise the same rule, and a bridged account stays bridged for 30 days | `bridging` in `subscription/serve.py` |
 | `/v1/sub/{token}`, `trojan://` links | Never: a link cannot express a chain | `test_links_never_use_bridges` |
 
-The country comes from the country database (DB-IP Lite, `downloads.lock`;
+The country comes from the country database (DB-IP Lite, `deps/downloads.lock`;
 `src/sdk/geolocation/`) and the `X-Real-IP` header or the peer address
 (`src/sdk/web/dependencies/location.py`). Without the database every request is from `UNKNOWN`
 and nothing is bridged.

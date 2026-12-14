@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 # when a container starts.
 RUN uv sync --frozen --no-dev --no-install-project
 
-# The private payment providers, when the deploy has put them in providers/package (scripts/fetch.sh): installed
+# The private payment providers, when the deploy has put them in providers/package (deps/fetch.sh): installed
 # into the same environment, with no dependencies of their own (they run on the service's). Without them every
 # payment method of the catalogue is shown as unavailable (docs/PAYMENT_METHODS.md).
 COPY providers /providers

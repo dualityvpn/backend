@@ -129,7 +129,7 @@ class Settings(metaclass=SettingMetaclass):
     }
 
     PROJECT_ROOT = os.path.abspath(os.path.join(__file__, "../../"))
-    # Directory of the country and ASN databases (downloads.lock); a relative path is taken from
+    # Directory of the country and ASN databases (deps/downloads.lock); a relative path is taken from
     # PROJECT_ROOT, so "geoip" is where `make fetch` puts them for a run without Docker.
     GEOIP_DIR = "/opt/geoip"
     SRC_ROOT = os.path.abspath(os.path.join(PROJECT_ROOT, "src"))
