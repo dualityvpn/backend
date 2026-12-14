@@ -119,7 +119,7 @@ is a list, or one comma-separated string. Empty by default: no such rule is sent
 ## Watching the servers
 
 What the backend knows about each server, and the operator bot and reports that show it, are in
-[`OPERATOR_TOOLS.md`](OPERATOR_TOOLS.md). Without `STATUS_SERVICE` and ClickHouse the admin API
+[Operator tools](https://github.com/dualityvpn/backend/wiki/Operator-Tools). Without `STATUS_SERVICE` and ClickHouse the admin API
 and the bot's region menus work; the bot's server screens and the traffic reports do not.
 
 ## What is not automatic yet
