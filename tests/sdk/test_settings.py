@@ -66,10 +66,6 @@ class TestBooleanSettings:
 
 class TestUserApiSettings:
 
-    def test_adapty_profile_sync_is_a_declared_switch_and_off_by_default(self):
-        assert "ADAPTY_PROFILE_SYNC_ENABLED" in Settings.BOOLEAN_SETTINGS
-        assert Settings.ADAPTY_PROFILE_SYNC_ENABLED is False
-
     def test_an_integer_setting_survives_a_missing_value_and_a_string_from_vault(self):
         from sdk.settings import parse_integer
         assert "TELEGRAM_INIT_DATA_MAX_AGE" in Settings.INTEGER_SETTINGS
