@@ -244,10 +244,10 @@ class AdaptyClient:
         Make sure an Adapty profile exists for one of our accounts: one idempotent
         POST /profile/. Any 2xx is success; nothing else is.
 
-        Verified live for an EXISTING profile: Adapty answers 200 with the profile
+        Verified live: for a new id Adapty creates the profile with that
+        customer_user_id; for an existing profile it answers 200 with the profile
         unchanged, so "already exists" needs no special case and the call cannot
-        tell "created" from "was there". Creating a profile for a NEW id has NOT
-        been run live.
+        tell "created" from "was there".
 
         The body follows https://adapty.io/docs/api-adapty/operations/createProfile,
         which requires `installation_meta` with `device_id` in it. A server-created

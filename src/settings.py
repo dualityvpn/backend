@@ -32,7 +32,7 @@ class Settings(metaclass=SettingMetaclass):
 
     # Switches the settings layer turns into a real bool, whatever type Vault
     # stores them with (sdk.settings.parse_boolean).
-    BOOLEAN_SETTINGS = ("ADAPTY_PROFILE_SYNC_ENABLED",)
+    BOOLEAN_SETTINGS: tuple[str, ...] = ()
     # Read as ints whatever type Vault stores them with; the code default when
     # missing or not a number (sdk.settings.parse_integer).
     INTEGER_SETTINGS = (
@@ -276,10 +276,3 @@ class Settings(metaclass=SettingMetaclass):
 
     # Adapty Server API Settings
     ADAPTY_SECRET_KEY = ""  # Api-Key for Adapty Server API (e.g., secret_live_...)
-    # Create an Adapty profile for every new account at sign-up (server-side API,
-    # best-effort, done by the background worker). DEFAULT IS OFF; see
-    # AdaptyClient.create_profile for what of the call has been verified live.
-    # Enable per environment with the Vault key `ADAPTY_PROFILE_SYNC_ENABLED`
-    # (settings are read at process start, so a change takes effect on restart
-    # of the web and taskapp containers, no deploy).
-    ADAPTY_PROFILE_SYNC_ENABLED = False

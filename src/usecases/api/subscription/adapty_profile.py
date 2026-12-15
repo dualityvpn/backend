@@ -2,9 +2,10 @@
 An Adapty profile for every account.
 
 Adapty creates profiles from its mobile SDK on first app launch, so an account that
-only ever used the website has none until Adapty makes one from a purchase. This
-module makes the profile exist from registration on. It is hardening: it is NOT a
-proven fix for a website purchase that Adapty did not record.
+only ever used the website has none until its Stripe integration makes one from a
+purchase, and for such a profile Adapty sends no subscription_started webhook. This
+module makes the profile exist from registration on, so a website purchase lands on
+a profile Adapty already knows.
 
 Two entry points:
   * ``schedule_adapty_profile`` - called once per new account from sign-up. It only
@@ -18,18 +19,14 @@ import asyncio
 from uuid import UUID
 
 from adapters.adapty.client import AdaptyClient
-from sdk.settings import parse_boolean
 from settings import Settings
 
 # How long sign-up may wait for the job to be queued (a Redis round trip).
 SCHEDULE_TIMEOUT_SECONDS = 2.0
 
 
-def adapty_profile_sync_enabled() -> bool:
-    # Read through parse_boolean here as well: the deploy branches carry their own
-    # src/settings.py, and a Vault string "false" must never switch this on if that
-    # file does not declare the switch in BOOLEAN_SETTINGS.
-    return parse_boolean(Settings.ADAPTY_PROFILE_SYNC_ENABLED) and bool(Settings.ADAPTY_SECRET_KEY)
+def adapty_configured() -> bool:
+    return bool(Settings.ADAPTY_SECRET_KEY)
 
 
 async def schedule_adapty_profile(user_id: UUID) -> bool:
@@ -37,12 +34,12 @@ async def schedule_adapty_profile(user_id: UUID) -> bool:
     Queue creation of the account's Adapty profile.
 
     Returns:
-        True if the job was queued, False if the feature is off
+        True if the job was queued, False if Adapty has no key here
 
     Raises:
         Exception: If the job could not be queued in time; the caller guards sign-up
     """
-    if not adapty_profile_sync_enabled():
+    if not adapty_configured():
         return False
     from tasks.adapty.ensure_profile import EnsureAdaptyProfileEvent, EnsureAdaptyProfilePayload
     await asyncio.wait_for(
@@ -57,13 +54,13 @@ async def ensure_adapty_profile(user_id: UUID) -> bool:
     Make sure the account has an Adapty profile. Idempotent.
 
     Returns:
-        True if Adapty confirmed the profile (new or already there), False if the
-        feature is off
+        True if Adapty confirmed the profile (new or already there), False if
+        Adapty has no key here
 
     Raises:
         ApplicationError: If Adapty could not be reached or refused the request
     """
-    if not adapty_profile_sync_enabled():
+    if not adapty_configured():
         return False
     client = AdaptyClient(
         secret_key=Settings.ADAPTY_SECRET_KEY,
