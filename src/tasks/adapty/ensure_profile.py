@@ -85,12 +85,11 @@ class EnsureAdaptyProfileEventObserver(Observer):
     async def handle_event(self, event: EnsureAdaptyProfileEvent):
         from usecases.api.subscription.adapty_profile import ensure_adapty_profile
         if not await ensure_adapty_profile(event.data.user_id):
-            # The job exists, so the web process has the feature on. Finishing
-            # quietly here would look like a created profile.
+            # The job exists, so the web process has a key. Finishing quietly here
+            # would look like a created profile.
             logger.warning(
-                "adapty profile: SKIPPED, no profile created: the worker has the feature off "
-                "(ADAPTY_PROFILE_SYNC_ENABLED is not true or ADAPTY_SECRET_KEY is empty in this "
-                "process) while the web process scheduled the job: user_id=%s",
+                "adapty profile: SKIPPED, no profile created: ADAPTY_SECRET_KEY is empty in the "
+                "worker while the web process scheduled the job: user_id=%s",
                 event.data.user_id
             )
 

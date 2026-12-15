@@ -245,3 +245,56 @@ class TestAccessEvents:
         stub_handlers["package"].reset_to_default.assert_awaited_once()
         stub_handlers["package"].set_unlimited.assert_not_called()
         assert user.tier.tier == ProfileTier.FREE
+
+    @staticmethod
+    def _store_access_level(expires_at):
+        """A Play basic access level as Adapty sends it after a purchase: both expiry fields set."""
+        request = build_store_request(
+            AdaptyEventType.ACCESS_LEVEL_UPDATED,
+            access_level_id="basic",
+            is_active=True,
+            expires_at=expires_at,
+        )
+        request.event.event_properties.expires_at = expires_at
+        return request
+
+    @pytest.mark.asyncio
+    async def test_active_store_access_without_a_subscription_grants_it(self, stub_handlers):
+        """A website purchase whose subscription_started never came: the access level grants the tier."""
+        user = Accounts.with_tier()
+        processor = AccessEventProcessor()
+        _install_handlers(processor, stub_handlers, user)
+        expires_at = datetime.now(UTC) + timedelta(days=30)
+
+        with patch.object(processor, "_get_package_handler", return_value=stub_handlers["package"]):
+            await processor.process(self._store_access_level(expires_at))
+
+        stub_handlers["package"].set_unlimited.assert_awaited_once()
+        assert user.tier.tier == ProfileTier.SUBSCRIPTION
+        assert user.tier.active_until == expires_at
+        assert user.tier.access_level_id == "basic"
+
+    @pytest.mark.asyncio
+    async def test_store_access_with_a_subscription_only_records_the_level(self, stub_handlers):
+        user = Accounts.with_tier(tier=ProfileTier.SUBSCRIPTION)
+        processor = AccessEventProcessor()
+        _install_handlers(processor, stub_handlers, user)
+
+        with patch.object(processor, "_get_package_handler", return_value=stub_handlers["package"]):
+            await processor.process(self._store_access_level(datetime.now(UTC) + timedelta(days=30)))
+
+        stub_handlers["tier"].set_user_tier.assert_not_called()
+        stub_handlers["package"].set_unlimited.assert_not_called()
+        assert user.tier.access_level_id == "basic"
+
+    @pytest.mark.asyncio
+    async def test_store_access_that_has_ended_grants_nothing(self, stub_handlers):
+        user = Accounts.with_tier()
+        processor = AccessEventProcessor()
+        _install_handlers(processor, stub_handlers, user)
+
+        with patch.object(processor, "_get_package_handler", return_value=stub_handlers["package"]):
+            await processor.process(self._store_access_level(datetime.now(UTC) - timedelta(minutes=1)))
+
+        stub_handlers["tier"].set_user_tier.assert_not_called()
+        assert user.tier.tier == ProfileTier.FREE
