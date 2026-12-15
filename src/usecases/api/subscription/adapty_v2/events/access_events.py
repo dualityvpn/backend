@@ -52,9 +52,47 @@ class AccessEventProcessor(BaseEventProcessor):
                 return await self._handle_access_level_update_adapty_dashboard(request, user, package_handler, ProductPackage.of(product))
             if product and is_custom_store(request.store):
                 return await self._handle_external_store_purchase(request, user, package_handler, ProductPackage.of(product))
+            if product and self._grants_unrecorded_subscription(request, user):
+                return await self._handle_unrecorded_subscription(request, user, package_handler)
             return await self._handle_access_level_update(request, user, package_handler)
 
         raise ValueError(f"Unhandled access event: {request.event_type}")
+
+    @staticmethod
+    def _grants_unrecorded_subscription(request: ProcessAdaptyEventV2Request, user) -> bool:
+        """
+        An active App Store, Play or Stripe access level while the account is on no
+        subscription: its subscription_started never reached us. Adapty does not send
+        that event for a profile its Stripe integration creates at the purchase.
+        """
+        props = request.event.event_properties
+        return (
+            bool(props.is_active)
+            and props.expires_at is not None
+            and as_utc(props.expires_at) > datetime.now(timezone.utc)
+            and user.tier.tier != ProfileTier.SUBSCRIPTION
+        )
+
+    async def _handle_unrecorded_subscription(
+            self,
+            request: ProcessAdaptyEventV2Request,
+            user,
+            package_handler: PackageHandler
+    ) -> ProcessedEvent:
+        """Grant the subscription this access level is for, as subscription_started would have."""
+        tier_before, tier_after = await self._activate_subscription(
+            user, package_handler,
+            active_until=as_utc(request.event.event_properties.expires_at),
+            access_level_id=request.access_level_id,
+        )
+        action_desc = f"Access level '{request.access_level_id}' active with no subscription - set to {tier_after.name} tier"
+        logger.warning("%s: user_id=%s, event_id=%s", action_desc, request.user_id, request.event_id)
+        return await self._create_processed_event(
+            request=request,
+            action_taken=action_desc,
+            tier_before=tier_before,
+            tier_after=tier_after
+        )
 
     async def _handle_access_level_update(
             self,

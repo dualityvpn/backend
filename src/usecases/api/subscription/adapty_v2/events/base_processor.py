@@ -160,6 +160,23 @@ class BaseEventProcessor(ABC):
         """Set user tier."""
         return await self.tier_handler.set_user_tier(user, tier, active_until, access_level_id)
     
+    async def _activate_subscription(
+        self,
+        user: UserAccount,
+        package_handler: PackageHandler,
+        active_until: Optional[datetime],
+        access_level_id: Optional[str],
+    ) -> tuple[ProfileTier, ProfileTier]:
+        """Put the user on the SUBSCRIPTION tier until ``active_until``: an active subscription has unlimited traffic."""
+        tiers = await self._set_user_tier(
+            user=user,
+            tier=ProfileTier.SUBSCRIPTION,
+            active_until=active_until,
+            access_level_id=access_level_id
+        )
+        await package_handler.set_unlimited()
+        return tiers
+
     async def _downgrade_user(
         self,
         user: UserAccount,

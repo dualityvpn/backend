@@ -23,7 +23,6 @@ from tests.adapty.adapty_api_fakes import FakeAdapty
 from sdk.event.exceptions import ObserverAlreadyRegistered
 from sdk.settings import SettingMetaclass
 from sdk.usecase import ApplicationError
-from settings import Settings
 from tasks.adapty import ensure_profile as task_module
 from tasks.adapty.ensure_profile import EnsureAdaptyProfileEvent
 from usecases.api.auth.firebase_auth.identity import FirebaseIdentity
@@ -37,11 +36,10 @@ from usecases.api.subscription import adapty_profile
 USER_ID = UUID("0b6f1e0a-58c1-4d39-9a53-2f6d7c1f9f10")
 
 
-def _enable(monkeypatch, enabled=True, secret="secret_test_key"):
-    """`enabled` is the value as Vault stores it: the real settings layer reads it."""
+def _enable(monkeypatch, secret="secret_test_key"):
+    """Settings as Vault gives them; the Adapty key alone decides whether profiles are made."""
     monkeypatch.setattr(adapty_profile, "Settings", SettingMetaclass("Settings", (), dict(
-        BOOLEAN_SETTINGS=Settings.BOOLEAN_SETTINGS,
-        ADAPTY_PROFILE_SYNC_ENABLED=enabled, ADAPTY_SECRET_KEY=secret, ENVIRONMENT="production",
+        ADAPTY_SECRET_KEY=secret, ENVIRONMENT="production",
     )))
 
 
@@ -204,24 +202,11 @@ class TestReadProfile:
 
 
 class TestSetting:
-    """How the stored value is read is tested with the settings layer: tests/sdk/test_settings.py."""
 
-    @pytest.mark.parametrize("value,secret,enabled", [
-        (True, "secret_test_key", True), ("true", "secret_test_key", True),
-        (False, "secret_test_key", False), ("false", "secret_test_key", False),
-        (True, "", False), ("true", "", False),
-    ])
-    def test_on_needs_the_switch_and_the_api_key(self, monkeypatch, value, secret, enabled):
-        _enable(monkeypatch, enabled=value, secret=secret)
-        assert adapty_profile.adapty_profile_sync_enabled() is enabled
-
-    @pytest.mark.parametrize("stored", ["false", "0", "no", ""])
-    def test_off_spellings_stay_off_when_the_settings_file_does_not_declare_the_switch(
-            self, monkeypatch, stored):
-        """The deploy branches carry their own src/settings.py."""
-        monkeypatch.setattr(adapty_profile, "Settings", SettingMetaclass("Settings", (), dict(
-            ADAPTY_PROFILE_SYNC_ENABLED=stored, ADAPTY_SECRET_KEY="secret_test_key")))
-        assert adapty_profile.adapty_profile_sync_enabled() is False
+    @pytest.mark.parametrize("secret,configured", [("secret_test_key", True), ("", False), (None, False)])
+    def test_the_api_key_alone_turns_it_on(self, monkeypatch, secret, configured):
+        _enable(monkeypatch, secret=secret)
+        assert adapty_profile.adapty_configured() is configured
 
 
 # ---------------------------------------------------------------- sign-up paths
@@ -350,9 +335,8 @@ class TestProfileAtRegistration:
         assert not response.has_errors(), response.errors
         _created_user_id(user_storage)
 
-    @pytest.mark.parametrize("off", [False, "false", "0", "", None])
-    async def test_setting_off_nothing_is_scheduled_or_called(self, monkeypatch, queue, adapty, path, off):
-        _enable(monkeypatch, enabled=off)
+    async def test_no_api_key_nothing_is_scheduled_or_called(self, monkeypatch, queue, adapty, path):
+        _enable(monkeypatch, secret="")
 
         response, user_storage = await SIGN_UP_PATHS[path]()
 
@@ -360,11 +344,6 @@ class TestProfileAtRegistration:
         _created_user_id(user_storage)
         queue.assert_not_called()
         assert adapty.requests == []
-
-    async def test_default_setting_is_off(self, queue, adapty, path):
-        assert Settings.ADAPTY_PROFILE_SYNC_ENABLED is False
-        await SIGN_UP_PATHS[path]()
-        queue.assert_not_called()
 
 
 @pytest.mark.asyncio
@@ -449,16 +428,9 @@ class TestBackgroundJob:
         await EnsureAdaptyProfileEvent.raise_event({"job_try": 1}, {"user_id": str(USER_ID)})
         assert adapty.user_ids == [str(USER_ID)]
 
-    @pytest.mark.parametrize("off", [False, "false", "0", ""])
-    async def test_setting_off_job_calls_nothing(self, monkeypatch, adapty, off):
-        _enable(monkeypatch, enabled=off)
-        await EnsureAdaptyProfileEvent.raise_event({"job_try": 1}, {"user_id": str(USER_ID)})
-        assert adapty.requests == []
-
-    @pytest.mark.parametrize("worker", [dict(enabled=False), dict(enabled="false"), dict(secret="")])
-    async def test_worker_with_the_feature_off_says_the_job_was_skipped(self, monkeypatch, adapty, caplog, worker):
-        """Web on, worker off: the job must not look like a created profile."""
-        _enable(monkeypatch, **worker)
+    async def test_worker_without_the_key_says_the_job_was_skipped(self, monkeypatch, adapty, caplog):
+        """Web has the key, worker has not: the job must not look like a created profile."""
+        _enable(monkeypatch, secret="")
 
         with caplog.at_level(logging.INFO):
             await EnsureAdaptyProfileEvent.raise_event({"job_try": 1}, {"user_id": str(USER_ID)})
@@ -467,7 +439,7 @@ class TestBackgroundJob:
         (record,) = [r for r in caplog.records if r.name == task_module.logger.name]
         assert record.levelname == "WARNING"
         message = record.getMessage()
-        assert "SKIPPED" in message and "the worker has the feature off" in message
+        assert "SKIPPED" in message and "ADAPTY_SECRET_KEY is empty in the worker" in message
         assert f"user_id={USER_ID}" in message
 
     async def test_no_api_key_job_calls_nothing(self, monkeypatch, adapty):

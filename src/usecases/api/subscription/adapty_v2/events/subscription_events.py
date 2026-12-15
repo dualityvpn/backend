@@ -1,7 +1,6 @@
 import logging
 from datetime import datetime, UTC
 from adapters.adapty.event import AdaptyEventType
-from model.account.account import ProfileTier
 from model.traffic.package_code import package_code
 from ..models.events import ProcessedEvent
 from ..models.requests import ProcessAdaptyEventV2Request
@@ -135,12 +134,8 @@ class SubscriptionEventProcessor(BaseEventProcessor):
             if expires_at and request.event.event_properties.will_renew:
                 expires_at = expires_at + RENEWAL_GRACE
 
-        # Activate subscription tier
-        tier_before, tier_after = await self._set_user_tier(
-            user=user,
-            tier=ProfileTier.SUBSCRIPTION,
-            active_until=expires_at,
-            access_level_id=access_level_id
+        tier_before, tier_after = await self._activate_subscription(
+            user, package_handler, active_until=expires_at, access_level_id=access_level_id
         )
 
         # Resolve product for logging/notification metadata. Active subscription always
@@ -156,9 +151,6 @@ class SubscriptionEventProcessor(BaseEventProcessor):
                 )
             except Exception as e:
                 warning = f"Failed to resolve product {request.vendor_product_id} from {request.store}: {str(e)}"
-
-        # Active subscription = unlimited traffic
-        await package_handler.set_unlimited()
 
         action_desc = f"Subscription {request.event_type.value.replace('_', ' ')} - set to {tier_after.name} tier with unlimited traffic"
         if package_id:
