@@ -14,6 +14,7 @@ from sdk.usecase import ApplicationError
 from sdk.usecase.use_case import BaseUseCaseResponse
 from settings import Settings
 from usecases.api.internal.subscribe.usecase import SubscribeDualityNodesListUseCase
+from usecases.api.referral.service import ReferralService
 from usecases.storage.shortcuts import cache_storage
 
 from ..bridging import is_bridged_country
@@ -54,6 +55,8 @@ class ServeSubscriptionUseCase(SubscriptionCredentials):
                 bridges = await self.get_bridge_servers(is_premium=user.tier.is_premium)
         access: dict[UUID, VPNAUserAccess] = await self.access_for(user, regions, bridges)
         await self.set_default_limit(user)
+        # As for POST /v3/vpn/config: a referral code the account entered gives its reward at this connection.
+        await ReferralService().reward_first_connection(user.uuid)
 
         if subscription_format == SubscriptionFormat.XRAY_JSON:
             configs = self.xray_configs(regions, bridges, access)

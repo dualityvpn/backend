@@ -193,8 +193,8 @@ class TestClaimDeferredRewardUnlimitedGuard:
 
         with patch('usecases.api.referral.service.get_deferred_reward_storage', return_value=deferred_storage), \
              patch_user_storage(referrer):
-            package_id = await service.claim_single_deferred_reward(deferred.uuid, referrer.uuid)
+            claimed = await service.claim_single_deferred_reward(deferred.uuid, referrer.uuid)
 
-        assert package_id == PackageID.RECURRENT_MEDIUM
+        assert claimed.reward_package_id == package_code(PackageID.RECURRENT_MEDIUM)
         setup_traffic_interface_mock.add_package.assert_called_once()
         assert deferred.status == DeferredRewardStatus.CLAIMED

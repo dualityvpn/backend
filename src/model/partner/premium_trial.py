@@ -1,4 +1,7 @@
-"""The premium trial a partner's code gives its follower: one per account, ever (docs/PARTNERS.md)."""
+"""
+The premium trial a partner's code gives its follower, or a person's referral code the account that entered it: one
+per account and device, ever (docs/PARTNERS.md).
+"""
 from datetime import datetime
 from uuid import UUID
 
@@ -23,9 +26,9 @@ def is_premium_trial_transaction(transaction_id: str | None) -> bool:
 
 class FollowerPremiumTrial(BaseDomain):
     """
-    The subscription period an account was given free for entering a partner's code. Written before the period is
-    registered with Adapty (a claim: the unique index on ``user_id`` lets one of two at once through) and removed
-    when Adapty refuses it.
+    The subscription period an account was given free for entering a partner's code or a person's referral code.
+    Written before the period is registered with Adapty (a claim: the unique indexes on ``user_id`` and on
+    ``device_ids`` let one of two at once through) and removed when Adapty refuses it.
     """
 
     @classmethod
@@ -33,7 +36,8 @@ class FollowerPremiumTrial(BaseDomain):
         return "partner_premium_trials"
 
     user_id: UUID
-    campaign_id: str = Field(description="The partner campaign whose code gave it")
+    campaign_id: str | None = Field(description="The partner campaign whose code gave it; None: a person's "
+                                                "referral code")
     product_id: str = Field(description="Config product id of the subscription the period is of")
     transaction_id: str = Field(description="premium_trial_transaction_id of the account")
     device_ids: list[str] = Field(default_factory=list, description="The account's device ids when it was given")

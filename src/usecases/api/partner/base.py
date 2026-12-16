@@ -15,7 +15,8 @@ from model.voucher import VoucherStatus
 from sdk.repository.mongo.query_builder import AndQueryUnit, QueryBuilder
 from sdk.usecase.use_case import BaseUseCase
 from settings import Settings
-from usecases.storage.shortcuts import (get_follower_premium_trial_storage, get_partner_account_storage,
+from usecases.storage.shortcuts import (get_deferred_reward_storage, get_follower_premium_trial_storage,
+                                        get_partner_account_storage,
                                         get_partner_payout_storage,
                                         get_partner_sale_storage, get_partner_storage,
                                         get_partner_terms_acceptance_storage, get_referral_code_storage,
@@ -100,14 +101,26 @@ class BasePartnerUseCase(BaseUseCase):
     @classmethod
     async def unpaid_revenue_usd(cls, user_id: UUID) -> Decimal:
         """
-        What the account's Adapty revenue holds that nobody paid: the nominal price of its voucher redemptions and
-        of its premium trial (``reportedPrice`` of the catalogue's ``voucher`` and ``partners.followerPremiumTrial``).
+        What the account's Adapty revenue holds that nobody paid: the nominal price of its voucher redemptions, of
+        its premium trial and of the premium months its referrals gave it (``reportedPrice`` of the catalogue's
+        ``voucher`` and ``partners.followerPremiumTrial``).
         """
         revenue = usd(InstalledConfig.voucher().reported_price) * await cls.count_redeemed_vouchers(user_id)
         trial = InstalledConfig.partners().follower_premium_trial
-        if trial is not None and await cls.find_premium_trial_of(user_id) is not None:
-            revenue += usd(trial.reported_price)
+        if trial is not None:
+            free_periods = await cls.count_referrer_premium_given(user_id)
+            if await cls.find_premium_trial_of(user_id) is not None:
+                free_periods += 1
+            revenue += usd(trial.reported_price) * free_periods
         return revenue
+
+    @classmethod
+    async def count_referrer_premium_given(cls, user_id: UUID) -> int:
+        """The premium months the account was given as a referrer (registered with Adapty at the trial's price)."""
+        spec = AndQueryUnit()
+        spec.add(QueryBuilder({"referrer_id": str(user_id)}))
+        spec.add(QueryBuilder({"transaction_id": {"$gt": ""}}))
+        return await get_deferred_reward_storage().count(spec=spec)
 
     @classmethod
     async def find_premium_trial_of(cls, user_id: UUID) -> FollowerPremiumTrial | None:
