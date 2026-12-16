@@ -191,8 +191,9 @@ async def recorded_purchase(store: str | None, transaction_id: str | None) -> Re
     The purchase behind an Adapty transaction of a custom store, from our own
     records: a Telegram Stars charge by its ``adapty_transaction_id``, a payment
     with a payment method of the catalogue (in the method's custom store) by its
-    ``adapty_transaction_id``, a redeemed voucher by its ``uuid``, a partner's
-    premium trial by ``premium_trial_transaction_id``.
+    ``adapty_transaction_id``, a redeemed voucher by its ``uuid``, a premium
+    trial by ``premium_trial_transaction_id``, a referrer's premium month by
+    ``referrer_reward_transaction_id``.
     None when there is no such record.
     """
     if not transaction_id:
@@ -208,15 +209,17 @@ async def recorded_purchase(store: str | None, transaction_id: str | None) -> Re
         return await recorded_external_payment(transaction_id)
     if store == Store.VOUCHER.value:
         from usecases.api.partner.premium_trial import given_premium_trial_of
+        from usecases.api.referral.base import BaseReferralUseCase
         from usecases.api.voucher.grant import redeemed_voucher_of
         voucher = await redeemed_voucher_of(transaction_id)
         if voucher is not None:
             product_id, access_until = voucher.product_id, voucher.access_until
-        else:
-            trial = await given_premium_trial_of(transaction_id)
-            if trial is None:
-                return None
+        elif (trial := await given_premium_trial_of(transaction_id)) is not None:
             product_id, access_until = trial.product_id, trial.access_until
+        elif (reward := await BaseReferralUseCase.find_given_reward(transaction_id)) is not None:
+            product_id, access_until = reward.product_id, reward.access_until
+        else:
+            return None
         product = InstalledConfig.catalog().get_voucher_product(product_id)
         return RecordedPurchase(product.access_level if product else None, access_until)
     return None

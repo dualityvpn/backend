@@ -5,6 +5,10 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from uuid import UUID, uuid4
 from datetime import datetime, UTC, timedelta
 
+from duality_config.catalog import InstalledConfig
+
+from settings import Settings
+
 from model.referral.referral import (
     ReferralCode, ReferralRecord, ReferralStatus, 
     ReferralCodeState, CodeType
@@ -154,6 +158,7 @@ class TestGetActiveCodesUseCase:
             mock_service.cleanup_expired_codes = AsyncMock()
             mock_service.get_user_active_codes = AsyncMock(return_value=[sample_user_referral_code])
             mock_service.rewards_config.max_active_codes_per_user = 10
+            mock_service.count_earned_rewards = AsyncMock(return_value=2)
             
             use_case = GetActiveCodesUseCase()
             request = GetActiveCodesRequest(user_id=test_user_id)
@@ -168,6 +173,15 @@ class TestGetActiveCodesUseCase:
             code_info = response.value.active_codes[0]
             assert code_info.code == "TESTREF1"
             assert code_info.state == "active"
+            assert code_info.share_url == f"{str(Settings.TELEGRAM_SITE_URL).rstrip('/')}/r/TESTREF1"
+
+            premium = InstalledConfig.referral().premium
+            assert response.value.premium.model_dump() == {
+                "referred_premium_days": premium.referred_premium_days,
+                "referrer_premium_days": premium.referrer_premium_days,
+                "referrer_rewards_per_year": premium.referrer_rewards_per_year,
+                "referrer_rewards_left": premium.referrer_rewards_per_year - 2,
+            }
     
     async def test_get_active_codes_empty(self, test_user_id):
         """Test getting active codes when user has none."""
@@ -176,6 +190,7 @@ class TestGetActiveCodesUseCase:
             mock_service.cleanup_expired_codes = AsyncMock()
             mock_service.get_user_active_codes = AsyncMock(return_value=[])
             mock_service.rewards_config.max_active_codes_per_user = 10
+            mock_service.count_earned_rewards = AsyncMock(return_value=0)
             
             use_case = GetActiveCodesUseCase()
             request = GetActiveCodesRequest(user_id=test_user_id)
@@ -234,7 +249,7 @@ class TestProcessReferralUseCase:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(return_value=sample_user_referral_code)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            mock_service.distribute_rewards = AsyncMock(return_value=None)  # Mock the distribute_rewards method
+            mock_service.reward_code_entry = AsyncMock(return_value=None)
             mock_service.update_refferal_record = AsyncMock()  # Mock the update_refferal_record method
             
             # Mock package factory
@@ -284,8 +299,8 @@ class TestProcessReferralUseCase:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(return_value=sample_user_referral_code)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            # Mock distribute_rewards to raise error
-            mock_service.distribute_rewards = AsyncMock(side_effect=Exception("Database error"))
+            # Mock reward_code_entry to raise error
+            mock_service.reward_code_entry = AsyncMock(side_effect=Exception("Database error"))
 
             use_case = ProcessReferralUseCase()
             request = ProcessReferralRequest(
@@ -312,7 +327,7 @@ class TestProcessReferralUseCase:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(return_value=sample_user_referral_code)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            mock_service.distribute_rewards = AsyncMock(return_value=None)
+            mock_service.reward_code_entry = AsyncMock(return_value=None)
             mock_service.update_refferal_record = AsyncMock()
 
             mock_package = MagicMock()
@@ -350,7 +365,7 @@ class TestProcessReferralUseCase:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(return_value=sample_user_referral_code)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            mock_service.distribute_rewards = AsyncMock(return_value=None)
+            mock_service.reward_code_entry = AsyncMock(return_value=None)
             mock_service.update_refferal_record = AsyncMock()
 
             request = ProcessReferralRequest(
@@ -383,7 +398,7 @@ class TestProcessReferralUseCase:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(side_effect=validate)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            mock_service.distribute_rewards = AsyncMock(return_value=None)
+            mock_service.reward_code_entry = AsyncMock(return_value=None)
             mock_service.update_refferal_record = AsyncMock()
 
             request = ProcessReferralRequest(
@@ -394,7 +409,7 @@ class TestProcessReferralUseCase:
             response = await ProcessReferralUseCase().__execute__(request)
 
             assert response.value.success is True
-            mock_service.distribute_rewards.assert_awaited_once()
+            mock_service.reward_code_entry.assert_awaited_once()
 
 
 @pytest.mark.asyncio
@@ -417,7 +432,7 @@ class TestApplyReferralCodeUseCase:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(return_value=sample_user_referral_code)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            mock_service.distribute_rewards = AsyncMock(return_value=None)  # Mock the distribute_rewards method
+            mock_service.reward_code_entry = AsyncMock(return_value=None)
             mock_service.update_refferal_record = AsyncMock()  # Mock the update_refferal_record method
             
             # Mock user storage
@@ -501,7 +516,7 @@ class TestApplyReferralCodeUseCase:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(return_value=sample_user_referral_code)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            mock_service.distribute_rewards = AsyncMock(return_value=None)
+            mock_service.reward_code_entry = AsyncMock(return_value=None)
             mock_service.update_refferal_record = AsyncMock()
 
             # Mock user storage

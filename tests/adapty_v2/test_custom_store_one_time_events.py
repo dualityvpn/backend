@@ -127,7 +127,7 @@ class TestThroughTheWebhookEndpoint:
         monkeypatch.setattr(endpoints, "get_db_gateway", lambda **_: database)
         monkeypatch.setattr(deduplication, "get_db_gateway", lambda **_: database)
         monkeypatch.setattr(processor_module, "get_herald", lambda: AsyncMock())
-        monkeypatch.setattr(processor_module.ProcessAdaptyEventV2UseCase, "_apply_referral_logic", AsyncMock())
+        monkeypatch.setattr(processor_module.ProcessAdaptyEventV2UseCase, "_reward_referrer", AsyncMock())
         monkeypatch.setattr(processor_module.ProcessAdaptyEventV2UseCase, "_record_partner_sale", AsyncMock())
         from usecases.api.subscription.adapty_v2.events import external_stores
         from usecases.api.subscription.adapty_purchase import RecordedPurchase

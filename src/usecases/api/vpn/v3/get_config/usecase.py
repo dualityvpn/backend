@@ -15,6 +15,7 @@ from pydantic_extra_types.country import CountryAlpha2
 
 from usecases.storage.lock import DMELock
 from interfaces import UserTrafficInterface
+from usecases.api.referral.service import ReferralService
 from sdk.lock import Lock
 
 from sdk.xtls.models import (
@@ -167,6 +168,8 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
 
             self.block_torrent(xray_config)
             self.add_direct_domain_rules(xray_config)
+        # A config served is the account's connection: a referral code it entered gives its reward now.
+        await ReferralService().reward_first_connection(user.uuid)
         return BaseUseCaseResponse(xray_config)
 
 
