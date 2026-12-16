@@ -2,6 +2,7 @@
 The partner collections in memory behind the real repository, a partner's code entries, purchase and refund
 webhooks as the partner use cases get them, and the catalogue's partner terms with a change.
 """
+import asyncio
 import dataclasses
 import importlib
 from contextlib import contextmanager
@@ -19,7 +20,9 @@ from model.partner import (FollowerPremiumTrial, Partner, PartnerAccount, Partne
                            PartnerLinkEntry, PartnerPayout, PartnerSale, PartnerSaleKind, PartnerTermsAcceptance,
                            SaleRevenue, TermsChannel)
 from model.account import UserAccount
+from model.account.account import DevicePlatform, UserDevice, UserPaymentTier
 from model.referral import CodeType, ReferralCode, ReferralRecord
+from model.referral.deferred_reward import DeferredReferrerReward
 from model.traffic.package import PackageID
 from model.traffic.package_code import package_code
 from model.voucher import VoucherBatch, VoucherKey
@@ -27,6 +30,7 @@ from sdk.repository.mongo import MongoRepository
 from tests.fakes.catalog import BASIC_MONTH
 from tests.fakes.mongo import FakeDatabase, IndexedFakeDatabase
 from usecases.api.partner.models import PartnerEventKind, PartnerTermsConsent, RecordPartnerSaleRequest
+from usecases.api.subscription.adapty_purchase import CustomStorePeriod
 
 BASE = "usecases.api.partner.base"
 RECORD = "usecases.api.partner.record_sale"
@@ -34,7 +38,8 @@ RECORD = "usecases.api.partner.record_sale"
 MODULES = ("usecases.api.partner.base", "usecases.api.partner.invite", "usecases.api.partner.wallet",
            "usecases.api.partner.request_payout", "usecases.api.partner.signup", "usecases.api.partner.terms",
            "usecases.api.partner.display_name", "usecases.api.partner.links", "usecases.api.admin.partners.invite",
-           "usecases.api.admin.partners.payouts", "usecases.api.referral.base", "usecases.api.voucher.base")
+           "usecases.api.admin.partners.payouts", "usecases.api.referral.base", "usecases.api.referral.service",
+           "usecases.api.voucher.base")
 # Valid addresses for USDC on Polygon (PoS): EVM addresses with the EIP-55 checksum (the examples of EIP-55).
 WALLET = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
 OTHER_WALLET = "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359"
@@ -80,7 +85,7 @@ def partner_database(profile_revenue_usd: Decimal | None = REVENUE.price_usd,
                 "partner_invite": PartnerInvite, "partner_payout": PartnerPayout, "referral_code": ReferralCode,
                 "user": UserAccount,
                 "partner_link": PartnerLink, "partner_link_entry": PartnerLinkEntry,
-                "follower_premium_trial": FollowerPremiumTrial,
+                "follower_premium_trial": FollowerPremiumTrial, "deferred_reward": DeferredReferrerReward,
                 "partner_terms_acceptance": PartnerTermsAcceptance}
     with pytest.MonkeyPatch.context() as monkeypatch:
         for name, instance in storages.items():
@@ -191,4 +196,31 @@ def account(database: FakeDatabase, telegram_id: int | None = None, user_id: UUI
                            telegram_id=telegram_id)
     user.uuid = user_id or (account_id(telegram_id) if telegram_id else user.uuid)
     database[UserAccount.identity()].docs.append(user.serialize())
+    return user
+
+
+class FakeAdaptyPeriods:
+    """register_custom_store_period: the periods it was given, answering their end (or ``answer``)."""
+
+    def __init__(self, answer: datetime | None = None, error: Exception | None = None):
+        self.periods: list[CustomStorePeriod] = []
+        self.answer = answer
+        self.error = error
+
+    async def __call__(self, period: CustomStorePeriod) -> datetime:
+        await asyncio.sleep(0)
+        self.periods.append(period)
+        if self.error is not None:
+            raise self.error
+        return self.answer or period.ends_at
+
+
+def an_account(database, tier: UserPaymentTier | None = None, devices: tuple[str, ...] = ()) -> UserAccount:
+    """An account stored with ``tier`` and the push tokens ``devices``."""
+    user = account(database)
+    if tier is not None or devices:
+        stored = database["users"].docs[-1]
+        user.tier = tier or user.tier
+        user.devices = [UserDevice(device_id=device, platform=DevicePlatform.GOOGLE) for device in devices]
+        stored.update(user.serialize())
     return user

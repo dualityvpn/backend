@@ -511,7 +511,7 @@ class TestRewardDistributionCases:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(return_value=mock_referral_code)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            mock_service.distribute_rewards = AsyncMock(return_value=None)  # Mock the distribute_rewards method
+            mock_service.reward_code_entry = AsyncMock(return_value=None)
             mock_service.update_refferal_record = AsyncMock()  # Mock the update_refferal_record method
             
             # Mock package factory
@@ -553,8 +553,8 @@ class TestRewardDistributionCases:
             mock_service = mock_service_class.return_value
             mock_service.validate_referral_code = AsyncMock(return_value=mock_referral_code)
             mock_service.process_referral = AsyncMock(return_value=mock_record)
-            # Mock distribute_rewards to raise error
-            mock_service.distribute_rewards = AsyncMock(side_effect=Exception("Traffic service unavailable"))
+            # Mock reward_code_entry to raise error
+            mock_service.reward_code_entry = AsyncMock(side_effect=Exception("Traffic service unavailable"))
             
             use_case = ProcessReferralUseCase()
             request = ProcessReferralRequest(

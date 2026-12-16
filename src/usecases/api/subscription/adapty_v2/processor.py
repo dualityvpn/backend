@@ -7,12 +7,10 @@ from adapters.adapty.event import AdaptyEventType
 from adapters.telegram import get_herald
 from adapters.telegram.alert import alert
 from sdk.usecase.use_case import BaseUseCase, BaseUseCaseResponse, ApplicationError
-from model.partner import is_premium_trial_transaction
-from model.traffic.package import PackageID
 from model.traffic.package_code import package_code
-from usecases.api.referral.service import ReferralService
+from usecases.api.partner.models import PartnerEventKind
 from usecases.api.partner.record_sale import RecordPartnerSaleUseCase
-from model.referral import ReferralRecord
+from usecases.api.referral.referrer_reward import RewardReferrerUseCase
 from .models.requests import ProcessAdaptyEventV2Request
 from .models.responses import ProcessAdaptyEventV2Response
 from .models.events import ProcessedEvent
@@ -109,16 +107,8 @@ class ProcessAdaptyEventV2UseCase(BaseUseCase):
                 "errors": processed_event.metadata.errors
             }
             await self.deduplication_service.mark_as_processed(request.event, processing_result)
-            if request.event_type in (
-                AdaptyEventType.SUBSCRIPTION_STARTED,
-                AdaptyEventType.SUBSCRIPTION_RENEWED,
-                AdaptyEventType.ACCESS_LEVEL_UPDATED,
-                AdaptyEventType.NON_SUBSCRIPTION_PURCHASE,
-                AdaptyEventType.TRIAL_CONVERTED,
-            ) and not is_premium_trial_transaction(request.event.event_properties.transaction_id):
-                # A partner's premium trial is no purchase: it earns a referrer nothing.
-                await self._apply_referral_logic(request)
             await self._record_partner_sale(request)
+            await self._reward_referrer(request)
 
             # Step 5: Send notifications
             await self._send_notifications(request, processed_event)
@@ -220,19 +210,19 @@ class ProcessAdaptyEventV2UseCase(BaseUseCase):
         
         return await processor.process(request)
 
-    async def _apply_referral_logic(self, request: ProcessAdaptyEventV2Request) -> None:
-        service = ReferralService()
-        referral_record: ReferralRecord | None = await service.get_referral_record_by_referred_id(user_id=request.user_id)
+    async def _reward_referrer(self, request: ProcessAdaptyEventV2Request) -> None:
+        """A purchase may earn the payer's referrer the reward of the referral code the payer entered.
 
-        if not referral_record:
+        A failure does not fail the webhook (its tier is processed): it is alerted with the event to replay.
+        """
+        purchase = partner_sale_request(request)
+        if purchase is None or purchase.kind != PartnerEventKind.PURCHASE:
             return
+        response = await RewardReferrerUseCase().execute(purchase)
+        if response.has_errors():
+            await alert(logger, "REFERRER_REWARD_NOT_GIVEN", f"{request.event_type.value} {request.event_id}",
+                        error=f"{type(response.get_error()).__name__}: {response.get_error()}")
 
-        if referral_record.referrer_package_id is None:
-            referrer_reward = PackageID.RECURRENT_MEDIUM
-            await service.store_deferred_reward(referrer_record=referral_record, referrer_reward=referrer_reward)
-            referral_record.mark_completed()
-            await service.update_refferal_record(referral_record)
-    
     async def _record_partner_sale(self, request: ProcessAdaptyEventV2Request) -> None:
         """A payment or refund of an account that entered a partner's promo code is that partner's (docs/PARTNERS.md).
 

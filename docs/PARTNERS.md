@@ -532,11 +532,13 @@ for every promo code entry with a partner campaign, on signup (`ProcessReferralU
 
 - **Once per account.** `partner_premium_trials` holds one document per account (unique index
   `premium_trial_user_unique`), written before Adapty is called: of two entries at once one gets
-  it. When Adapty refuses the period the document is removed (the account may get it later), the
+  it. A person's referral code gives its trial from the same collection (see "A person's referral
+  code"), so an account gets one trial, whichever code. When Adapty refuses the period the document is removed (the account may get it later), the
   failure is alerted (`PREMIUM_TRIAL_NOT_GIVEN`) and the code gives its package.
 - **Once per device, best effort.** The document keeps the account's `devices` ids at that moment
   (`POST /v1/profile/device`: the APNs / FCM push token). Another account that has one of them gets
-  none. A push token is not a hardware id: a reinstall can change it, and the web and Telegram have
+  none; the unique index `premium_trial_device_unique` (partial: accounts without a device do not
+  collide) lets one of two accounts on one device at once through. A push token is not a hardware id: a reinstall can change it, and the web and Telegram have
   none, so this only stops the plain "new account on the same phone".
 - **Adapty.** The period is registered like a voucher redemption (`register_custom_store_period`,
   shared with `AdaptyVoucherGrant`): the custom store `voucher`, the product's custom store id
@@ -548,13 +550,43 @@ for every promo code entry with a partner campaign, on signup (`ProcessReferralU
 - **No sale, no share, no reward.** The `voucher` store is no partner's sale (see "Recording"); the
   trial's price is allowed for in the first-paid-purchase check, so the follower's later first paid
   purchase is still attributed to the partner and keeps the follower discount. The webhook gives a
-  referrer no reward for it (`is_premium_trial_transaction`).
+  referrer no reward for it: no purchase in the `voucher` store earns one (`RewardReferrerUseCase`).
 
 | Collection | One document per | Fields |
 |---|---|---|
-| `partner_premium_trials` | account given the trial | `user_id`, `campaign_id`, `product_id`, `transaction_id`, `device_ids`, `granted_at`, `access_until` |
+| `partner_premium_trials` | account given the trial | `user_id`, `campaign_id` (null: a person's referral code), `product_id`, `transaction_id`, `device_ids`, `granted_at`, `access_until` |
 
-Indexes: `premium_trial_user_unique`, `premium_trial_transaction_unique`, `premium_trial_device`.
+Indexes: `premium_trial_user_unique`, `premium_trial_transaction_unique`, `premium_trial_device_unique`.
+
+## A person's referral code
+
+A person's referral code (`code_type` `user_referral`, not a promo code) gives premium when the
+catalogue's `referral` block has `referredPremiumDays`, `referrerPremiumDays` and
+`referrerRewardsPerYear` (from duality-config 9.1.0): periods of the subscription of
+`followerPremiumTrial`, at its reported price. Entering the code gives nothing at once
+(`ReferralService.reward_code_entry`); its answers carry `premium_days_on_connection`.
+
+- **The friend, at the first VPN connection.** A config served (`POST /v3/vpn/config`, and the
+  subscription URL) calls `ReferralService.reward_first_connection`: the entry's reward is taken in
+  one step (`reward_granted_at`), then `GivePremiumTrialUseCase` gives `referredPremiumDays` with the
+  partner trial's rules (once per account and device, either code). A running subscription, or a
+  catalogue without the premium, gives the code's package instead; a device that had a trial gives
+  nothing. When Adapty refuses the period the reward waits for the next connection
+  (`PREMIUM_TRIAL_NOT_GIVEN`).
+- **The referrer, at the friend's first payment.** The entry stores a `deferred_referrer_rewards`
+  document `awaiting_payment`. `RewardReferrerUseCase` (webhook `subscription_started`,
+  `trial_converted`, `non_subscription_purchase`; production, not the `voucher` store) settles it
+  once: `expired` when it is not the account's first paid purchase ever (the partners' check) or the
+  referrer earned `referrerRewardsPerYear` rewards in that calendar year (UTC), else `pending` and
+  given at once: `referrerPremiumDays` registered like the trial under
+  `referral-reward-<reward id hex>` (`claimed`). A referrer with a running subscription or lifetime
+  access keeps it `pending` and claims it when that ends
+  (`POST /v1/referral/deferred_rewards/{id}/claim`). A failure is alerted
+  (`REFERRER_REWARD_NOT_GIVEN`) and the reward stays `pending`. A renewal earns nothing.
+- **The apps.** `GET /v1/referral/codes/active` answers each code's `share_url` (the site's
+  `/r/<CODE>`, as a partner's) and `premium`: the three numbers and `referrer_rewards_left` this year.
+
+Indexes: `deferred_reward_referred_status`, `deferred_reward_referrer_year`, `deferred_reward_transaction`.
 
 ## The follower discount
 
