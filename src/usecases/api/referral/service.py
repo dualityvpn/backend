@@ -5,7 +5,7 @@ from datetime import datetime, UTC, timedelta
 from duality_config.catalog import InstalledConfig
 from typing import Optional, List
 from model.referral import CODE_ALPHABET, ReferralCode, ReferralRecord, ReferralStatus, ReferralRewards, ReferralCodeState, CodeType, CampaignUsage
-from model.referral.deferred_reward import DeferredRewardStatus, DeferredReferrerReward
+from model.referral.deferred_reward import DeferredRewardStatus, DeferredReferrerReward, referrer_reward_transaction_id
 from model.voucher import normalized_voucher_key
 from model.account.account import ProfileTier
 from usecases.storage.shortcuts import get_user_storage, get_deferred_reward_storage
@@ -17,10 +17,14 @@ from model.traffic.package_code import UnknownPackageCode, package_code, package
 from settings import Settings
 from usecases.api.auth.base import BaseAuthUseCase
 from adapters.telegram.alert import alert
+from usecases.api.partner.base import BasePartnerUseCase
 from usecases.api.partner.follower_attribute import request_follower_attribute_sync
-from usecases.api.partner.premium_trial import GivePremiumTrialRequest, GivePremiumTrialUseCase
+from usecases.api.partner.premium_trial import (GivePremiumTrialRequest, GivePremiumTrialUseCase, PeriodRegistration,
+                                                PremiumTrialRefusal, free_period, referral_premium_period)
+from usecases.api.subscription.adapty_purchase import CustomStorePeriod, register_custom_store_period
 from .base import BaseReferralUseCase
 from .exceptions import (
+    ApplicationError,
     MaxActiveCodesExceeded,
     UniqueCodeGenerationFailed,
     PromoCodeAlreadyExists,
@@ -31,18 +35,27 @@ from .exceptions import (
     ReferralCodeExpiredOrLimitReached,
     UserAlreadyReferred,
     CampaignAlreadyUsed,
-    RewardUnavailableForUnlimitedTraffic
+    RewardUnavailableForUnlimitedTraffic,
+    RewardUnavailableWhileSubscribed,
 )
 
 
 PREMIUM_TRIAL_NOT_GIVEN_ALERT = "PREMIUM_TRIAL_NOT_GIVEN"
+# The refusals of a referral code's premium trial that give the code's package instead: the account holds a
+# subscription (the period would overwrite its tier), or the catalogue gives no premium for a referral code.
+PACKAGE_INSTEAD_OF_TRIAL = (PremiumTrialRefusal.SUBSCRIBED, PremiumTrialRefusal.NONE_IN_CATALOGUE)
 
 
 class ReferralService(BaseReferralUseCase):
     """Service for managing user referral program"""
 
-    def __init__(self):
+    def __init__(self, register: PeriodRegistration | None = None):
+        """
+        Args:
+            register: how a premium period reaches Adapty; ``register_custom_store_period`` by default
+        """
         self.rewards_config = ReferralRewards()
+        self.register: PeriodRegistration = register or register_custom_store_period
 
     def generate_referral_code(self, length: int = 8) -> str:
         """Generate a unique referral code"""
@@ -400,6 +413,31 @@ class ReferralService(BaseReferralUseCase):
         await traffic.add_package(package, as_new=False)
         return True
 
+    async def reward_code_entry(self, referral_code: ReferralCode,
+                                referral_record: ReferralRecord) -> Optional[datetime]:
+        """
+        What entering the code gives at once. A promo code: its rewards (``distribute_rewards``), and the record is
+        marked rewarded. A person's referral code: nothing yet. The account's reward waits for its first VPN
+        connection (``reward_first_connection``), and the referrer's for the account's first paid purchase
+        (``RewardReferrerUseCase``): it is stored now, awaiting that payment.
+
+        Returns:
+            The end of the premium trial given now; None when none was.
+        """
+        if referral_code.is_user_referral():
+            await self.store_awaiting_reward(referral_record)
+            return None
+        premium_until = await self.distribute_rewards(
+            referral_record.referred_id,
+            referral_code.referrer_id,
+            referral_record.referred_package_id,
+            referral_code.referrer_package_id,
+            campaign_id=referral_record.campaign_id,
+        )
+        referral_record.mark_reward_granted()
+        await self.update_refferal_record(referral_record)
+        return premium_until
+
     async def distribute_rewards(
             self,
             referred_id: UUID,
@@ -409,7 +447,7 @@ class ReferralService(BaseReferralUseCase):
             campaign_id: Optional[str] = None,
     ) -> Optional[datetime]:
         """
-        Distribute the rewards of a code entry, skipping traffic packages for users with unlimited traffic.
+        Distribute the rewards of a promo code entry, skipping traffic packages for users with unlimited traffic.
         A partner's code (``campaign_id`` of a partner) gives the referred account the follower premium trial
         when it may have it (``GivePremiumTrialUseCase``), and its package otherwise.
 
@@ -429,7 +467,7 @@ class ReferralService(BaseReferralUseCase):
         The follower premium trial of a partner's code, when the account may have it: its end, else None.
         A failure is alerted and gives None (the code's package is given instead): the code is taken already.
         """
-        response = await GivePremiumTrialUseCase().execute(
+        response = await GivePremiumTrialUseCase(register=self.register).execute(
             GivePremiumTrialRequest(user_id=user_id, campaign_id=campaign_id))
         if response.has_errors():
             await alert(self.logger, PREMIUM_TRIAL_NOT_GIVEN_ALERT, "a partner's code gave its package instead",
@@ -437,8 +475,93 @@ class ReferralService(BaseReferralUseCase):
             return None
         return response.value.access_until
 
+    # ==================== A person's referral code ====================
+
+    async def reward_first_connection(self, user_id: UUID) -> None:
+        """
+        The reward of the person's referral code the account entered, at its first VPN connection after it (a
+        config served): the catalogue's premium trial (``GivePremiumTrialUseCase``: once per account and device), or
+        the code's package when the account holds a subscription or the catalogue gives no premium. Nothing when
+        another account had the trial on one of its devices. Taken once: Adapty refusing the trial is alerted and
+        leaves the reward to the next connection.
+        """
+        record: ReferralRecord | None = await self.take_connection_reward(user_id)
+        if record is None:
+            return
+        response = await GivePremiumTrialUseCase(register=self.register).execute(
+            GivePremiumTrialRequest(user_id=user_id))
+        if response.has_errors():
+            await self.release_connection_reward(record)
+            await alert(self.logger, PREMIUM_TRIAL_NOT_GIVEN_ALERT, "a referral code's trial waits for the next "
+                        "connection", record=record.uuid, error=type(response.get_error()).__name__)
+            return
+        if response.value.refusal in PACKAGE_INSTEAD_OF_TRIAL:
+            await self.grant_traffic_reward(user_id, record.referred_package_id)
+
+    async def store_awaiting_reward(self, referral_record: ReferralRecord) -> DeferredReferrerReward:
+        """
+        Store the referrer's reward of a person's referral code entry, awaiting the referred account's first paid
+        purchase: ``referral.referrerPremiumDays`` of premium, or the code's package when the catalogue gives none.
+        """
+        premium = InstalledConfig.referral().premium
+        package_id: PackageID = referral_record.referrer_package_id or self.rewards_config.referrer_package_id
+        reward = DeferredReferrerReward(
+            referrer_id=referral_record.referrer_id,
+            referred_id=referral_record.referred_id,
+            referral_record_id=referral_record.uuid,
+            reward_package_id=package_code(package_id),
+            premium_days=premium.referrer_premium_days if premium is not None else None,
+            status=DeferredRewardStatus.AWAITING_PAYMENT,
+        )
+        await get_deferred_reward_storage().create(reward)
+        return reward
+
+    async def give_referrer_reward(self, reward: DeferredReferrerReward) -> DeferredReferrerReward:
+        """
+        Give a referrer's earned (PENDING) reward: its days of premium, registered with Adapty like the premium
+        trial (``free_period``) under the reward's own transaction id, or its package for a reward of none. Claimed
+        in one step, so two at once give it once; released when Adapty refuses it.
+
+        Returns:
+            The reward as claimed.
+
+        Raises:
+            RewardUnavailableWhileSubscribed: the referrer holds a subscription or lifetime access (a period would
+                overwrite the tier); the reward stays pending, to be claimed when it ends
+            RewardUnavailableForUnlimitedTraffic: a package reward while the referrer's traffic is unlimited
+            ApplicationError: the reward is not pending (claimed already), or Adapty refused the period
+        """
+        trial = referral_premium_period(reward.premium_days) if reward.premium_days is not None else None
+        if trial is None:
+            return await self.claim_package_reward(reward)
+        account = await BasePartnerUseCase.find_account_of(reward.referrer_id)
+        if account is None or account.tier.is_life_time or account.tier.has_active_subscription:
+            raise RewardUnavailableWhileSubscribed()
+        period: CustomStorePeriod = free_period(trial, reward.referrer_id,
+                                                referrer_reward_transaction_id(reward.uuid), datetime.now(UTC))
+        claimed = await self.settle_reward(reward, DeferredRewardStatus.PENDING, reward.model_copy(update={
+            "status": DeferredRewardStatus.CLAIMED, "claimed_at": period.starts_at, "product_id": trial.product_id,
+            "transaction_id": period.transaction_id, "access_until": period.ends_at,
+        }), ("status", "claimed_at", "product_id", "transaction_id", "access_until"))
+        if claimed is None:
+            raise ApplicationError(status=409, message=f"Deferred reward {reward.uuid} cannot be claimed")
+        try:
+            access_until: datetime = await self.register(period)
+        except Exception as error:
+            await self.settle_reward(claimed, DeferredRewardStatus.CLAIMED, reward.model_copy(update={
+                "status": DeferredRewardStatus.PENDING}), ("status", "claimed_at", "product_id", "transaction_id",
+                                                           "access_until"))
+            self.logger.warning("referrer reward %s not registered (%s): released", reward.uuid, type(error).__name__)
+            raise
+        if access_until != claimed.access_until:
+            claimed = await self.settle_reward(claimed, DeferredRewardStatus.CLAIMED, claimed.model_copy(update={
+                "access_until": access_until}), ("access_until",)) or claimed
+        self.logger.info("referrer reward %s of %s given until %s", reward.uuid, reward.referrer_id,
+                         access_until.isoformat())
+        return claimed
+
     async def store_deferred_reward(self, referrer_record: ReferralRecord, referrer_reward: PackageID) -> None:
-        """Store a deferred reward for later claiming"""
+        """Store a deferred reward for later claiming (the legacy /v1 Adapty webhook)"""
         deferred_reward = DeferredReferrerReward(
             referrer_id=referrer_record.referrer_id,
             reward_package_id=package_code(referrer_reward),
@@ -449,10 +572,9 @@ class ReferralService(BaseReferralUseCase):
         )
         await get_deferred_reward_storage().create(deferred_reward)
 
-    async def claim_single_deferred_reward(self, deferred_reward_id: UUID, referrer_id: UUID) -> PackageID:
-        """Claim a single deferred reward"""
-        from .exceptions import ApplicationError
-
+    async def claim_single_deferred_reward(self, deferred_reward_id: UUID,
+                                           referrer_id: UUID) -> DeferredReferrerReward:
+        """Claim a single pending deferred reward of the referrer (``give_referrer_reward``)."""
         spec = AndQueryUnit()
         spec.add(QueryBuilder({"uuid": str(deferred_reward_id)}))
         spec.add(QueryBuilder({"referrer_id": str(referrer_id)}))
@@ -464,10 +586,14 @@ class ReferralService(BaseReferralUseCase):
         if not deferred_reward.can_claim():
             raise ApplicationError(f"Deferred reward {deferred_reward_id} cannot be claimed")
 
+        return await self.give_referrer_reward(deferred_reward)
+
+    async def claim_package_reward(self, deferred_reward: DeferredReferrerReward) -> DeferredReferrerReward:
+        """Apply a reward's package to the referrer and mark it claimed."""
         # Keep the reward pending: applying it would replace the user's
         # unlimited traffic with the package limit. It stays claimable
         # in case the subscription lapses before the reward expires.
-        if await self.has_unlimited_traffic(referrer_id):
+        if await self.has_unlimited_traffic(deferred_reward.referrer_id):
             raise RewardUnavailableForUnlimitedTraffic()
 
         try:
@@ -485,7 +611,8 @@ class ReferralService(BaseReferralUseCase):
         update_spec.add(QueryBuilder({"uuid": str(deferred_reward.uuid)}))
         await get_deferred_reward_storage().update(item=deferred_reward, spec=update_spec)
 
-        if deferred_reward.referral_record_id:
+        if deferred_reward.referral_record_id and deferred_reward.referred_id is None:
+            # A reward of before: its entry is completed by the claim (a referral code's, by the first payment).
             referral_record = await self.find_referral_record_by_uuid(deferred_reward.referral_record_id)
             if referral_record:
                 referral_code = await self.find_referral_code_by_uuid(referral_record.referral_code_id)
@@ -499,7 +626,7 @@ class ReferralService(BaseReferralUseCase):
                 referral_record.mark_completed()
                 await self.update_referral_record(referral_record)
 
-        return package_id
+        return deferred_reward
 
     async def get_deferred_reward(self, user_id: UUID) -> List[DeferredReferrerReward]:
         """Get all pending deferred rewards for a user"""
@@ -514,10 +641,6 @@ class ReferralService(BaseReferralUseCase):
         spec.add(QueryBuilder({"referral_code_id": str(referral_code_id)}))
         from usecases.storage.shortcuts import get_referral_record_storage
         return await get_referral_record_storage().get_single(spec=spec)
-
-    async def distribute_referrer_rewards(self, referrer_id: UUID, referrer_reward: PackageID) -> None:
-        """Distribute rewards to referrer, skipping users with unlimited traffic"""
-        await self.grant_traffic_reward(referrer_id, referrer_reward)
 
     async def get_invited_users(self, referrer_id: UUID) -> List[ReferralRecord]:
         """Get all users invited by a specific referrer"""

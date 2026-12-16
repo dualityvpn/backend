@@ -40,7 +40,7 @@ dependencies = [
 # duality-config is the canonical single source for products/plans/prices,
 # consumed live at runtime. Pinned to a release tag of its public repository.
 [tool.uv.sources]
-duality-config = { git = "https://github.com/dualityvpn/config.git", tag = "v9.0.0" }
+duality-config = { git = "https://github.com/dualityvpn/config.git", rev = "31dc0f967fd413577c5db7f322e6921f2e639916" }
 
 [dependency-groups]
 dev = [

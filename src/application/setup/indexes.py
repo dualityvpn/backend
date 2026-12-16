@@ -103,12 +103,21 @@ INDEXES: list[Index] = [
         keys=(("campaign_id", 1), ("user_id", 1), ("kind", 1), ("payment_number", 1)),
         options={"unique": True, "partialFilterExpression": {"payment_number": {"$gt": 0}}},
     ),
-    # One premium trial per account, ever; one per Adapty transaction; the trials given on a device.
+    # One premium trial (a partner's code or a person's referral code) per account, ever; one per Adapty
+    # transaction; one per device: of two accounts on one device at once, one gets it. Partial: accounts without a
+    # device do not collide.
     Index(collection="partner_premium_trials", name="premium_trial_user_unique", keys=(("user_id", 1),),
           options={"unique": True}),
     Index(collection="partner_premium_trials", name="premium_trial_transaction_unique",
           keys=(("transaction_id", 1),), options={"unique": True}),
-    Index(collection="partner_premium_trials", name="premium_trial_device", keys=(("device_ids", 1),)),
+    Index(collection="partner_premium_trials", name="premium_trial_device_unique", keys=(("device_ids", 1),),
+          options={"unique": True, "partialFilterExpression": {"device_ids": {"$gt": ""}}}),
+    # A referred account's reward awaiting its first paid purchase; a referrer's rewards earned in a year (the cap).
+    Index(collection="deferred_referrer_rewards", name="deferred_reward_referred_status",
+          keys=(("referred_id", 1), ("status", 1))),
+    Index(collection="deferred_referrer_rewards", name="deferred_reward_referrer_year",
+          keys=(("referrer_id", 1), ("earned_year", 1))),
+    Index(collection="deferred_referrer_rewards", name="deferred_reward_transaction", keys=(("transaction_id", 1),)),
     # One attribution per account, decided at its first paid purchase.
     Index(collection="partner_accounts", name="user_id_unique", keys=(("user_id", 1),), options={"unique": True}),
     # One account per partner campaign, one partner campaign per account, and per Telegram login. Partial: a
@@ -166,6 +175,8 @@ OBSOLETE_INDEXES: list[Index] = [
     # One partner per Telegram id over every campaign, null included: replaced by partner_telegram_id_unique, partial,
     # once partners without a Telegram login (signed up on the site) came.
     Index(collection="partners", name="partner_telegram_unique", keys=(("telegram_id", 1),)),
+    # The trials given on a device, replaced by premium_trial_device_unique: one per device.
+    Index(collection="partner_premium_trials", name="premium_trial_device", keys=(("device_ids", 1),)),
 ]
 
 
