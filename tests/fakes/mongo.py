@@ -1,6 +1,7 @@
 """A Mongo database in memory: collections by name, the query and update operators the code uses."""
 import asyncio
 import copy
+import itertools
 import operator
 import re
 from typing import Any, Callable
@@ -41,7 +42,9 @@ def matches_condition(value: Any, condition: Any) -> bool:
                                       else value in expected):
                 # An array field matches when one of its elements is in the list.
                 return False
-            if name in COMPARISONS and (value is None or not COMPARISONS[name](value, expected)):
+            if name in COMPARISONS and not any(item is not None and COMPARISONS[name](item, expected)
+                                               for item in (value if isinstance(value, list) else [value])):
+                # An array field matches when one of its elements does.
                 return False
         return True
     return value == condition
@@ -158,13 +161,19 @@ class IndexedFakeCollection(FakeCollection):
         super().__init__()
         self.unique = unique
 
+    @staticmethod
+    def index_keys(doc: dict, fields: tuple[str, ...]) -> set[tuple]:
+        """The keys of ``doc`` in an index on ``fields``: one per element of an array field (a multikey index)."""
+        values = [doc.get(field) if isinstance(doc.get(field), list) else [doc.get(field)] for field in fields]
+        return set(itertools.product(*values))
+
     def check_unique(self, new: dict) -> None:
         for fields, partial in self.unique:
             if not matches(new, partial):
                 continue
-            key = tuple(new.get(field) for field in fields)
-            if any(matches(doc, partial) and tuple(doc.get(field) for field in fields) == key for doc in self.docs):
-                raise DuplicateKeyError(f"E11000 duplicate key error: {dict(zip(fields, key))}", code=11000)
+            keys = self.index_keys(new, fields)
+            if any(matches(doc, partial) and keys & self.index_keys(doc, fields) for doc in self.docs):
+                raise DuplicateKeyError(f"E11000 duplicate key error: {fields}", code=11000)
 
     async def insert_one(self, doc: dict):
         self.check_unique(doc)

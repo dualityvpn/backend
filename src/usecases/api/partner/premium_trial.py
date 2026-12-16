@@ -1,19 +1,21 @@
 """
 Use case: the premium trial a partner's code gives the account that enters it (docs/PARTNERS.md, "The follower's
-premium trial").
+premium trial"), and the one a person's referral code gives at the account's first VPN connection.
 
-``partners.followerPremiumTrial`` of the catalogue names the subscription and the days. The period is registered with
-Adapty like a voucher redemption (``register_custom_store_period``, the custom store ``voucher``, the product's
-custom store id), at the trial's ``reportedPrice``; Adapty's webhook writes the tier and ends it with the period.
-The voucher store is no partner's sale (``RecordPartnerSaleUseCase``), and the transaction is no purchase for a
-referrer's reward (``is_premium_trial_transaction``).
+``partners.followerPremiumTrial`` of the catalogue names the subscription and the days;
+``referral.referredPremiumDays`` the days of a referral code's. The period is registered with Adapty like a voucher
+redemption (``register_custom_store_period``, the custom store ``voucher``, the product's custom store id), at the
+trial's ``reportedPrice``; Adapty's webhook writes the tier and ends it with the period. A referrer's premium month is
+such a period too (``free_period``). The voucher store is no partner's sale (``RecordPartnerSaleUseCase``) and no
+purchase for a referrer's reward (``RewardReferrerUseCase``).
 """
+import dataclasses
 from datetime import UTC, datetime, timedelta
 from enum import Enum
 from typing import Awaitable, Callable, Self
 from uuid import UUID
 
-from duality_config.catalog import CatalogEntry, InstalledConfig, Partners, Store
+from duality_config.catalog import CatalogEntry, InstalledConfig, Partners, ReferralPremium, Store
 from duality_config.catalog import FollowerPremiumTrial as PremiumTrialTerms
 from pydantic import Field
 
@@ -31,7 +33,7 @@ PeriodRegistration = Callable[[CustomStorePeriod], Awaitable[datetime]]
 
 class PremiumTrialRefusal(str, Enum):
     """Why an account that entered a code got no premium trial."""
-    NONE_IN_CATALOGUE = "none_in_catalogue"  # the catalogue gives no follower premium trial
+    NONE_IN_CATALOGUE = "none_in_catalogue"  # the catalogue gives no premium trial for the code
     NOT_A_PARTNER = "not_a_partner"  # the code is no partner's
     NO_ACCOUNT = "no_account"
     OWN_CODE = "own_code"  # the partner's own account
@@ -42,7 +44,8 @@ class PremiumTrialRefusal(str, Enum):
 
 class GivePremiumTrialRequest(BaseUseCaseRequest):
     user_id: UUID
-    campaign_id: str = Field(description="The campaign of the promo code the account entered")
+    campaign_id: str | None = Field(default=None, description="The campaign of the promo code the account entered; "
+                                                              "None: a person's referral code")
 
 
 class GivePremiumTrialResponse(BaseUseCaseResponseData):
@@ -60,11 +63,11 @@ class GivePremiumTrialResponse(BaseUseCaseResponseData):
 
 class GivePremiumTrialUseCase(BasePartnerUseCase):
     """
-    Gives the account that entered a partner's code the catalogue's premium trial: once per account, ever, and not
-    when another account was given one on a device the account has now (its ``devices``: push tokens the apps
-    report). An account with a running subscription or lifetime access gets none (the period would overwrite or
-    end its tier); neither does the partner's own account. A refusal is an answer, not an error; Adapty refusing the
-    period is an error, and the account may get the trial later.
+    Gives the account that entered a partner's code, or a person's referral code, the catalogue's premium trial:
+    once per account, ever, whichever code, and not when another account was given one on a device the account has
+    now (its ``devices``: push tokens the apps report). An account with a running subscription or lifetime access
+    gets none (the period would overwrite or end its tier); neither does the partner's own account. A refusal is an
+    answer, not an error; Adapty refusing the period is an error, and the account may get the trial later.
     """
 
     def __init__(self, register: PeriodRegistration | None = None):
@@ -79,17 +82,18 @@ class GivePremiumTrialUseCase(BasePartnerUseCase):
             request: GivePremiumTrialRequest,
     ) -> BaseUseCaseResponse[GivePremiumTrialResponse]:
         terms: Partners = InstalledConfig.partners()
-        trial: PremiumTrialTerms | None = terms.follower_premium_trial
+        trial: PremiumTrialTerms | None = self.trial_of(request)
         if trial is None:
             return self.refuse(PremiumTrialRefusal.NONE_IN_CATALOGUE)
-        if not terms.is_partner(request.campaign_id):
+        if request.campaign_id is not None and not terms.is_partner(request.campaign_id):
             return self.refuse(PremiumTrialRefusal.NOT_A_PARTNER)
         account: UserAccount | None = await self.find_account_of(request.user_id)
         if account is None:
             return self.refuse(PremiumTrialRefusal.NO_ACCOUNT)
         if account.tier.is_life_time or account.tier.has_active_subscription:
             return self.refuse(PremiumTrialRefusal.SUBSCRIBED)
-        if await self.is_partners_own_account(request.user_id, request.campaign_id):
+        if request.campaign_id is not None \
+                and await self.is_partners_own_account(request.user_id, request.campaign_id):
             return self.refuse(PremiumTrialRefusal.OWN_CODE)
         if await self.find_premium_trial_of(request.user_id) is not None:
             return self.refuse(PremiumTrialRefusal.ACCOUNT_HAD_ONE)
@@ -97,21 +101,18 @@ class GivePremiumTrialUseCase(BasePartnerUseCase):
         if await self.find_premium_trial_on_devices(device_ids) is not None:
             return self.refuse(PremiumTrialRefusal.DEVICE_HAD_ONE)
 
-        product: CatalogEntry = voucher_product(trial.product_id)
-        granted_at = datetime.now(UTC)
+        period: CustomStorePeriod = free_period(trial, request.user_id, premium_trial_transaction_id(request.user_id),
+                                                datetime.now(UTC))
         claim = FollowerPremiumTrial(user_id=request.user_id, campaign_id=request.campaign_id,
-                                     product_id=trial.product_id,
-                                     transaction_id=premium_trial_transaction_id(request.user_id),
-                                     device_ids=device_ids, granted_at=granted_at,
-                                     access_until=granted_at + timedelta(days=trial.days))
+                                     product_id=trial.product_id, transaction_id=period.transaction_id,
+                                     device_ids=device_ids, granted_at=period.starts_at, access_until=period.ends_at)
         if not await self.claim_premium_trial(claim):
-            return self.refuse(PremiumTrialRefusal.ACCOUNT_HAD_ONE)
+            # Of two at once, the other one took the account's trial, or a trial on one of its devices.
+            if await self.find_premium_trial_of(request.user_id) is not None:
+                return self.refuse(PremiumTrialRefusal.ACCOUNT_HAD_ONE)
+            return self.refuse(PremiumTrialRefusal.DEVICE_HAD_ONE)
         try:
-            access_until: datetime = await self.register(CustomStorePeriod(
-                store=Store.VOUCHER, user_id=request.user_id, product=product, transaction_id=claim.transaction_id,
-                starts_at=claim.granted_at, ends_at=claim.access_until,
-                price_value=trial.reported_price, price_currency=trial.reported_currency,
-            ))
+            access_until: datetime = await self.register(period)
         except Exception as error:
             await self.release_premium_trial(claim)
             self.logger.warning("premium trial of %s not registered (%s): released", request.user_id,
@@ -124,6 +125,14 @@ class GivePremiumTrialUseCase(BasePartnerUseCase):
         return BaseUseCaseResponse(GivePremiumTrialResponse.given(access_until))
 
     @staticmethod
+    def trial_of(request: GivePremiumTrialRequest) -> PremiumTrialTerms | None:
+        """The trial the code gives: the partners' follower trial, or a referral code's days of it; None: none."""
+        if request.campaign_id is not None:
+            return InstalledConfig.partners().follower_premium_trial
+        premium: ReferralPremium | None = InstalledConfig.referral().premium
+        return referral_premium_period(premium.referred_premium_days) if premium is not None else None
+
+    @staticmethod
     def refuse(refusal: PremiumTrialRefusal) -> BaseUseCaseResponse[GivePremiumTrialResponse]:
         return BaseUseCaseResponse(GivePremiumTrialResponse.refused(refusal))
 
@@ -133,6 +142,30 @@ async def given_premium_trial_of(transaction_id: str) -> FollowerPremiumTrial | 
     if not is_premium_trial_transaction(transaction_id):
         return None
     return await BasePartnerUseCase.find_premium_trial_by_transaction(transaction_id)
+
+
+def free_period(trial: PremiumTrialTerms, user_id: UUID, transaction_id: str,
+                starts_at: datetime) -> CustomStorePeriod:
+    """
+    The period of ``trial`` the account is given free from ``starts_at``, in the voucher store under
+    ``transaction_id``.
+
+    Raises:
+        UnknownVoucherProduct: the trial's product is no subscription of the catalogue
+    """
+    product: CatalogEntry = voucher_product(trial.product_id)
+    return CustomStorePeriod(store=Store.VOUCHER, user_id=user_id, product=product, transaction_id=transaction_id,
+                             starts_at=starts_at, ends_at=starts_at + timedelta(days=trial.days),
+                             price_value=trial.reported_price, price_currency=trial.reported_currency)
+
+
+def referral_premium_period(days: int) -> PremiumTrialTerms | None:
+    """
+    ``days`` of the premium a person's referral code gives: the subscription and reported price of
+    ``partners.followerPremiumTrial``. None when the catalogue has no such trial.
+    """
+    trial: PremiumTrialTerms | None = InstalledConfig.partners().follower_premium_trial
+    return dataclasses.replace(trial, days=days) if trial is not None else None
 
 
 def premium_trial_days() -> int | None:

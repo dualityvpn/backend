@@ -168,7 +168,11 @@ def subscription_environment(fleet: Fleet, traffic_suspended: bool = False, used
         default_limit = stack.enter_context(
             patch.object(ServeSubscriptionUseCase, "set_default_limit", new=AsyncMock())
         )
-        yield MagicMock(redis=redis, default_limit=default_limit, lock_factory=lock_factory)
+        connection_reward = stack.enter_context(
+            patch.object(serve.ReferralService, "reward_first_connection", new=AsyncMock())
+        )
+        yield MagicMock(redis=redis, default_limit=default_limit, lock_factory=lock_factory,
+                        connection_reward=connection_reward)
 
 
 async def fetch(user_agent: str = "Shadowrocket/2070", country: str = "DE", **params) -> Served:
@@ -285,6 +289,14 @@ class TestLinks:
         with subscription_environment(fleet) as env:
             await fetch()
         env.default_limit.assert_awaited_once()
+
+    @pytest.mark.asyncio
+    async def test_a_served_subscription_is_the_connection_a_referral_code_rewards(self):
+        fleet = Fleet(accepted_user())
+        fleet.region("DE", free=1)
+        with subscription_environment(fleet) as env:
+            await fetch()
+        env.connection_reward.assert_awaited_once_with(fleet.user.uuid)
 
     def test_names(self):
         assert flag("de") == "🇩🇪"
@@ -449,6 +461,7 @@ class TestAccountsThatMayNotConnect:
         assert not (served.configs if served.value.media_type == "application/json" else served.links)
         assert fleet.issued == []
         env.default_limit.assert_not_awaited()
+        env.connection_reward.assert_not_awaited()
         assert "subscription-userinfo" in served.value.headers
         return served
 

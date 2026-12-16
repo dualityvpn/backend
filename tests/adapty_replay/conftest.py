@@ -18,6 +18,7 @@ from adapters.adapty.event import EventModel
 from model.partner import FollowerPremiumTrial, Partner, PartnerAccount, PartnerSale
 from model.voucher import VoucherKey
 from model.referral import ReferralRecord
+from model.referral.deferred_reward import DeferredReferrerReward
 from model.traffic.package import PackageID
 from model.traffic.package_code import package_code
 from model.traffic.catalogue import package_factory
@@ -25,6 +26,7 @@ from sdk.repository.mongo import MongoRepository
 from tests.partner.partners import FakeAdaptyProfiles
 from usecases.api.partner import base as partner_base
 from usecases.api.partner import record_sale as partner_record_sale
+from usecases.api.referral import base as referral_base
 from usecases.api.subscription.adapty_purchase import RecordedPurchase
 from usecases.api.subscription.adapty_v2 import ProcessAdaptyEventV2Request
 from usecases.api.subscription.adapty_v2 import processor as processor_module
@@ -171,7 +173,11 @@ def webhook(monkeypatch, default_traffic):
 
     monkeypatch.setattr(deduplication, "get_db_gateway", lambda **_: database)
     monkeypatch.setattr(processor_module, "get_herald", lambda: AsyncMock())
-    monkeypatch.setattr(processor_module.ProcessAdaptyEventV2UseCase, "_apply_referral_logic", AsyncMock())
+    # The referrer's reward of a payment reads the referral collections of the same database.
+    monkeypatch.setattr(referral_base, "get_referral_record_storage",
+                        lambda: MongoRepository(gateway=database, instance=ReferralRecord))
+    monkeypatch.setattr(referral_base, "get_deferred_reward_storage",
+                        lambda: MongoRepository(gateway=database, instance=DeferredReferrerReward))
     monkeypatch.setattr(external_stores, "recorded_purchase", recorded_purchase)
     monkeypatch.setattr(partner_base, "get_partner_sale_storage",
                         lambda: MongoRepository(gateway=database, instance=PartnerSale))
@@ -181,6 +187,8 @@ def webhook(monkeypatch, default_traffic):
                         lambda: MongoRepository(gateway=database, instance=PartnerAccount))
     monkeypatch.setattr(partner_base, "get_voucher_key_storage",
                         lambda: MongoRepository(gateway=database, instance=VoucherKey))
+    monkeypatch.setattr(partner_base, "get_deferred_reward_storage",
+                        lambda: MongoRepository(gateway=database, instance=DeferredReferrerReward))
     monkeypatch.setattr(partner_base, "get_follower_premium_trial_storage",
                         lambda: MongoRepository(gateway=database, instance=FollowerPremiumTrial))
     # No partner bound: the partner's own account is no question (tests/partner/test_fraud_guard.py).

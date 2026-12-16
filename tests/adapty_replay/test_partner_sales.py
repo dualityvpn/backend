@@ -53,11 +53,16 @@ class TestPremiumTrialThroughTheWebhook:
     """A partner's premium trial reaches the webhook as a voucher-store period at 0: a tier, nobody's sale."""
 
     async def test_it_writes_premium_and_is_no_sale_and_no_referrers_reward(self, webhook):
+        from uuid import uuid4
         from model.partner import premium_trial_transaction_id
+        from model.referral.deferred_reward import DeferredReferrerReward, DeferredRewardStatus
         from tests.fakes.catalog import PREMIUM_MONTH
-        from usecases.api.subscription.adapty_v2 import processor
 
         entered_code(webhook.database, webhook.env.user_id, NOW - timedelta(minutes=1))
+        # The account entered a person's referral code too: its referrer's reward awaits a paid purchase.
+        awaiting = DeferredReferrerReward(referrer_id=uuid4(), referred_id=webhook.env.user_id, reward_package_id="x",
+                                          premium_days=30, status=DeferredRewardStatus.AWAITING_PAYMENT)
+        webhook.database[DeferredReferrerReward.identity()].docs.append(awaiting.serialize())
         transaction = premium_trial_transaction_id(webhook.env.user_id)
         until = in_days(30)
         webhook.record_purchase(transaction, "premium", until)
@@ -71,7 +76,8 @@ class TestPremiumTrialThroughTheWebhook:
         assert webhook.tier["tier"] == ProfileTier.SUBSCRIPTION.value
         assert webhook.tier["access_level_id"] == "premium" and webhook.active_until == until
         assert stored_sales(webhook) == []
-        processor.ProcessAdaptyEventV2UseCase._apply_referral_logic.assert_not_awaited()
+        (reward,) = webhook.database[DeferredReferrerReward.identity()].docs
+        assert reward["status"] == DeferredRewardStatus.AWAITING_PAYMENT.value
 
         # After the 30 days the account is on the free plan again.
         await webhook.subscription("subscription_expired", store, PREMIUM_MONTH, until, transaction)
