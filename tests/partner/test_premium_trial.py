@@ -17,8 +17,8 @@ from model.partner import (FollowerPremiumTrial, Partner, is_premium_trial_trans
                            usd)
 from model.traffic.package import PackageID
 from sdk.usecase import ApplicationError
-from tests.partner.partners import (CAMPAIGN, NOT_A_PARTNER, NOW, account, partner_database, partner_terms,
-                                   webhook)
+from tests.partner.partners import (CAMPAIGN, NOT_A_PARTNER, NOW, FakeAdaptyPeriods, account, an_account,
+                                   partner_database, partner_terms, webhook)
 from usecases.api.partner.base import BasePartnerUseCase
 from usecases.api.partner.premium_trial import (GivePremiumTrialRequest, GivePremiumTrialUseCase,
                                                 PremiumTrialRefusal, given_premium_trial_of)
@@ -29,32 +29,6 @@ from usecases.api.voucher.grant import redeemed_voucher_of
 
 TRIAL = InstalledConfig.partners().follower_premium_trial
 DEVICE = "fcm-token-1"
-
-
-class FakeAdaptyPeriods:
-    """register_custom_store_period: the periods it was given, answering their end (or ``answer``)."""
-
-    def __init__(self, answer: datetime | None = None, error: Exception | None = None):
-        self.periods: list[CustomStorePeriod] = []
-        self.answer = answer
-        self.error = error
-
-    async def __call__(self, period: CustomStorePeriod) -> datetime:
-        await asyncio.sleep(0)
-        self.periods.append(period)
-        if self.error is not None:
-            raise self.error
-        return self.answer or period.ends_at
-
-
-def an_account(database, tier: UserPaymentTier | None = None, devices: tuple[str, ...] = ()):
-    user = account(database)
-    if tier is not None or devices:
-        stored = database["users"].docs[-1]
-        user.tier = tier or user.tier
-        user.devices = [UserDevice(device_id=device, platform=DevicePlatform.GOOGLE) for device in devices]
-        stored.update(user.serialize())
-    return user
 
 
 async def give(user_id, adapty: FakeAdaptyPeriods, campaign_id: str = CAMPAIGN):
@@ -245,7 +219,8 @@ class TestTheCodeEntry:
         failing = AsyncMock()
         failing.return_value.execute = AsyncMock(return_value=type("Failed", (), {
             "has_errors": lambda self: True, "get_error": lambda self: ApplicationError(status=400, message="x")})())
-        with patch("usecases.api.referral.service.GivePremiumTrialUseCase", new=lambda: failing.return_value), \
+        with patch("usecases.api.referral.service.GivePremiumTrialUseCase",
+                   new=lambda register: failing.return_value), \
                 patch("usecases.api.referral.service.alert", AsyncMock()) as alerted:
             answer = await ReferralService().give_premium_trial(uuid4(), CAMPAIGN)
 

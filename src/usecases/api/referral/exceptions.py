@@ -134,3 +134,10 @@ class RewardUnavailableForUnlimitedTraffic(BaseReferralProcessingException):
     code = 13301
     message = "Traffic reward cannot be claimed while unlimited traffic is active"
     status = 400
+
+
+class RewardUnavailableWhileSubscribed(BaseReferralProcessingException):
+    """A premium reward while the account's subscription or lifetime access runs: it stays pending until it ends."""
+    code = 13302
+    message = "Premium reward cannot be claimed while a subscription is active"
+    status = 400

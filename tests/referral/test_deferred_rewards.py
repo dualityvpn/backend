@@ -12,6 +12,15 @@ from usecases.api.referral.usecases import ClaimDeferredRewardUseCase
 from usecases.api.referral.models import ClaimDeferredRewardRequest
 from sdk.usecase.exception import ApplicationError
 
+# What the service raises for a reward it cannot claim: unknown, not the user's, claimed or expired.
+NOT_FOUND = ApplicationError(message="Deferred reward not found")
+
+
+def claimed(user_id, package_id: PackageID) -> DeferredReferrerReward:
+    """A package reward of ``user_id`` as the service answers it claimed."""
+    return DeferredReferrerReward(referrer_id=user_id, reward_package_id=package_code(package_id),
+                                  status=DeferredRewardStatus.CLAIMED)
+
 
 @pytest.mark.asyncio
 class TestClaimDeferredRewardUseCase:
@@ -23,9 +32,9 @@ class TestClaimDeferredRewardUseCase:
 
         with patch('usecases.api.referral.usecases.ReferralService') as mock_service_class:
             mock_service = mock_service_class.return_value
-            # Service returns the package ID when claim is successful
+            # Service returns the reward as claimed
             mock_service.claim_single_deferred_reward = AsyncMock(
-                return_value=PackageID.RECURRENT_MEDIUM
+                return_value=claimed(test_user_id, PackageID.RECURRENT_MEDIUM)
             )
 
             use_case = ClaimDeferredRewardUseCase()
@@ -50,8 +59,7 @@ class TestClaimDeferredRewardUseCase:
 
         with patch('usecases.api.referral.usecases.ReferralService') as mock_service_class:
             mock_service = mock_service_class.return_value
-            # Service returns None when reward not found
-            mock_service.claim_single_deferred_reward = AsyncMock(return_value=None)
+            mock_service.claim_single_deferred_reward = AsyncMock(side_effect=NOT_FOUND)
 
             use_case = ClaimDeferredRewardUseCase()
             request = ClaimDeferredRewardRequest(
@@ -72,7 +80,7 @@ class TestClaimDeferredRewardUseCase:
         with patch('usecases.api.referral.usecases.ReferralService') as mock_service_class:
             mock_service = mock_service_class.return_value
             # Service returns None for already claimed rewards
-            mock_service.claim_single_deferred_reward = AsyncMock(return_value=None)
+            mock_service.claim_single_deferred_reward = AsyncMock(side_effect=NOT_FOUND)
 
             use_case = ClaimDeferredRewardUseCase()
             request = ClaimDeferredRewardRequest(
@@ -92,7 +100,7 @@ class TestClaimDeferredRewardUseCase:
         with patch('usecases.api.referral.usecases.ReferralService') as mock_service_class:
             mock_service = mock_service_class.return_value
             # Service returns None for expired rewards
-            mock_service.claim_single_deferred_reward = AsyncMock(return_value=None)
+            mock_service.claim_single_deferred_reward = AsyncMock(side_effect=NOT_FOUND)
 
             use_case = ClaimDeferredRewardUseCase()
             request = ClaimDeferredRewardRequest(
@@ -113,7 +121,7 @@ class TestClaimDeferredRewardUseCase:
         with patch('usecases.api.referral.usecases.ReferralService') as mock_service_class:
             mock_service = mock_service_class.return_value
             # Service returns None when user doesn't own the reward
-            mock_service.claim_single_deferred_reward = AsyncMock(return_value=None)
+            mock_service.claim_single_deferred_reward = AsyncMock(side_effect=NOT_FOUND)
 
             use_case = ClaimDeferredRewardUseCase()
             request = ClaimDeferredRewardRequest(
@@ -133,7 +141,7 @@ class TestClaimDeferredRewardUseCase:
         with patch('usecases.api.referral.usecases.ReferralService') as mock_service_class:
             mock_service = mock_service_class.return_value
             mock_service.claim_single_deferred_reward = AsyncMock(
-                return_value=PackageID.RECURRENT_MEDIUM
+                return_value=claimed(test_user_id, PackageID.RECURRENT_MEDIUM)
             )
 
             use_case = ClaimDeferredRewardUseCase()
@@ -156,7 +164,7 @@ class TestClaimDeferredRewardUseCase:
         with patch('usecases.api.referral.usecases.ReferralService') as mock_service_class:
             mock_service = mock_service_class.return_value
             mock_service.claim_single_deferred_reward = AsyncMock(
-                return_value=PackageID.RECURRENT_MEDIUM
+                return_value=claimed(test_user_id, PackageID.RECURRENT_MEDIUM)
             )
 
             use_case = ClaimDeferredRewardUseCase()

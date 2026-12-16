@@ -9,9 +9,12 @@ from sdk.repository.mongo.query_builder import AndQueryUnit, QueryBuilder, Query
 from usecases.storage.shortcuts import (
     get_referral_code_storage,
     get_referral_record_storage,
-    get_campaign_usage_storage
+    get_campaign_usage_storage,
+    get_deferred_reward_storage,
 )
 from model.referral import ReferralCode, ReferralRecord, CampaignUsage, CodeType, ReferralCodeState
+from model.referral.deferred_reward import (DeferredReferrerReward, DeferredRewardStatus,
+                                            is_referrer_reward_transaction)
 
 
 class BaseReferralUseCase(BaseUseCase):
@@ -169,6 +172,73 @@ class BaseReferralUseCase(BaseUseCase):
         spec = QueryUnit()
         spec.add(QueryBuilder({"uuid": str(record.uuid)}))
         await storage.update(item=record, spec=spec)
+
+    @classmethod
+    def connection_reward_spec(cls, user_id: UUID) -> AndQueryUnit:
+        """The account's entry of a person's referral code whose reward waits for its first VPN connection."""
+        spec = AndQueryUnit()
+        spec.add(QueryBuilder({"referred_id": str(user_id)}))
+        spec.add(QueryBuilder({"code_type": CodeType.USER_REFERRAL.value}))
+        spec.add(QueryBuilder({"reward_granted_at": None}))
+        return spec
+
+    @classmethod
+    async def take_connection_reward(cls, user_id: UUID) -> Optional[ReferralRecord]:
+        """
+        Mark the reward of the account's referral code entry given, in one step, while it waits: of two connections
+        at once one takes it. None when no reward waits (nothing was written).
+        """
+        return await get_referral_record_storage().update_matching(
+            spec=cls.connection_reward_spec(user_id),
+            custom_update_set={"$set": {"reward_granted_at": datetime.now(UTC).isoformat()}})
+
+    @classmethod
+    async def release_connection_reward(cls, record: ReferralRecord) -> None:
+        """Let the reward of ``record`` wait for the next connection again (it was not given)."""
+        await get_referral_record_storage().update_custom(
+            spec=QueryBuilder({"uuid": str(record.uuid)}), custom_update_set={"$set": {"reward_granted_at": None}})
+
+    # ==================== DeferredReferrerReward Queries ====================
+
+    @classmethod
+    async def find_awaiting_reward(cls, referred_id: UUID) -> Optional[DeferredReferrerReward]:
+        """The referrer's reward that waits for the first paid purchase of ``referred_id``; None for none."""
+        spec = AndQueryUnit()
+        spec.add(QueryBuilder({"referred_id": str(referred_id)}))
+        spec.add(QueryBuilder({"status": DeferredRewardStatus.AWAITING_PAYMENT.value}))
+        return await get_deferred_reward_storage().get_single(spec=spec)
+
+    @classmethod
+    async def find_given_reward(cls, transaction_id: str) -> Optional[DeferredReferrerReward]:
+        """The referrer's reward whose premium Adapty knows under ``transaction_id``; None when it is none's."""
+        if not is_referrer_reward_transaction(transaction_id):
+            return None
+        return await get_deferred_reward_storage().get_single(spec=QueryBuilder({"transaction_id": transaction_id}))
+
+    @classmethod
+    async def count_earned_rewards(cls, referrer_id: UUID, year: int) -> int:
+        """The rewards the referrer earned in ``year`` (pending or claimed): what the yearly cap counts."""
+        spec = AndQueryUnit()
+        spec.add(QueryBuilder({"referrer_id": str(referrer_id)}))
+        spec.add(QueryBuilder({"earned_year": year}))
+        spec.add(QueryBuilder({"status": {"$in": [DeferredRewardStatus.PENDING.value,
+                                                   DeferredRewardStatus.CLAIMED.value]}}))
+        return await get_deferred_reward_storage().count(spec=spec)
+
+    @classmethod
+    async def settle_reward(cls, reward: DeferredReferrerReward, status: DeferredRewardStatus,
+                            settled: DeferredReferrerReward,
+                            fields: tuple[str, ...]) -> Optional[DeferredReferrerReward]:
+        """
+        Write ``fields`` of ``settled`` to the reward, in one step, while it is still of ``status``: of two
+        settlements at once one writes. The reward as written; None when it was no longer of ``status``.
+        """
+        spec = AndQueryUnit()
+        spec.add(QueryBuilder({"uuid": str(reward.uuid)}))
+        spec.add(QueryBuilder({"status": status.value}))
+        values = settled.model_copy(update={"updated_at": datetime.now(UTC)}).serialize()
+        return await get_deferred_reward_storage().update_matching(
+            spec=spec, custom_update_set={"$set": {field: values[field] for field in (*fields, "updated_at")}})
 
     # ==================== CampaignUsage Queries ====================
 

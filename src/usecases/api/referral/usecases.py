@@ -1,5 +1,12 @@
+from datetime import UTC, datetime
 from typing import Self
+from uuid import UUID
+
+from duality_config.catalog import InstalledConfig, ReferralPremium
+
 from sdk.usecase.use_case import BaseUseCase, BaseUseCaseResponse
+from usecases.api.partner.base import BasePartnerUseCase
+from usecases.api.partner.premium_trial import referral_premium_period
 from usecases.api.referral.service import ReferralService
 from usecases.api.referral.models import (
     CreateReferralCodeRequest, CreateReferralCodeResponse,
@@ -12,11 +19,36 @@ from usecases.api.referral.models import (
     ClaimDeferredRewardRequest, ClaimDeferredRewardResponse,
     GetDeferredRewardsRequest, GetDeferredRewardsResponse,
     GetInvitedUsersRequest, GetInvitedUsersResponse, InvitedUserInfo,
+    ReferralPremiumTerms,
 )
-from .exceptions import UserNotFound, ApplicationError
+from .exceptions import UserNotFound
 from usecases.storage.shortcuts import get_user_storage
 from sdk.repository.mongo.query_builder import AndQueryUnit, QueryBuilder
+from model.referral import ReferralCode
 from model.traffic.package_code import package_code
+
+
+def premium_days_on_connection(referral_code: ReferralCode) -> int | None:
+    """Days of premium a person's referral code gives at the account's first VPN connection; None for a promo code."""
+    premium: ReferralPremium | None = InstalledConfig.referral().premium
+    if not referral_code.is_user_referral() or premium is None \
+            or referral_premium_period(premium.referred_premium_days) is None:
+        return None
+    return premium.referred_premium_days
+
+
+async def referral_premium_terms(service: ReferralService, user_id: UUID) -> ReferralPremiumTerms | None:
+    """What a person's referral code gives, and the account's rewards left this year; None: no premium."""
+    premium: ReferralPremium | None = InstalledConfig.referral().premium
+    if premium is None or referral_premium_period(premium.referred_premium_days) is None:
+        return None
+    earned = await service.count_earned_rewards(user_id, datetime.now(UTC).year)
+    return ReferralPremiumTerms(
+        referred_premium_days=premium.referred_premium_days,
+        referrer_premium_days=premium.referrer_premium_days,
+        referrer_rewards_per_year=premium.referrer_rewards_per_year,
+        referrer_rewards_left=max(0, premium.referrer_rewards_per_year - earned),
+    )
 
 
 class CreateReferralCodeUseCase(BaseUseCase):
@@ -33,6 +65,7 @@ class CreateReferralCodeUseCase(BaseUseCase):
         
         return BaseUseCaseResponse(CreateReferralCodeResponse(
             referral_code=referral_code.code,
+            share_url=BasePartnerUseCase.share_link_of(referral_code.code),
             expires_at=referral_code.expires_at.isoformat() if referral_code.expires_at else None,
             max_uses=referral_code.max_uses,
             current_uses=referral_code.current_uses,
@@ -84,7 +117,8 @@ class GetActiveCodesUseCase(BaseUseCase):
                 expires_at=code.expires_at.isoformat() if code.expires_at else None,
                 max_uses=code.max_uses,
                 current_uses=code.current_uses,
-                is_active=code.is_active
+                is_active=code.is_active,
+                share_url=BasePartnerUseCase.share_link_of(code.code),
             )
             for code in active_codes
         ]
@@ -92,7 +126,8 @@ class GetActiveCodesUseCase(BaseUseCase):
         return BaseUseCaseResponse(GetActiveCodesResponse(
             active_codes=codes_info,
             count=len(codes_info),
-            max_allowed=service.rewards_config.max_active_codes_per_user
+            max_allowed=service.rewards_config.max_active_codes_per_user,
+            premium=await referral_premium_terms(service, request.user_id),
         ))
 
 
@@ -120,7 +155,8 @@ class GetAllCodesUseCase(BaseUseCase):
                 expires_at=code.expires_at.isoformat() if code.expires_at else None,
                 max_uses=code.max_uses,
                 current_uses=code.current_uses,
-                is_active=code.is_active
+                is_active=code.is_active,
+                share_url=BasePartnerUseCase.share_link_of(code.code),
             )
             for code in all_codes
         ]
@@ -162,24 +198,14 @@ class ProcessReferralUseCase(BaseUseCase):
         )
 
         referral_record = await service.process_referral(referral_code, request.referred_user_id)
-
-        premium_until = await service.distribute_rewards(
-            request.referred_user_id,
-            referral_code.referrer_id,
-            referral_code.referred_package_id,
-            referral_code.referrer_package_id,
-            campaign_id=referral_code.campaign_id,
-        )
-
-        # Mark rewards as granted and update the record in database
-        referral_record.mark_reward_granted()
-        await service.update_refferal_record(referral_record)
+        premium_until = await service.reward_code_entry(referral_code, referral_record)
 
         return BaseUseCaseResponse(ProcessReferralResponse(
             success=True,
             referrer_package_id=package_code(referral_code.referrer_package_id) if referral_code.referrer_package_id else "",
             referred_package_id=package_code(referral_code.referred_package_id),
             premium_until=premium_until,
+            premium_days_on_connection=premium_days_on_connection(referral_code),
         ))
 
 
@@ -220,21 +246,7 @@ class ApplyReferralCodeUseCase(BaseUseCase):
         )
 
         referral_record = await service.process_referral(referral_code, request.user_id)
-
-        # Distribute rewards using traffic interface
-        premium_until = await service.distribute_rewards(
-            request.user_id,
-            referral_code.referrer_id,
-            referral_record.referred_package_id,
-            referral_code.referrer_package_id,
-            campaign_id=referral_record.campaign_id,
-        )
-
-        # Mark rewards as granted
-        referral_record.mark_reward_granted()
-
-        # Update the record in database
-        await service.update_refferal_record(referral_record)
+        premium_until = await service.reward_code_entry(referral_code, referral_record)
 
         self.logger.info(f"Successfully applied referral code: {referral_code.referrer_id} -> {request.user_id}")
 
@@ -244,6 +256,7 @@ class ApplyReferralCodeUseCase(BaseUseCase):
             referred_package_id=package_code(referral_record.referred_package_id) if referral_record.referred_package_id else "",
             referrer_id=str(referral_code.referrer_id),
             premium_until=premium_until,
+            premium_days_on_connection=premium_days_on_connection(referral_code),
         ))
         
 class ClaimDeferredRewardUseCase(BaseUseCase):
@@ -255,15 +268,13 @@ class ClaimDeferredRewardUseCase(BaseUseCase):
     ) -> BaseUseCaseResponse[ClaimDeferredRewardResponse]:
         
         service = ReferralService()
-        reward_package_id = await service.claim_single_deferred_reward(request.deferred_reward_id, request.user_id)
-        
-        if reward_package_id is None:
-            raise ApplicationError(message="Deferred reward not found")
-        
+        reward = await service.claim_single_deferred_reward(request.deferred_reward_id, request.user_id)
+
         return BaseUseCaseResponse(ClaimDeferredRewardResponse(
             success=True,
-            reward_package_id=package_code(reward_package_id),
-            user_id=str(request.user_id)
+            reward_package_id=reward.reward_package_id,
+            user_id=str(request.user_id),
+            premium_until=reward.access_until,
         ))
     
 class GetDeferredRewardsUseCase(BaseUseCase):
