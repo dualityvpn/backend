@@ -41,6 +41,7 @@ from .exceptions import (
 
 
 PREMIUM_TRIAL_NOT_GIVEN_ALERT = "PREMIUM_TRIAL_NOT_GIVEN"
+CONNECTION_REWARD_FAILED_ALERT = "REFERRAL_CONNECTION_REWARD_FAILED"
 # The refusals of a referral code's premium trial that give the code's package instead: the account holds a
 # subscription (the period would overwrite its tier), or the catalogue gives no premium for a referral code.
 PACKAGE_INSTEAD_OF_TRIAL = (PremiumTrialRefusal.SUBSCRIBED, PremiumTrialRefusal.NONE_IN_CATALOGUE)
@@ -484,19 +485,34 @@ class ReferralService(BaseReferralUseCase):
         the code's package when the account holds a subscription or the catalogue gives no premium. Nothing when
         another account had the trial on one of its devices. Taken once: Adapty refusing the trial is alerted and
         leaves the reward to the next connection.
+
+        Never raises: it runs while a config is served, so a failure is alerted, the reward is left to the next
+        connection, and the config still goes out.
         """
+        try:
+            await self.give_connection_reward(user_id)
+        except Exception as error:
+            await alert(self.logger, CONNECTION_REWARD_FAILED_ALERT, "a referral code's reward failed at a "
+                        "connection", user=user_id, error=type(error).__name__)
+
+    async def give_connection_reward(self, user_id: UUID) -> None:
+        """``reward_first_connection``'s reward; a failure after the reward was taken releases it and raises."""
         record: ReferralRecord | None = await self.take_connection_reward(user_id)
         if record is None:
             return
-        response = await GivePremiumTrialUseCase(register=self.register).execute(
-            GivePremiumTrialRequest(user_id=user_id))
-        if response.has_errors():
+        try:
+            response = await GivePremiumTrialUseCase(register=self.register).execute(
+                GivePremiumTrialRequest(user_id=user_id))
+            if response.has_errors():
+                await self.release_connection_reward(record)
+                await alert(self.logger, PREMIUM_TRIAL_NOT_GIVEN_ALERT, "a referral code's trial waits for the next "
+                            "connection", record=record.uuid, error=type(response.get_error()).__name__)
+                return
+            if response.value.refusal in PACKAGE_INSTEAD_OF_TRIAL:
+                await self.grant_traffic_reward(user_id, record.referred_package_id)
+        except Exception:
             await self.release_connection_reward(record)
-            await alert(self.logger, PREMIUM_TRIAL_NOT_GIVEN_ALERT, "a referral code's trial waits for the next "
-                        "connection", record=record.uuid, error=type(response.get_error()).__name__)
-            return
-        if response.value.refusal in PACKAGE_INSTEAD_OF_TRIAL:
-            await self.grant_traffic_reward(user_id, record.referred_package_id)
+            raise
 
     async def store_awaiting_reward(self, referral_record: ReferralRecord) -> DeferredReferrerReward:
         """
