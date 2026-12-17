@@ -24,7 +24,7 @@ to      = geoip/dbip-asn-lite.mmdb
 # catalogue (wiki, "Build and run", "What a build downloads").
 [private assets]
 platform = backend
-tag      = v31
+tag      = v45
 
 # The private payment providers: a package that takes the payments of the catalogue's payment methods
 # (docs/PAYMENT_METHODS.md). Without access to it nothing is installed and every method is shown as
