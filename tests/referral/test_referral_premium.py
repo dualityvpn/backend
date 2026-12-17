@@ -205,6 +205,21 @@ class TestTheFirstConnection:
         alerted.assert_awaited_once()
         assert len(stored_trials(database)) == 1
 
+    async def test_a_failing_reward_is_alerted_never_raised_and_waits_for_the_next_connection(self):
+        service = ReferralService(register=FakeAdaptyPeriods())
+        with partner_database() as database, \
+                patch("usecases.api.referral.service.alert", AsyncMock()) as alerted:
+            referrer, friend = an_account(database), an_account(database, devices=(DEVICE,))
+            record = await enter_code(database, referrer.uuid, friend.uuid, service)
+            with patch("usecases.api.referral.service.GivePremiumTrialUseCase.execute",
+                       AsyncMock(side_effect=RuntimeError("database down"))):
+                await service.reward_first_connection(friend.uuid)
+            assert stored_record(database, record).reward_granted_at is None and stored_trials(database) == []
+            await service.reward_first_connection(friend.uuid)
+
+        alerted.assert_awaited_once()
+        assert len(stored_trials(database)) == 1
+
 
 @pytest.mark.asyncio
 class TestTheReferrersReward:
