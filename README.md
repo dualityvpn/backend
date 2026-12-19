@@ -18,7 +18,7 @@ client configuration for them.
 
 [Website](https://dualityvpn.io/?utm_source=github&utm_medium=readme&utm_campaign=open-source&utm_content=backend) ·
 [App Store](https://apps.apple.com/app/apple-store/id6752567973?pt=128119500&ct=github-backend&mt=8) ·
-[Google Play](https://dualityvpn.io/download?utm_source=github&utm_medium=readme&utm_campaign=open-source&utm_content=backend)
+[Google Play](https://play.google.com/store/apps/details?id=com.fprojects.duality&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme%26utm_campaign%3Dopen-source%26utm_content%3Dbackend)
 
 **Backend** ·
 [Site](https://github.com/dualityvpn/site) ·
