@@ -11,6 +11,7 @@ from sdk.web.dependencies import get_location_info
 from sdk.geolocation import LocationInfo
 
 from usecases.api.vpn.base import RouteRule, Routing
+from usecases.api.vpn.tls_fingerprint import V4_TLS_FINGERPRINT
 
 from usecases.api.vpn.availability.usecase import VPNAvailableServersUseCase
 from usecases.api.vpn.availability.request import VPNAvailabilityRequest
@@ -40,6 +41,7 @@ from settings import Settings
 router_v1 = APIRouter(prefix="/v1/vpn")
 router_v2 = APIRouter(prefix="/v2/vpn")
 router_v3 = APIRouter(prefix="/v3/vpn")
+router_v4 = APIRouter(prefix="/v4/vpn")
 get_token = JWTTokenGetter(secret=Settings.JWT_SECRET)
 
 
@@ -146,6 +148,34 @@ async def config_v3(
         dns=dns,
         routing=routing,
         location=location,
+    )
+    uc = VPNGetVPNConfigV3UseCase()
+    response = await uc.execute(request)
+    return RestApiInterface.make_response(response)
+
+
+@router_v4.post("/config", response_model=APIResponse[VPNGetConfigV3Response], tags=["VPN"])
+async def config_v4(
+        group_id: UUID = Body(..., description="Server group id"),
+        routing: Routing | None = Body(default=None, description="Routing rules requested by users"),
+        dns: list[IPvAnyAddress] | None = Body(
+            description="User preferred dns servers to use inside network", default_factory=list,
+        ),
+        token: Token = Security(get_token, scopes=[AccessScopes.vpn.value]),
+        location: LocationInfo = Depends(get_location_info)
+) -> Response:
+    """
+    Get VPN configuration in xray-core compatible format: the configuration of v3/config, with the
+    uTLS `fingerprint` V4_TLS_FINGERPRINT in the TLS settings of every Trojan outbound. For apps
+    whose Xray-core takes a fingerprint. See docs/ROUTING.md, "TLS client fingerprint".
+    """
+    request = VPNGetConfigV3Request(
+        group_id=group_id,
+        token=token,
+        dns=dns,
+        routing=routing,
+        location=location,
+        tls_fingerprint=V4_TLS_FINGERPRINT,
     )
     uc = VPNGetVPNConfigV3UseCase()
     response = await uc.execute(request)

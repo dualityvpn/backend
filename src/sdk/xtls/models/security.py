@@ -4,7 +4,7 @@ Security configuration models for XTLS.
 
 from typing import Optional, List, Dict, Any, Union
 from pydantic import Field, field_validator
-from enum import Enum
+from enum import Enum, StrEnum
 from .base import XTLSBaseModel
 
 
@@ -13,6 +13,19 @@ class CertificateUsage(str, Enum):
     ENCIPHERMENT = "encipherment"
     VERIFY = "verify"
     ISSUE = "issue"
+
+
+class TlsFingerprint(StrEnum):
+    """uTLS client fingerprints Xray-core accepts as `tlsSettings.fingerprint`."""
+    CHROME = "chrome"
+    FIREFOX = "firefox"
+    SAFARI = "safari"
+    IOS = "ios"
+    EDGE = "edge"
+    BROWSER_360 = "360"
+    QQ = "qq"
+    RANDOM = "random"
+    RANDOMIZED = "randomized"
 
 
 class CertificateObject(XTLSBaseModel):
@@ -127,8 +140,8 @@ class TlsSettingsObject(XTLSBaseModel):
     
     fingerprint: Optional[str] = Field(
         default=None,
-        description="uTLS client fingerprint: the browser ClientHello the TLS handshake imitates; "
-                    "absent, the Go TLS library's own"
+        description="uTLS client fingerprint: the browser ClientHello the TLS handshake imitates "
+                    "(TlsFingerprint names it); absent, the Go TLS library's own"
     )
     
     reject_unknown_sni: bool = Field(
@@ -219,8 +232,8 @@ class XtlsSettingsObject(XTLSBaseModel):
     
     fingerprint: Optional[str] = Field(
         default=None,
-        description="uTLS client fingerprint: the browser ClientHello the TLS handshake imitates; "
-                    "absent, the Go TLS library's own"
+        description="uTLS client fingerprint: the browser ClientHello the TLS handshake imitates "
+                    "(TlsFingerprint names it); absent, the Go TLS library's own"
     )
     
     reject_unknown_sni: bool = Field(

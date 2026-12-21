@@ -17,6 +17,8 @@ In short:
   opens the connection to the exit server through a connection to the bridge. There is no tunnel
   between servers and no bridge-specific setup on the node.
 - Which requests are bridged is a setting, `VPN_BRIDGE_COUNTRIES` (see "Bridges").
+- `/v4/vpn/config` serves the same configuration with a browser-like TLS handshake (see "TLS
+  client fingerprint").
 - Credentials are issued per account and per server. A **pool** of credentials prepared ahead of
   time can make the first connect faster.
 
@@ -83,7 +85,8 @@ limit (`TrafficHeartBeat.process` in `src/application/heartbeat/bootstrap.py`: `
 
 ## What the client receives
 
-`POST /v3/vpn/config` (and the deprecated `POST /v2/vpn/config`, which runs the same use case)
+`POST /v3/vpn/config` (and `POST /v4/vpn/config` and the deprecated `POST /v2/vpn/config`, which
+run the same use case)
 with a region id returns a complete Xray configuration (`VPNGetVPNConfigV3UseCase`):
 
 1. The account is checked as for any connect: active, policies accepted, not suspended for
@@ -125,6 +128,9 @@ with a region id returns a complete Xray configuration (`VPNGetVPNConfigV3UseCas
    from the server record (`VPNServer.server.address`), so it follows the server when it
    changes. The subscription's Xray JSON format, built by the same builder, leaves it out
    (`RegionConfig.server_ip_addresses` is empty there); `trojan://` links do not change.
+
+   From `/v4/vpn/config` the TLS settings of every Trojan outbound carry a uTLS `fingerprint`
+   (see "TLS client fingerprint"); from `/v3` and `/v2` none.
 
 6. Routing rules, first match wins: the hosts of `VPN_DIRECT_DOMAINS` to `direct_out`;
    BitTorrent to `blackhole`; the per-country rules the client asked for (next paragraph); then
@@ -180,7 +186,7 @@ Which requests are bridged:
 
 | Where | Rule | Code |
 |---|---|---|
-| `/v3/vpn/config`, `/v2/vpn/config` | The request's country by geo-IP is in `VPN_BRIDGE_COUNTRIES` | `is_bridged_country` in `vpn/bridging.py` |
+| `/v4/vpn/config`, `/v3/vpn/config`, `/v2/vpn/config` | The request's country by geo-IP is in `VPN_BRIDGE_COUNTRIES` | `is_bridged_country` in `vpn/bridging.py` |
 | `/v1/sub/{token}`, Xray JSON format | `?bridge=1` or `?bridge=0` decides; otherwise the same rule, and a bridged account stays bridged for 30 days | `bridging` in `subscription/serve.py` |
 | `/v1/sub/{token}`, `trojan://` links | Never: a link cannot express a chain | `test_links_never_use_bridges` |
 
@@ -197,6 +203,26 @@ A bridged configuration contains no direct path to the exit servers: if every br
 balancer falls back to `blackhole`. The class constant `BRIDGE_MIXED_MODE` (off) would add the
 direct outbounds as the main balancer and the bridged ones as a `leastPing` fallback; it is not a
 setting.
+
+## TLS client fingerprint
+
+Every Trojan outbound reaches its server over WebSocket in TLS. Without more, Xray makes the TLS
+handshake with Go's TLS library, whose ClientHello is its own. With `tlsSettings.fingerprint` it
+builds the ClientHello with uTLS instead, the way the browser it names does.
+
+`POST /v4/vpn/config` takes the request of `/v3/vpn/config` and returns its configuration with
+the fingerprint `V4_TLS_FINGERPRINT` (`vpn/tls_fingerprint.py`), one of `TlsFingerprint`. Without
+it the configuration is byte for byte the one of `/v3`
+(`tests/vpn/test_get_config_tls_fingerprint.py` against `tests/vpn/fixtures/config_v3.json`).
+`/v3` and `/v2` never carry one, so an app whose Xray-core was not checked with fingerprints keeps
+the configuration it was built for; an app moves to `/v4` in a release of its own.
+
+Which outbounds: every Trojan outbound of the configuration, in the main region and in every
+per-country region: `straight_<cc>_`, `bridge_<cc>_` and `proxied_<cc>_`. Each of their TLS
+handshakes is the client's: a `proxied_<cc>_` outbound runs its TLS inside the connection of its
+bridge (`proxySettings.transportLayer`), from the client's Xray to the exit server; the bridge
+only passes the bytes on and makes no handshake of its own. The subscription (`/v1/sub/{token}`,
+both formats) gets none: the client app there is someone else's and picks its own.
 
 ## Accesses and the pool
 
