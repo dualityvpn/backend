@@ -1,0 +1,523 @@
+{
+  "direct": {
+    "routing": {
+      "domainStrategy": "IPOnDemand",
+      "domainMatcher": "hybrid",
+      "rules": [
+        {
+          "type": "field",
+          "protocol": [
+            "bittorrent"
+          ],
+          "outboundTag": "blackhole"
+        },
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "balancerTag": "main_balancer"
+        }
+      ],
+      "balancers": [
+        {
+          "tag": "main_balancer",
+          "selector": [
+            "straight_de_"
+          ],
+          "strategy": {
+            "type": "roundrobin"
+          },
+          "fallbackTag": "blackhole"
+        },
+        {
+          "tag": "balancer_nl_main",
+          "selector": [
+            "straight_nl_"
+          ],
+          "strategy": {
+            "type": "roundrobin"
+          },
+          "fallbackTag": "blackhole"
+        }
+      ]
+    },
+    "outbounds": [
+      {
+        "protocol": "trojan",
+        "settings": {
+          "servers": [
+            {
+              "address": "node-a.example.com",
+              "port": 443,
+              "password": "password-1",
+              "email": "00000000-0000-4000-8000-000000000201",
+              "ip_address": "203.0.113.1"
+            }
+          ]
+        },
+        "tag": "straight_de_0001",
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "wsSettings": {
+            "acceptProxyProtocol": false,
+            "path": "/ws",
+            "host": "node-a.example.com",
+            "headers": {
+              "Host": "node-a.example.com",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          },
+          "tlsSettings": {
+            "serverName": "node-a.example.com",
+            "allowInsecure": false,
+            "allowInsecureCiphers": false,
+            "disableSystemRoot": false,
+            "enableSessionResumption": true,
+            "alpn": [
+              "http/1.1"
+            ],
+            "minVersion": "1.2",
+            "maxVersion": "1.3",
+            "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "rejectUnknownSni": false
+          }
+        },
+        "mux": {
+          "enabled": true,
+          "concurrency": 8,
+          "xudpConcurrency": 16,
+          "xudpProxyUDP443": "allow"
+        }
+      },
+      {
+        "protocol": "trojan",
+        "settings": {
+          "servers": [
+            {
+              "address": "node-b.example.com",
+              "port": 443,
+              "password": "password-2",
+              "email": "00000000-0000-4000-8000-000000000202",
+              "ip_address": "203.0.113.2"
+            }
+          ]
+        },
+        "tag": "straight_de_0002",
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "wsSettings": {
+            "acceptProxyProtocol": false,
+            "path": "/ws",
+            "host": "node-b.example.com",
+            "headers": {
+              "Host": "node-b.example.com",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          },
+          "tlsSettings": {
+            "serverName": "node-b.example.com",
+            "allowInsecure": false,
+            "allowInsecureCiphers": false,
+            "disableSystemRoot": false,
+            "enableSessionResumption": true,
+            "alpn": [
+              "http/1.1"
+            ],
+            "minVersion": "1.2",
+            "maxVersion": "1.3",
+            "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "rejectUnknownSni": false
+          }
+        },
+        "mux": {
+          "enabled": true,
+          "concurrency": 8,
+          "xudpConcurrency": 16,
+          "xudpProxyUDP443": "allow"
+        }
+      },
+      {
+        "protocol": "trojan",
+        "settings": {
+          "servers": [
+            {
+              "address": "node-c.example.com",
+              "port": 443,
+              "password": "password-3",
+              "email": "00000000-0000-4000-8000-000000000203",
+              "ip_address": "203.0.113.1"
+            }
+          ]
+        },
+        "tag": "straight_nl_0003",
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "wsSettings": {
+            "acceptProxyProtocol": false,
+            "path": "/ws",
+            "host": "node-c.example.com",
+            "headers": {
+              "Host": "node-c.example.com",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          },
+          "tlsSettings": {
+            "serverName": "node-c.example.com",
+            "allowInsecure": false,
+            "allowInsecureCiphers": false,
+            "disableSystemRoot": false,
+            "enableSessionResumption": true,
+            "alpn": [
+              "http/1.1"
+            ],
+            "minVersion": "1.2",
+            "maxVersion": "1.3",
+            "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "rejectUnknownSni": false
+          }
+        },
+        "mux": {
+          "enabled": true,
+          "concurrency": 8,
+          "xudpConcurrency": 16,
+          "xudpProxyUDP443": "allow"
+        }
+      },
+      {
+        "protocol": "freedom",
+        "settings": {},
+        "tag": "direct_out"
+      },
+      {
+        "protocol": "blackhole",
+        "settings": {},
+        "tag": "blackhole"
+      }
+    ],
+    "observatory": {
+      "subjectSelector": [
+        "straight_de_",
+        "straight_nl_"
+      ],
+      "probeURL": "https://www.google.com/generate_204",
+      "probeInterval": "2m",
+      "enableConcurrency": true
+    },
+    "config_id": "00000000-0000-4000-8000-0000000000c0"
+  },
+  "bridged": {
+    "routing": {
+      "domainStrategy": "IPOnDemand",
+      "domainMatcher": "hybrid",
+      "rules": [
+        {
+          "type": "field",
+          "protocol": [
+            "bittorrent"
+          ],
+          "outboundTag": "blackhole"
+        },
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "balancerTag": "main_balancer"
+        }
+      ],
+      "balancers": [
+        {
+          "tag": "main_balancer",
+          "selector": [
+            "proxied_de_"
+          ],
+          "strategy": {
+            "type": "leastPing"
+          },
+          "fallbackTag": "blackhole"
+        },
+        {
+          "tag": "balancer_nl_main",
+          "selector": [
+            "proxied_nl_"
+          ],
+          "strategy": {
+            "type": "leastPing"
+          },
+          "fallbackTag": "blackhole"
+        }
+      ]
+    },
+    "outbounds": [
+      {
+        "protocol": "trojan",
+        "settings": {
+          "servers": [
+            {
+              "address": "node-a.example.com",
+              "port": 443,
+              "password": "password-1",
+              "email": "00000000-0000-4000-8000-000000000201"
+            }
+          ]
+        },
+        "tag": "proxied_de_0002",
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "wsSettings": {
+            "acceptProxyProtocol": false,
+            "path": "/ws",
+            "host": "node-a.example.com",
+            "headers": {
+              "Host": "node-a.example.com",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          },
+          "tlsSettings": {
+            "serverName": "node-a.example.com",
+            "allowInsecure": false,
+            "allowInsecureCiphers": false,
+            "disableSystemRoot": false,
+            "enableSessionResumption": true,
+            "alpn": [
+              "http/1.1"
+            ],
+            "minVersion": "1.2",
+            "maxVersion": "1.3",
+            "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "rejectUnknownSni": false
+          }
+        },
+        "proxySettings": {
+          "tag": "bridge_de_0001",
+          "transportLayer": true
+        },
+        "mux": {
+          "enabled": true,
+          "concurrency": 8,
+          "xudpConcurrency": 16,
+          "xudpProxyUDP443": "allow"
+        }
+      },
+      {
+        "protocol": "trojan",
+        "settings": {
+          "servers": [
+            {
+              "address": "node-b.example.com",
+              "port": 443,
+              "password": "password-2",
+              "email": "00000000-0000-4000-8000-000000000202"
+            }
+          ]
+        },
+        "tag": "proxied_de_0003",
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "wsSettings": {
+            "acceptProxyProtocol": false,
+            "path": "/ws",
+            "host": "node-b.example.com",
+            "headers": {
+              "Host": "node-b.example.com",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          },
+          "tlsSettings": {
+            "serverName": "node-b.example.com",
+            "allowInsecure": false,
+            "allowInsecureCiphers": false,
+            "disableSystemRoot": false,
+            "enableSessionResumption": true,
+            "alpn": [
+              "http/1.1"
+            ],
+            "minVersion": "1.2",
+            "maxVersion": "1.3",
+            "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "rejectUnknownSni": false
+          }
+        },
+        "proxySettings": {
+          "tag": "bridge_de_0001",
+          "transportLayer": true
+        },
+        "mux": {
+          "enabled": true,
+          "concurrency": 8,
+          "xudpConcurrency": 16,
+          "xudpProxyUDP443": "allow"
+        }
+      },
+      {
+        "protocol": "trojan",
+        "settings": {
+          "servers": [
+            {
+              "address": "bridge.example.com",
+              "port": 443,
+              "password": "password-4",
+              "email": "00000000-0000-4000-8000-000000000204",
+              "ip_address": "203.0.113.3"
+            }
+          ]
+        },
+        "tag": "bridge_de_0001",
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "wsSettings": {
+            "acceptProxyProtocol": false,
+            "path": "/ws",
+            "host": "bridge.example.com",
+            "headers": {
+              "Host": "bridge.example.com",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          },
+          "tlsSettings": {
+            "serverName": "bridge.example.com",
+            "allowInsecure": false,
+            "allowInsecureCiphers": false,
+            "disableSystemRoot": false,
+            "enableSessionResumption": true,
+            "alpn": [
+              "http/1.1"
+            ],
+            "minVersion": "1.2",
+            "maxVersion": "1.3",
+            "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "rejectUnknownSni": false
+          }
+        },
+        "mux": {
+          "enabled": true,
+          "concurrency": 8,
+          "xudpConcurrency": 16,
+          "xudpProxyUDP443": "allow"
+        }
+      },
+      {
+        "protocol": "trojan",
+        "settings": {
+          "servers": [
+            {
+              "address": "node-c.example.com",
+              "port": 443,
+              "password": "password-3",
+              "email": "00000000-0000-4000-8000-000000000203"
+            }
+          ]
+        },
+        "tag": "proxied_nl_0005",
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "wsSettings": {
+            "acceptProxyProtocol": false,
+            "path": "/ws",
+            "host": "node-c.example.com",
+            "headers": {
+              "Host": "node-c.example.com",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          },
+          "tlsSettings": {
+            "serverName": "node-c.example.com",
+            "allowInsecure": false,
+            "allowInsecureCiphers": false,
+            "disableSystemRoot": false,
+            "enableSessionResumption": true,
+            "alpn": [
+              "http/1.1"
+            ],
+            "minVersion": "1.2",
+            "maxVersion": "1.3",
+            "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "rejectUnknownSni": false
+          }
+        },
+        "proxySettings": {
+          "tag": "bridge_nl_0004",
+          "transportLayer": true
+        },
+        "mux": {
+          "enabled": true,
+          "concurrency": 8,
+          "xudpConcurrency": 16,
+          "xudpProxyUDP443": "allow"
+        }
+      },
+      {
+        "protocol": "trojan",
+        "settings": {
+          "servers": [
+            {
+              "address": "bridge.example.com",
+              "port": 443,
+              "password": "password-4",
+              "email": "00000000-0000-4000-8000-000000000204",
+              "ip_address": "203.0.113.2"
+            }
+          ]
+        },
+        "tag": "bridge_nl_0004",
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "wsSettings": {
+            "acceptProxyProtocol": false,
+            "path": "/ws",
+            "host": "bridge.example.com",
+            "headers": {
+              "Host": "bridge.example.com",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            }
+          },
+          "tlsSettings": {
+            "serverName": "bridge.example.com",
+            "allowInsecure": false,
+            "allowInsecureCiphers": false,
+            "disableSystemRoot": false,
+            "enableSessionResumption": true,
+            "alpn": [
+              "http/1.1"
+            ],
+            "minVersion": "1.2",
+            "maxVersion": "1.3",
+            "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
+            "rejectUnknownSni": false
+          }
+        },
+        "mux": {
+          "enabled": true,
+          "concurrency": 8,
+          "xudpConcurrency": 16,
+          "xudpProxyUDP443": "allow"
+        }
+      },
+      {
+        "protocol": "freedom",
+        "settings": {},
+        "tag": "direct_out"
+      },
+      {
+        "protocol": "blackhole",
+        "settings": {},
+        "tag": "blackhole"
+      }
+    ],
+    "observatory": {
+      "subjectSelector": [
+        "proxied_de_",
+        "proxied_nl_"
+      ],
+      "probeURL": "https://www.google.com/generate_204",
+      "probeInterval": "2m",
+      "enableConcurrency": true
+    },
+    "config_id": "00000000-0000-4000-8000-0000000000c0"
+  }
+}

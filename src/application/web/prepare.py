@@ -201,6 +201,7 @@ def __register_blueprint():
     from .endpoints.vpn import router_v1 as vpn_router_v1
     from .endpoints.vpn import router_v2 as vpn_router_v2
     from .endpoints.vpn import router_v3 as vpn_router_v3
+    from .endpoints.vpn import router_v4 as vpn_router_v4
     from .endpoints.payments import router_v1 as payments_router_v1
     from .endpoints.payments import router_v2 as payments_router_v2
     from .endpoints.payment_methods import router_v1 as payment_methods_router_v1
@@ -224,6 +225,7 @@ def __register_blueprint():
         vpn_router_v1,
         vpn_router_v2,
         vpn_router_v3,
+        vpn_router_v4,
         payments_router_v1,
         payments_router_v2,
         payment_methods_router_v1,
