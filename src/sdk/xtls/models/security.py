@@ -127,7 +127,8 @@ class TlsSettingsObject(XTLSBaseModel):
     
     fingerprint: Optional[str] = Field(
         default=None,
-        description="Expected certificate fingerprint"
+        description="uTLS client fingerprint: the browser ClientHello the TLS handshake imitates; "
+                    "absent, the Go TLS library's own"
     )
     
     reject_unknown_sni: bool = Field(
@@ -218,7 +219,8 @@ class XtlsSettingsObject(XTLSBaseModel):
     
     fingerprint: Optional[str] = Field(
         default=None,
-        description="Expected certificate fingerprint"
+        description="uTLS client fingerprint: the browser ClientHello the TLS handshake imitates; "
+                    "absent, the Go TLS library's own"
     )
     
     reject_unknown_sni: bool = Field(
