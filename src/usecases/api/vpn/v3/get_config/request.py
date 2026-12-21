@@ -7,6 +7,7 @@ from sdk.security.model import Token
 from sdk.usecase import BaseUseCaseRequest
 from sdk.geolocation import LocationInfo
 from pydantic_extra_types.country import CountryAlpha2
+from sdk.xtls.models import TlsFingerprint
 from ...base import BaseVPNUseCase, Routing, RuleType, RoutingMode, RouteDirection
 
 
@@ -19,6 +20,8 @@ class VPNGetConfigV3Request(BaseUseCaseRequest):
     location: LocationInfo | None = None
 
     requested_region: str | None = Field(default=None)
+    # The uTLS fingerprint of every Trojan outbound's TLS handshake; None sets none.
+    tls_fingerprint: TlsFingerprint | None = None
     
     @property
     def country_code(self) -> str:

@@ -25,7 +25,7 @@ from sdk.xtls.models import (
     TrojanServerObject, TrojanSettingsObject
 )
 from sdk.xtls.models.base import ProtocolType, TransportType, DomainStrategy
-from sdk.xtls.models.security import SecurityType, TlsSettingsObject
+from sdk.xtls.models.security import SecurityType, TlsFingerprint, TlsSettingsObject
 from sdk.xtls.models.transport import WebSocketSettingsObject
 from settings import Settings
 
@@ -96,6 +96,7 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
         async with lock as _lock:
             assert await _lock.owned()
             enable_bridging: bool = self.enable_bridging(user, request)
+            tls_fingerprint: TlsFingerprint | None = request.tls_fingerprint
             servers: list[VPNServer] = await self.get_servers(region.servers, is_premium=user.tier.is_premium)
             if not servers:
                 raise BaseVPNAvailabilityException(
@@ -151,13 +152,15 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
             # Create XRAY config with multi-region support
             xray_config, tag_geo_map = self.create_xray_config_multi_region(
                 main_region=main_region,
-                additional_regions=additional_regions
+                additional_regions=additional_regions,
+                tls_fingerprint=tls_fingerprint,
             )
 
             await self.set_default_limit(user)
             self.logger.info(
                 f"Config served: {request.location.country_code}->{region.country_code}."
-                f"Bridged: {enable_bridging}, egress servers: {len(egress_access)}, "
+                f"Bridged: {enable_bridging}, TLS fingerprint: {tls_fingerprint}, "
+                f"egress servers: {len(egress_access)}, "
                 f"geo_regions: {list(additional_regions.keys())}, "
                 f"is_mobile: {request.location.is_mobile_isp}"
             )
@@ -371,11 +374,18 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
     def create_xray_config_multi_region(
             self,
             main_region: RegionConfig,
-            additional_regions: dict[str, RegionConfig]
+            additional_regions: dict[str, RegionConfig],
+            tls_fingerprint: TlsFingerprint | None = None,
     ) -> tuple[VPNGetConfigV3Response, dict[str, str]]:
         """
         Creates XRAY config with multi-region support for geo-routing.
         Returns (config, tag_geo_map) where tag_geo_map maps country_code -> balancer_tag.
+
+        Args:
+            main_region: The region the client asked for.
+            additional_regions: The regions of its geo-routing rules, by country code.
+            tls_fingerprint: The uTLS fingerprint of every Trojan outbound (direct, bridge and
+                through a bridge: the client makes each of their TLS handshakes); None sets none.
         """
         xray_config = VPNGetConfigV3Response(config_id=uuid.uuid4())
         all_outbounds: list[OutboundObject] = []
@@ -400,6 +410,7 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
                         is_bridge=True,
                         tag=bridge_tag,
                         ip_address=region.server_ip_addresses.get(access.server_id),
+                        fingerprint=tls_fingerprint,
                     )
                     proxies.append(bridge_out)
                     proxy_links.append(ProxySettingsObject(tag=bridge_out.tag, transportLayer=True))
@@ -413,13 +424,16 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
                         access,
                         tag=direct_tag,
                         ip_address=region.server_ip_addresses.get(access.server_id),
+                        fingerprint=tls_fingerprint,
                     )
                     outbounds.append(direct)
 
                 # Proxied connections (one per bridge)
                 for proxy_link in proxy_links:
                     proxied_tag = f"{region.proxy_prefix}{self.create_tag()}"
-                    proxied = self.create_outbound_xray(access, proxy_link, tag=proxied_tag)
+                    proxied = self.create_outbound_xray(
+                        access, proxy_link, tag=proxied_tag, fingerprint=tls_fingerprint
+                    )
                     outbounds.append(proxied)
 
             # Add bridge outbounds
@@ -663,6 +677,7 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
             is_bridge: bool = False,
             tag: str | None = None,
             ip_address: IPv4Address | None = None,
+            fingerprint: TlsFingerprint | None = None,
     ) -> OutboundObject:
         """
         One Trojan/WS/TLS outbound to the server of `access`.
@@ -675,6 +690,7 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
             ip_address: The server's IPv4 address, published as `ip_address` next to the host
                 name so the client can dial it without DNS. Only for an outbound the client
                 dials itself: an outbound carried through a bridge is reached by the bridge.
+            fingerprint: The uTLS client fingerprint of the TLS handshake; None sets none.
         """
         client_config: VPNXrayDualityClientConfig = access.server.settings
         if tag is None:
@@ -692,6 +708,7 @@ class VPNGetVPNConfigV3UseCase(VPNGetVPNConfigV2UseCase):
             cipherSuites="TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256",
             enableSessionResumption=True,
             rejectUnknownSni=False,
+            fingerprint=fingerprint,
         )
 
         # Create WebSocket settings
