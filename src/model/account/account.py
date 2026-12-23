@@ -30,6 +30,25 @@ def is_deliverable_email(address: str | None) -> bool:
     return bool(address) and not trimmed_email(address).endswith(f"@{TELEGRAM_EMAIL_DOMAIN}")
 
 
+# The domains whose mailboxes ignore the dots of the local part: x.y@ and xy@ are one mailbox.
+DOTLESS_MAIL_DOMAINS = frozenset({"gmail.com", "googlemail.com"})
+
+
+def mailbox_owner(address: str | None) -> str | None:
+    """
+    Who an address names, to tell one person's accounts from another's: the local part lowercased, without a
+    ``+tag``, and without dots at gmail.com and googlemail.com. The domain is left out, so x@one.example and
+    x@other.example name one person. None for a Telegram account's placeholder address (and for no address).
+    """
+    if not is_deliverable_email(address):
+        return None
+    local, _, domain = trimmed_email(address).rpartition("@")
+    local = local.split("+", 1)[0]
+    if domain in DOTLESS_MAIL_DOMAINS:
+        local = local.replace(".", "")
+    return local or None
+
+
 def normalized_email(address: str) -> str:
     """The address trimmed, checked against the RFC and lowercased."""
     try:
@@ -197,6 +216,17 @@ class UserAccount(BaseDomain):
     def has_deliverable_email(self) -> bool:
         """False while the account only has its Telegram placeholder address."""
         return is_deliverable_email(self.email)
+
+    def is_same_person_as(self, other: "UserAccount") -> bool:
+        """
+        The two accounts are one person's: they share a device (a push token the apps report), or their addresses
+        name one person (``mailbox_owner``), whatever their domains.
+        """
+        devices: set[str] = {device.device_id for device in self.devices if device.device_id}
+        if any(device.device_id in devices for device in other.devices):
+            return True
+        owner: str | None = mailbox_owner(self.email)
+        return owner is not None and owner == mailbox_owner(other.email)
 
     @classmethod
     def new(

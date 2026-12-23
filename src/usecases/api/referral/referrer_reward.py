@@ -24,7 +24,7 @@ class RewardReferrerResponse(BaseUseCaseResponseData):
     reward_id: UUID | None = Field(default=None, description="The reward the purchase settled; None: none awaited it")
     status: DeferredRewardStatus | None = Field(default=None, description="What the reward is now: claimed (given), "
                                                                           "pending (given when the referrer's "
-                                                                          "subscription ends) or expired")
+                                                                          "subscription ends), expired or refused")
 
 
 class RewardReferrerUseCase(BaseReferralUseCase):
@@ -32,7 +32,8 @@ class RewardReferrerUseCase(BaseReferralUseCase):
     The reward awaiting the payer's first paid purchase (``ReferralService.store_awaiting_reward``) is earned by a
     production purchase in a store that takes money (not the voucher store of free periods) that is the account's
     first paid purchase ever (``RecordPartnerSaleUseCase.first_paid_purchase``); an account that had paid before it
-    entered the code earns its referrer nothing. A renewal is never a purchase here. At most
+    entered the code earns its referrer nothing, and neither does the referrer's own account
+    (``ReferralService.is_referrers_own_account``): its reward is refused. A renewal is never a purchase here. At most
     ``referral.referrerRewardsPerYear`` rewards are earned by one referrer in a calendar year (UTC) of the purchase;
     one beyond expires. An earned reward is given at once (``give_referrer_reward``) unless the referrer holds a
     subscription (or unlimited traffic, for a package reward): then it stays pending and is claimed when that ends
@@ -56,6 +57,10 @@ class RewardReferrerUseCase(BaseReferralUseCase):
         reward: DeferredReferrerReward | None = await self.find_awaiting_reward(request.user_id)
         if reward is None:
             return BaseUseCaseResponse(RewardReferrerResponse())
+        if await self.service.is_referrers_own_account(reward.referrer_id, request.user_id):
+            await self.service.refuse_own_account_entry(reward.referral_record_id, request.user_id)
+            return BaseUseCaseResponse(RewardReferrerResponse(reward_id=reward.uuid,
+                                                              status=DeferredRewardStatus.REFUSED))
 
         status = DeferredRewardStatus.PENDING
         if not await RecordPartnerSaleUseCase.first_paid_purchase(request):
