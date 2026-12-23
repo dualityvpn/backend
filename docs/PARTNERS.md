@@ -583,6 +583,19 @@ catalogue's `referral` block has `referredPremiumDays`, `referrerPremiumDays` an
   access keeps it `pending` and claims it when that ends
   (`POST /v1/referral/deferred_rewards/{id}/claim`). A failure is alerted
   (`REFERRER_REWARD_NOT_GIVEN`) and the reward stays `pending`. A renewal earns nothing.
+- **Not from the referrer's own account.** Two accounts are one person's when they share a device (a
+  `devices` id) or their addresses name one person (`mailbox_owner` in `model/account/account.py`: the
+  local part lowercased, without a `+tag`, without dots at gmail.com and googlemail.com, whatever the
+  domain; a Telegram placeholder names nobody). `UserAccount.is_same_person_as` decides it,
+  `ReferralService.is_referrers_own_account` asks it of the code's referrer and the account:
+  - at the entry (`validate_referral_code`): refused with `13203` (`SelfReferralNotAllowed`), the code is not spent;
+  - at the first connection, and at the first payment when it comes first (devices may be reported after
+    the entry): `refuse_own_account_entry` marks the entry `invalid` (no connection takes it again), gives
+    the account neither the trial nor the package, refuses the referrer's reward (`refused`, never earned)
+    and alerts `REFERRAL_OWN_ACCOUNT_ENTRY` with the entry's and the account's ids.
+
+  A partner's code keeps its own rule (the partner's account and Telegram login, "Self-dealing"); the
+  address rule is not applied to it, since a partner's many followers share common local parts.
 - **The apps.** `GET /v1/referral/codes/active` answers each code's `share_url` (the site's
   `/r/<CODE>`, as a partner's) and `premium`: the three numbers and `referrer_rewards_left` this year.
 

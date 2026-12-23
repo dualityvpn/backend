@@ -12,7 +12,7 @@ from usecases.storage.shortcuts import (
     get_campaign_usage_storage,
     get_deferred_reward_storage,
 )
-from model.referral import ReferralCode, ReferralRecord, CampaignUsage, CodeType, ReferralCodeState
+from model.referral import ReferralCode, ReferralRecord, CampaignUsage, CodeType, ReferralCodeState, ReferralStatus
 from model.referral.deferred_reward import (DeferredReferrerReward, DeferredRewardStatus,
                                             is_referrer_reward_transaction)
 
@@ -175,11 +175,15 @@ class BaseReferralUseCase(BaseUseCase):
 
     @classmethod
     def connection_reward_spec(cls, user_id: UUID) -> AndQueryUnit:
-        """The account's entry of a person's referral code whose reward waits for its first VPN connection."""
+        """
+        The account's entry of a person's referral code whose reward waits for its first VPN connection; an invalid
+        entry (the referrer's own account entered the code) waits for nothing.
+        """
         spec = AndQueryUnit()
         spec.add(QueryBuilder({"referred_id": str(user_id)}))
         spec.add(QueryBuilder({"code_type": CodeType.USER_REFERRAL.value}))
         spec.add(QueryBuilder({"reward_granted_at": None}))
+        spec.add(QueryBuilder({"status": {"$ne": ReferralStatus.INVALID.value}}))
         return spec
 
     @classmethod
@@ -197,6 +201,13 @@ class BaseReferralUseCase(BaseUseCase):
         """Let the reward of ``record`` wait for the next connection again (it was not given)."""
         await get_referral_record_storage().update_custom(
             spec=QueryBuilder({"uuid": str(record.uuid)}), custom_update_set={"$set": {"reward_granted_at": None}})
+
+    @classmethod
+    async def invalidate_referral_record(cls, record_id: UUID) -> None:
+        """Mark the entry invalid: it gives nobody anything (the referrer's own account entered the code)."""
+        await get_referral_record_storage().update_custom(
+            spec=QueryBuilder({"uuid": str(record_id)}),
+            custom_update_set={"$set": {"status": ReferralStatus.INVALID.value}})
 
     # ==================== DeferredReferrerReward Queries ====================
 
