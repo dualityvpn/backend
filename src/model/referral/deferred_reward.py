@@ -28,6 +28,7 @@ class DeferredRewardStatus(str, Enum):
     CLAIMED = "claimed"      # Reward has been successfully claimed
     EXPIRED = "expired"      # Reward expired before being claimed
     FAILED = "failed"        # Failed to claim reward
+    REFUSED = "refused"      # The referred account is the referrer's own: no payment of it earns a reward
 
 
 class DeferredReferrerReward(BaseDomain):

@@ -7,7 +7,7 @@ from typing import Optional, List
 from model.referral import CODE_ALPHABET, ReferralCode, ReferralRecord, ReferralStatus, ReferralRewards, ReferralCodeState, CodeType, CampaignUsage
 from model.referral.deferred_reward import DeferredRewardStatus, DeferredReferrerReward, referrer_reward_transaction_id
 from model.voucher import normalized_voucher_key
-from model.account.account import ProfileTier
+from model.account.account import ProfileTier, UserAccount
 from usecases.storage.shortcuts import get_user_storage, get_deferred_reward_storage
 from sdk.repository.mongo.query_builder import AndQueryUnit, QueryBuilder
 from interfaces import UserTrafficInterface
@@ -42,6 +42,7 @@ from .exceptions import (
 
 PREMIUM_TRIAL_NOT_GIVEN_ALERT = "PREMIUM_TRIAL_NOT_GIVEN"
 CONNECTION_REWARD_FAILED_ALERT = "REFERRAL_CONNECTION_REWARD_FAILED"
+OWN_ACCOUNT_ENTRY_ALERT = "REFERRAL_OWN_ACCOUNT_ENTRY"
 # The refusals of a referral code's premium trial that give the code's package instead: the account holds a
 # subscription (the period would overwrite its tier), or the catalogue gives no premium for a referral code.
 PACKAGE_INSTEAD_OF_TRIAL = (PremiumTrialRefusal.SUBSCRIBED, PremiumTrialRefusal.NONE_IN_CATALOGUE)
@@ -199,7 +200,8 @@ class ReferralService(BaseReferralUseCase):
             ReferrerUserNotFound: If referrer user doesn't exist
             NoActiveReferralCode: If referrer has no code and auto_create_code=False
             InvalidReferralCode: If code not found
-            SelfReferralNotAllowed: If user tries to use their own code
+            SelfReferralNotAllowed: If user tries to use their own code, or the code of a referrer whose account
+                is the same person's (``is_referrers_own_account``)
             ReferralCodeExpiredOrLimitReached: If code expired or limit reached
             UserAlreadyReferred: If user already referred
             CampaignAlreadyUsed: If user already used campaign
@@ -234,6 +236,10 @@ class ReferralService(BaseReferralUseCase):
             )
             if existing_record:
                 raise UserAlreadyReferred()
+            if await self.is_referrers_own_account(referral_code.referrer_id, referred_user_id):
+                self.logger.info("referral code of %s refused for %s: the referrer's own account",
+                                 referral_code.referrer_id, referred_user_id)
+                raise SelfReferralNotAllowed()
 
         # Step 6: For promo codes - check if user has already used this campaign
         elif referral_code.is_promo_code():
@@ -483,8 +489,9 @@ class ReferralService(BaseReferralUseCase):
         The reward of the person's referral code the account entered, at its first VPN connection after it (a
         config served): the catalogue's premium trial (``GivePremiumTrialUseCase``: once per account and device), or
         the code's package when the account holds a subscription or the catalogue gives no premium. Nothing when
-        another account had the trial on one of its devices. Taken once: Adapty refusing the trial is alerted and
-        leaves the reward to the next connection.
+        another account had the trial on one of its devices, and nothing to anybody when the account is the
+        referrer's own (``refuse_own_account_entry``). Taken once: Adapty refusing the trial is alerted and leaves
+        the reward to the next connection.
 
         Never raises: it runs while a config is served, so a failure is alerted, the reward is left to the next
         connection, and the config still goes out.
@@ -501,6 +508,9 @@ class ReferralService(BaseReferralUseCase):
         if record is None:
             return
         try:
+            if await self.is_referrers_own_account(record.referrer_id, user_id):
+                await self.refuse_own_account_entry(record.uuid, user_id)
+                return
             response = await GivePremiumTrialUseCase(register=self.register).execute(
                 GivePremiumTrialRequest(user_id=user_id))
             if response.has_errors():
@@ -513,6 +523,30 @@ class ReferralService(BaseReferralUseCase):
         except Exception:
             await self.release_connection_reward(record)
             raise
+
+    async def is_referrers_own_account(self, referrer_id: UUID, referred_id: UUID) -> bool:
+        """
+        The account that entered a person's referral code is the referrer's own: a second account of the same
+        person (``UserAccount.is_same_person_as``: a shared device or one mailbox owner). False when either account
+        is gone.
+        """
+        referrer: UserAccount | None = await BasePartnerUseCase.find_account_of(referrer_id)
+        referred: UserAccount | None = await BasePartnerUseCase.find_account_of(referred_id)
+        return referrer is not None and referred is not None and referred.is_same_person_as(referrer)
+
+    async def refuse_own_account_entry(self, record_id: UUID, referred_id: UUID) -> None:
+        """
+        A person's referral code the referrer's own account entered gives nobody anything: the entry is invalid
+        (no connection takes its reward again) and the referrer's reward awaiting the account's payment is refused
+        (no payment earns it). Alerted with the ids only.
+        """
+        await self.invalidate_referral_record(record_id)
+        reward: DeferredReferrerReward | None = await self.find_awaiting_reward(referred_id)
+        if reward is not None:
+            await self.settle_reward(reward, DeferredRewardStatus.AWAITING_PAYMENT, reward.model_copy(update={
+                "status": DeferredRewardStatus.REFUSED}), ("status",))
+        await alert(self.logger, OWN_ACCOUNT_ENTRY_ALERT, "a referral code entered from the referrer's own account "
+                    "gave nothing", record=record_id, user=referred_id)
 
     async def store_awaiting_reward(self, referral_record: ReferralRecord) -> DeferredReferrerReward:
         """
