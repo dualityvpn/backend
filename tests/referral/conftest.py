@@ -155,7 +155,8 @@ def mock_storage():
     storage = {
         'code': MockStorage(),
         'record': MockStorage(),
-        'campaign': MockStorage()
+        'campaign': MockStorage(),
+        'user': MockStorage(),  # no account: none is the referrer's own (ReferralService.is_referrers_own_account)
     }
     
     # Patch all storage functions
@@ -164,7 +165,8 @@ def mock_storage():
          patch('usecases.storage.shortcuts.get_campaign_usage_storage', return_value=storage['campaign']), \
          patch('usecases.api.referral.base.get_referral_code_storage', return_value=storage['code']), \
          patch('usecases.api.referral.base.get_referral_record_storage', return_value=storage['record']), \
-         patch('usecases.api.referral.base.get_campaign_usage_storage', return_value=storage['campaign']):
+         patch('usecases.api.referral.base.get_campaign_usage_storage', return_value=storage['campaign']), \
+         patch('usecases.api.partner.base.get_user_storage', return_value=storage['user']):
         yield storage
 
 
