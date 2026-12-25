@@ -44,8 +44,10 @@ PREMIUM_TRIAL_NOT_GIVEN_ALERT = "PREMIUM_TRIAL_NOT_GIVEN"
 CONNECTION_REWARD_FAILED_ALERT = "REFERRAL_CONNECTION_REWARD_FAILED"
 OWN_ACCOUNT_ENTRY_ALERT = "REFERRAL_OWN_ACCOUNT_ENTRY"
 # The refusals of a referral code's premium trial that give the code's package instead: the account holds a
-# subscription (the period would overwrite its tier), or the catalogue gives no premium for a referral code.
-PACKAGE_INSTEAD_OF_TRIAL = (PremiumTrialRefusal.SUBSCRIBED, PremiumTrialRefusal.NONE_IN_CATALOGUE)
+# subscription (the period would overwrite its tier), signed up before the catalogue's ``referredJoinedFrom``, or the
+# catalogue gives no premium for a referral code.
+PACKAGE_INSTEAD_OF_TRIAL = (PremiumTrialRefusal.SUBSCRIBED, PremiumTrialRefusal.JOINED_BEFORE,
+                            PremiumTrialRefusal.NONE_IN_CATALOGUE)
 
 
 class ReferralService(BaseReferralUseCase):
@@ -488,7 +490,8 @@ class ReferralService(BaseReferralUseCase):
         """
         The reward of the person's referral code the account entered, at its first VPN connection after it (a
         config served): the catalogue's premium trial (``GivePremiumTrialUseCase``: once per account and device), or
-        the code's package when the account holds a subscription or the catalogue gives no premium. Nothing when
+        the code's package when the account holds a subscription, signed up before the catalogue's
+        ``referredJoinedFrom``, or the catalogue gives no premium. Nothing when
         another account had the trial on one of its devices, and nothing to anybody when the account is the
         referrer's own (``refuse_own_account_entry``). Taken once: Adapty refusing the trial is alerted and leaves
         the reward to the next connection.
