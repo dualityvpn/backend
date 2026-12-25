@@ -917,8 +917,8 @@ wheels = [
 
 [[package]]
 name = "duality-config"
-version = "9.1.0"
-source = { git = "https://github.com/dualityvpn/config.git?tag=v9.1.0#80a83cacaea80109153bc4c7b05b1a8e9eb10b37" }
+version = "9.2.0"
+source = { git = "https://github.com/dualityvpn/config.git?tag=v9.2.0#1d59b980f4fa173f12f6de603c833e2f6af47bbe" }
 
 [[package]]
 name = "duality-user-api"
@@ -971,7 +971,7 @@ requires-dist = [
     { name = "arq", specifier = ">=0.26.1" },
     { name = "bcrypt", specifier = ">=4.0.1" },
     { name = "clickhouse-connect", specifier = ">=0.8.17" },
-    { name = "duality-config", git = "https://github.com/dualityvpn/config.git?tag=v9.1.0" },
+    { name = "duality-config", git = "https://github.com/dualityvpn/config.git?tag=v9.2.0" },
     { name = "elastic-apm", specifier = ">=6.18.0" },
     { name = "email-validator", specifier = ">=2.1.0.post1" },
     { name = "fastapi", specifier = ">=0.101.1" },
