@@ -13,7 +13,7 @@ from unittest.mock import patch
 from uuid import UUID, uuid4, uuid5
 
 import pytest
-from duality_config.catalog import InstalledConfig, Partners, Store
+from duality_config.catalog import InstalledConfig, Partners, Referral, ReferralPremium, Store
 
 from adapters.adapty.models import AdaptyProfile
 from model.partner import (FollowerPremiumTrial, Partner, PartnerAccount, PartnerInvite, PartnerLink,
@@ -215,12 +215,23 @@ class FakeAdaptyPeriods:
         return self.answer or period.ends_at
 
 
-def an_account(database, tier: UserPaymentTier | None = None, devices: tuple[str, ...] = ()) -> UserAccount:
-    """An account stored with ``tier`` and the push tokens ``devices``."""
+def an_account(database, tier: UserPaymentTier | None = None, devices: tuple[str, ...] = (),
+               joined_on: datetime | None = None) -> UserAccount:
+    """An account stored with ``tier``, the push tokens ``devices`` and, when given, the sign-up ``joined_on``."""
     user = account(database)
-    if tier is not None or devices:
+    if tier is not None or devices or joined_on is not None:
         stored = database["users"].docs[-1]
         user.tier = tier or user.tier
         user.devices = [UserDevice(device_id=device, platform=DevicePlatform.GOOGLE) for device in devices]
+        user.joined_on = joined_on or user.joined_on
         stored.update(user.serialize())
     return user
+
+
+@contextmanager
+def referral_premium(**changes) -> Iterator[ReferralPremium]:
+    """The catalogue's referral premium with ``changes``."""
+    referral: Referral = InstalledConfig.referral()
+    premium = dataclasses.replace(referral.premium, **changes)
+    with patch.object(InstalledConfig, "referral", return_value=dataclasses.replace(referral, premium=premium)):
+        yield premium
