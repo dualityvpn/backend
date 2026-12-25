@@ -15,7 +15,7 @@ from model.referral.deferred_reward import DeferredRewardStatus
 from model.traffic.package import PackageID
 from tests.fakes.mongo import FakeDatabase
 from tests.partner.partners import FakeAdaptyPeriods, an_account, partner_database, webhook
-from tests.referral.test_referral_premium import enter_code, stored_record, stored_rewards, stored_trials
+from tests.referral.test_referral_premium import a_friend, enter_code, stored_record, stored_rewards, stored_trials
 from usecases.api.referral.exceptions import SelfReferralNotAllowed
 from usecases.api.referral.referrer_reward import RewardReferrerUseCase
 from usecases.api.referral.service import OWN_ACCOUNT_ENTRY_ALERT, ReferralService
@@ -161,7 +161,7 @@ class TestTheFirstConnection:
         service = ReferralService(register=adapty)
         with partner_database() as database, patch.object(service, "grant_traffic_reward", AsyncMock()):
             referrer = an_account(database, devices=("referrer-device",))
-            friend = an_account(database, devices=(DEVICE,))
+            friend = a_friend(database, devices=(DEVICE,))
             record = await enter_code(database, referrer.uuid, friend.uuid, service)
 
             await service.reward_first_connection(friend.uuid)
