@@ -569,10 +569,12 @@ catalogue's `referral` block has `referredPremiumDays`, `referrerPremiumDays` an
 - **The friend, at the first VPN connection.** A config served (`POST /v3/vpn/config`, and the
   subscription URL) calls `ReferralService.reward_first_connection`: the entry's reward is taken in
   one step (`reward_granted_at`), then `GivePremiumTrialUseCase` gives `referredPremiumDays` with the
-  partner trial's rules (once per account and device, either code). A running subscription, or a
-  catalogue without the premium, gives the code's package instead; a device that had a trial gives
-  nothing. When Adapty refuses the period the reward waits for the next connection
-  (`PREMIUM_TRIAL_NOT_GIVEN`).
+  partner trial's rules (once per account and device, either code). A running subscription, an
+  account that signed up (`joined_on`, UTC) before the catalogue's `referredJoinedFrom` (duality-config
+  9.2.0; absent or null: no limit; refusal `joined_before`), or a catalogue without the premium,
+  gives the code's package instead; a device that had a trial gives nothing. The sign-up date is a
+  rule of a person's code only: a partner's code gives its trial to any account. When Adapty refuses
+  the period the reward waits for the next connection (`PREMIUM_TRIAL_NOT_GIVEN`).
 - **The referrer, at the friend's first payment.** The entry stores a `deferred_referrer_rewards`
   document `awaiting_payment`. `RewardReferrerUseCase` (webhook `subscription_started`,
   `trial_converted`, `non_subscription_purchase`; production, not the `voucher` store) settles it
