@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 import pytest
 from duality_config.catalog import InstalledConfig, Store
 
-from model.account.account import ProfileTier, UserPaymentTier
+from model.account.account import ProfileTier, UserAccount, UserPaymentTier
 from model.partner import FollowerPremiumTrial, premium_trial_transaction_id
 from model.referral import CodeType, ReferralCode, ReferralRecord, ReferralStatus
 from model.referral.deferred_reward import (DeferredReferrerReward, DeferredRewardStatus,
@@ -20,17 +20,21 @@ from model.referral.deferred_reward import (DeferredReferrerReward, DeferredRewa
 from model.traffic.package import PackageID
 from sdk.usecase import ApplicationError
 from tests.fakes.mongo import FakeDatabase
-from tests.partner.partners import FakeAdaptyPeriods, an_account, partner_database, webhook
+from tests.partner.partners import (CAMPAIGN, FakeAdaptyPeriods, an_account, partner_database, referral_premium,
+                                   webhook)
 from usecases.api.partner.base import BasePartnerUseCase
+from usecases.api.partner.premium_trial import GivePremiumTrialRequest, GivePremiumTrialUseCase, PremiumTrialRefusal
 from usecases.api.partner.models import PartnerEventKind
 from usecases.api.referral.exceptions import RewardUnavailableWhileSubscribed
 from usecases.api.referral.referrer_reward import RewardReferrerUseCase
-from usecases.api.referral.service import ReferralService
+from usecases.api.referral.service import PACKAGE_INSTEAD_OF_TRIAL, ReferralService
 from usecases.api.subscription.adapty_purchase import recorded_purchase
 
 PREMIUM = InstalledConfig.referral().premium
 TRIAL = InstalledConfig.partners().follower_premium_trial
 DEVICE = "fcm-token-1"
+# The moment the catalogue's referral premium starts (``referredJoinedFrom``); an account that signed up then gets it.
+JOINED_FROM = PREMIUM.referred_joined_from or datetime.now(UTC)
 SUBSCRIBED = UserPaymentTier(tier=ProfileTier.SUBSCRIPTION, active_until=datetime.now(UTC) + timedelta(days=5),
                              access_level_id="basic")
 
@@ -44,6 +48,11 @@ async def enter_code(database: FakeDatabase, referrer_id: UUID, friend_id: UUID,
     record = await service.process_referral(code, friend_id)
     await service.reward_code_entry(code, record)
     return record
+
+
+def a_friend(database: FakeDatabase, **changes) -> UserAccount:
+    """An account that signed up when the referral premium had started (``referredJoinedFrom``)."""
+    return an_account(database, joined_on=JOINED_FROM, **changes)
 
 
 def stored_rewards(database: FakeDatabase) -> list[DeferredReferrerReward]:
@@ -93,7 +102,7 @@ class TestTheFirstConnection:
         service = ReferralService(register=adapty)
         with partner_database() as database, \
                 patch.object(service, "grant_traffic_reward", AsyncMock()) as package:
-            referrer, friend = an_account(database), an_account(database, devices=(DEVICE,))
+            referrer, friend = an_account(database), a_friend(database, devices=(DEVICE,))
             record = await enter_code(database, referrer.uuid, friend.uuid, service)
 
             await service.reward_first_connection(friend.uuid)
@@ -124,8 +133,8 @@ class TestTheFirstConnection:
         with partner_database() as database, \
                 patch.object(service, "grant_traffic_reward", AsyncMock()) as package:
             referrer = an_account(database)
-            first = an_account(database, devices=(DEVICE,))
-            second = an_account(database, devices=("other-device", DEVICE))
+            first = a_friend(database, devices=(DEVICE,))
+            second = a_friend(database, devices=("other-device", DEVICE))
             await enter_code(database, referrer.uuid, first.uuid, service)
             second_entry = await enter_code(database, referrer.uuid, second.uuid, service)
 
@@ -151,7 +160,7 @@ class TestTheFirstConnection:
                 patch.object(service, "grant_traffic_reward", AsyncMock()), \
                 patch.object(BasePartnerUseCase, "find_premium_trial_on_devices", staticmethod(both_look_first)):
             referrer = an_account(database)
-            first, second = an_account(database, devices=(DEVICE,)), an_account(database, devices=(DEVICE,))
+            first, second = a_friend(database, devices=(DEVICE,)), a_friend(database, devices=(DEVICE,))
             await enter_code(database, referrer.uuid, first.uuid, service)
             await enter_code(database, referrer.uuid, second.uuid, service)
 
@@ -165,7 +174,7 @@ class TestTheFirstConnection:
         service = ReferralService(register=adapty)
         with partner_database() as database, \
                 patch.object(service, "grant_traffic_reward", AsyncMock()):
-            referrer, friend = an_account(database), an_account(database, devices=(DEVICE,))
+            referrer, friend = an_account(database), a_friend(database, devices=(DEVICE,))
             given = FollowerPremiumTrial(user_id=uuid4(), campaign_id="creator_anna", product_id=TRIAL.product_id,
                                          transaction_id=premium_trial_transaction_id(uuid4()), device_ids=[DEVICE],
                                          granted_at=datetime.now(UTC), access_until=datetime.now(UTC))
@@ -194,7 +203,7 @@ class TestTheFirstConnection:
         service = ReferralService(register=failing)
         with partner_database() as database, \
                 patch("usecases.api.referral.service.alert", AsyncMock()) as alerted:
-            referrer, friend = an_account(database), an_account(database, devices=(DEVICE,))
+            referrer, friend = an_account(database), a_friend(database, devices=(DEVICE,))
             record = await enter_code(database, referrer.uuid, friend.uuid, service)
 
             await service.reward_first_connection(friend.uuid)
@@ -209,7 +218,7 @@ class TestTheFirstConnection:
         service = ReferralService(register=FakeAdaptyPeriods())
         with partner_database() as database, \
                 patch("usecases.api.referral.service.alert", AsyncMock()) as alerted:
-            referrer, friend = an_account(database), an_account(database, devices=(DEVICE,))
+            referrer, friend = an_account(database), a_friend(database, devices=(DEVICE,))
             record = await enter_code(database, referrer.uuid, friend.uuid, service)
             with patch("usecases.api.referral.service.GivePremiumTrialUseCase.execute",
                        AsyncMock(side_effect=RuntimeError("database down"))):
@@ -219,6 +228,60 @@ class TestTheFirstConnection:
 
         alerted.assert_awaited_once()
         assert len(stored_trials(database)) == 1
+
+
+@pytest.mark.asyncio
+class TestTheSignupDate:
+    """The friend gets the trial only when it signed up at or after ``referredJoinedFrom``; earlier, the package."""
+
+    STARTS = datetime(2027, 1, 1, tzinfo=UTC)
+
+    async def connect(self, joined_on: datetime, joined_from: datetime | None = STARTS):
+        adapty = FakeAdaptyPeriods()
+        service = ReferralService(register=adapty)
+        with partner_database() as database, referral_premium(referred_joined_from=joined_from), \
+                patch.object(service, "grant_traffic_reward", AsyncMock()) as package:
+            referrer = an_account(database)
+            friend = an_account(database, devices=(DEVICE,), joined_on=joined_on)
+            record = await enter_code(database, referrer.uuid, friend.uuid, service)
+            await service.reward_first_connection(friend.uuid)
+        return adapty, package, record, database
+
+    @pytest.mark.parametrize("joined_on", [STARTS, STARTS + timedelta(seconds=1), STARTS + timedelta(days=40)])
+    async def test_an_account_that_signed_up_from_the_date_gets_the_trial(self, joined_on):
+        adapty, package, _, database = await self.connect(joined_on)
+
+        (period,) = adapty.periods
+        assert period.ends_at - period.starts_at == timedelta(days=PREMIUM.referred_premium_days)
+        assert len(stored_trials(database)) == 1
+        package.assert_not_awaited()
+
+    @pytest.mark.parametrize("joined_on", [STARTS - timedelta(seconds=1), datetime(2026, 12, 31, 23, 59),
+                                           datetime(2025, 6, 1, tzinfo=UTC)])
+    async def test_an_account_that_signed_up_earlier_gets_the_codes_package(self, joined_on):
+        adapty, package, record, database = await self.connect(joined_on)
+
+        assert adapty.periods == [] and stored_trials(database) == []
+        package.assert_awaited_once_with(record.referred_id, record.referred_package_id)
+        assert stored_record(database, record).reward_granted_at is not None
+
+    async def test_without_a_date_any_account_gets_the_trial(self):
+        adapty, package, _, database = await self.connect(datetime(2025, 6, 1, tzinfo=UTC), joined_from=None)
+
+        assert len(adapty.periods) == 1 and len(stored_trials(database)) == 1
+        package.assert_not_awaited()
+
+    async def test_the_refusal_is_joined_before_and_a_partners_code_ignores_the_date(self):
+        with partner_database() as database, referral_premium(referred_joined_from=self.STARTS):
+            old = an_account(database, joined_on=datetime(2025, 6, 1, tzinfo=UTC))
+            referral = await GivePremiumTrialUseCase(register=FakeAdaptyPeriods()).execute(
+                GivePremiumTrialRequest(user_id=old.uuid))
+            partner = await GivePremiumTrialUseCase(register=FakeAdaptyPeriods()).execute(
+                GivePremiumTrialRequest(user_id=old.uuid, campaign_id=CAMPAIGN))
+
+        assert referral.value.refusal == PremiumTrialRefusal.JOINED_BEFORE
+        assert PremiumTrialRefusal.JOINED_BEFORE in PACKAGE_INSTEAD_OF_TRIAL
+        assert partner.value.refusal is None and partner.value.access_until is not None
 
 
 @pytest.mark.asyncio

@@ -3,7 +3,8 @@ Use case: the premium trial a partner's code gives the account that enters it (d
 premium trial"), and the one a person's referral code gives at the account's first VPN connection.
 
 ``partners.followerPremiumTrial`` of the catalogue names the subscription and the days;
-``referral.referredPremiumDays`` the days of a referral code's. The period is registered with Adapty like a voucher
+``referral.referredPremiumDays`` the days of a referral code's, given only to an account that signed up at or after
+``referral.referredJoinedFrom`` (when the catalogue names one). The period is registered with Adapty like a voucher
 redemption (``register_custom_store_period``, the custom store ``voucher``, the product's custom store id), at the
 trial's ``reportedPrice``; Adapty's webhook writes the tier and ends it with the period. A referrer's premium month is
 such a period too (``free_period``). The voucher store is no partner's sale (``RecordPartnerSaleUseCase``) and no
@@ -21,6 +22,7 @@ from pydantic import Field
 
 from model.account import UserAccount
 from model.partner import FollowerPremiumTrial, is_premium_trial_transaction, premium_trial_transaction_id
+from sdk.datetimes import as_utc
 from sdk.usecase import BaseUseCaseRequest, BaseUseCaseResponseData
 from sdk.usecase.use_case import BaseUseCaseResponse
 from usecases.api.subscription.adapty_purchase import CustomStorePeriod, register_custom_store_period
@@ -38,6 +40,7 @@ class PremiumTrialRefusal(str, Enum):
     NO_ACCOUNT = "no_account"
     OWN_CODE = "own_code"  # the partner's own account
     SUBSCRIBED = "subscribed"  # a running subscription or lifetime access
+    JOINED_BEFORE = "joined_before"  # a person's referral code: the account signed up before referredJoinedFrom
     ACCOUNT_HAD_ONE = "account_had_one"
     DEVICE_HAD_ONE = "device_had_one"  # another account was given one on a device of this account
 
@@ -66,7 +69,8 @@ class GivePremiumTrialUseCase(BasePartnerUseCase):
     Gives the account that entered a partner's code, or a person's referral code, the catalogue's premium trial:
     once per account, ever, whichever code, and not when another account was given one on a device the account has
     now (its ``devices``: push tokens the apps report). An account with a running subscription or lifetime access
-    gets none (the period would overwrite or end its tier); neither does the partner's own account. A refusal is an
+    gets none (the period would overwrite or end its tier); neither does the partner's own account, nor, for a
+    person's referral code, an account that signed up before the catalogue's ``referredJoinedFrom``. A refusal is an
     answer, not an error; Adapty refusing the period is an error, and the account may get the trial later.
     """
 
@@ -92,6 +96,8 @@ class GivePremiumTrialUseCase(BasePartnerUseCase):
             return self.refuse(PremiumTrialRefusal.NO_ACCOUNT)
         if account.tier.is_life_time or account.tier.has_active_subscription:
             return self.refuse(PremiumTrialRefusal.SUBSCRIBED)
+        if request.campaign_id is None and not joined_in_time_for_referral_premium(account):
+            return self.refuse(PremiumTrialRefusal.JOINED_BEFORE)
         if request.campaign_id is not None \
                 and await self.is_partners_own_account(request.user_id, request.campaign_id):
             return self.refuse(PremiumTrialRefusal.OWN_CODE)
@@ -166,6 +172,17 @@ def referral_premium_period(days: int) -> PremiumTrialTerms | None:
     """
     trial: PremiumTrialTerms | None = InstalledConfig.partners().follower_premium_trial
     return dataclasses.replace(trial, days=days) if trial is not None else None
+
+
+def joined_in_time_for_referral_premium(account: UserAccount) -> bool:
+    """
+    The account signed up at or after ``referral.referredJoinedFrom``, from which a person's referral code gives its
+    premium; True when the catalogue names no such moment (or gives no premium). ``joined_on`` is stored naive in UTC.
+    """
+    premium: ReferralPremium | None = InstalledConfig.referral().premium
+    if premium is None or premium.referred_joined_from is None:
+        return True
+    return as_utc(account.joined_on) >= premium.referred_joined_from
 
 
 def premium_trial_days() -> int | None:
